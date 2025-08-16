@@ -1,9 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Container } from 'react-bootstrap';
 import { Setting } from '../../utils/setting';
-import { WebDAVSettings } from './components/WebDAVSettings';
-import 'bootstrap/dist/css/bootstrap.min.css';
 import './buttons.css';
 
 const Options = () => {
@@ -27,10 +24,10 @@ const Options = () => {
   }
 
   return (
-    <Container className="my-4">
+    <div className="my-4">
       <h1>Bookmark Sync 设置</h1>
-      <WebDAVSettings setting={setting} onChange={handleSettingChange} />
-    </Container>
+      <p>设置功能已迁移到扩展弹窗中，请点击扩展图标进行设置。</p>
+    </div>
   );
 };
 

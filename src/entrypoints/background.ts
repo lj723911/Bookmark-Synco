@@ -10,7 +10,7 @@ import { ISyncService } from '../utils/sync-service'
 let syncTimerId: ReturnType<typeof setTimeout> | null = null;
 
 interface MessageType {
-  name: 'upload' | 'download' | 'setting' | 'getSetting' | 'updateSetting' | 'closeOptionsPage' | 'testWebDAVConnection';
+  name: 'upload' | 'download' | 'setting' | 'getSetting' | 'updateSetting' | 'testWebDAVConnection';
   setting?: {
     useWebDAV?: boolean;
     webDAVUrl?: string;
@@ -857,48 +857,6 @@ export default defineBackground(() => {
           sendResponse(false);
         }
       })();
-    }
-    if (msg.name === 'closeOptionsPage') {
-      // 处理关闭选项页的逻辑
-      console.log('收到关闭选项页的消息');
-      
-      // 尝试查找当前扩展的选项页面窗口并关闭它
-      browser.tabs.query({url: browser.runtime.getManifest().options_ui?.page})
-        .then(tabs => {
-          if (tabs && tabs.length > 0) {
-            console.log('找到选项页标签，正在关闭...');
-            // 关闭找到的所有选项页标签
-            tabs.forEach(tab => {
-              if (tab.id) {
-                browser.tabs.remove(tab.id).catch(err => {
-                  console.error('关闭选项页标签失败:', err);
-                });
-              }
-            });
-          } else {
-            console.log('未找到选项页标签');
-            
-            // 如果找不到标签，尝试使用windows API查找并关闭窗口
-            browser.windows.getAll()
-              .then(windows => {
-                windows.forEach(win => {
-                  if (win.type === 'popup' && win.id) {
-                    browser.windows.remove(win.id).catch(err => {
-                      console.error('关闭弹出窗口失败:', err);
-                    });
-                  }
-                });
-              })
-              .catch(err => {
-                console.error('获取窗口列表失败:', err);
-              });
-          }
-        })
-        .catch(err => {
-          console.error('查询选项页标签失败:', err);
-        });
-      
-      sendResponse(true);
     }
     if (msg.name === 'testWebDAVConnection') {
       (async () => {

@@ -2284,7 +2284,6 @@ ${errorText}`);
       }
     }
     browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
-      var _a2;
       const msg = message;
       if (msg.name === "upload") {
         curOperType = OperType.SYNC;
@@ -2416,40 +2415,9 @@ ${errorText}`);
           }
         })();
       }
-      if (msg.name === "closeOptionsPage") {
-        console.log("收到关闭选项页的消息");
-        browser.tabs.query({ url: (_a2 = browser.runtime.getManifest().options_ui) == null ? void 0 : _a2.page }).then((tabs) => {
-          if (tabs && tabs.length > 0) {
-            console.log("找到选项页标签，正在关闭...");
-            tabs.forEach((tab) => {
-              if (tab.id) {
-                browser.tabs.remove(tab.id).catch((err) => {
-                  console.error("关闭选项页标签失败:", err);
-                });
-              }
-            });
-          } else {
-            console.log("未找到选项页标签");
-            browser.windows.getAll().then((windows) => {
-              windows.forEach((win) => {
-                if (win.type === "popup" && win.id) {
-                  browser.windows.remove(win.id).catch((err) => {
-                    console.error("关闭弹出窗口失败:", err);
-                  });
-                }
-              });
-            }).catch((err) => {
-              console.error("获取窗口列表失败:", err);
-            });
-          }
-        }).catch((err) => {
-          console.error("查询选项页标签失败:", err);
-        });
-        sendResponse(true);
-      }
       if (msg.name === "testWebDAVConnection") {
         (async () => {
-          var _a3;
+          var _a2;
           try {
             console.log("收到测试WebDAV连接消息:", msg.config);
             if (!msg.config || !msg.config.webDAVUrl || !msg.config.webDAVUsername || !msg.config.webDAVPassword) {
@@ -2466,7 +2434,7 @@ ${errorText}`);
             console.log("创建WebDAV服务进行测试...");
             const service = await SyncServiceFactory.create(testSetting);
             console.log("开始测试连接...");
-            const result2 = await ((_a3 = service.test) == null ? void 0 : _a3.call(service));
+            const result2 = await ((_a2 = service.test) == null ? void 0 : _a2.call(service));
             console.log("测试结果:", result2);
             sendResponse(result2 || false);
           } catch (error) {
