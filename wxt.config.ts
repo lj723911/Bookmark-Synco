@@ -12,7 +12,10 @@ export default defineConfig({
     permissions: [
       "storage",
       "bookmarks",
-      "notifications"
+      "notifications",
+      "webRequest",
+      "identity",
+      "alarms"
     ],
     host_permissions: [
       "http://*/*",
@@ -20,7 +23,10 @@ export default defineConfig({
     ],
     optional_host_permissions: [
       "*://*/*"
-    ]
+    ],
+    content_security_policy: {
+      extension_pages: "script-src 'self' http://localhost:3000; object-src 'self';"
+    }
   },
   vite: () => ({
     build: {

@@ -27,7 +27,9 @@ export class SyncDataInfo {
 export enum BrowserType { FIREFOX, CHROME, EDGE }
 export enum OperType {
     NONE = 0,
-    SYNC = 1
+    SYNC = 1,
+    UPLOAD = 2,
+    DOWNLOAD = 3
 }
 export enum RootBookmarksType { MenuFolder = "MenuFolder", ToolbarFolder = "ToolbarFolder", UnfiledFolder = "UnfiledFolder", MobileFolder = "MobileFolder" }
 export const rootBookmarks: BookmarkInfo[] = [

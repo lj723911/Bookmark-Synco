@@ -1563,6 +1563,23 @@ var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "
   let Setting = _Setting;
   background;
   const iconLogo = "data:image/png;base64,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";
+  class BookmarkInfo {
+    constructor(title, url, children) {
+      __publicField(this, "id", "");
+      __publicField(this, "parentId", "");
+      __publicField(this, "index");
+      __publicField(this, "url");
+      __publicField(this, "title", "");
+      __publicField(this, "dateAdded");
+      __publicField(this, "dateGroupModified");
+      __publicField(this, "unmodifiable");
+      __publicField(this, "type");
+      __publicField(this, "children");
+      this.title = title;
+      this.url = url;
+      this.children = children;
+    }
+  }
   class SyncDataInfo {
     constructor() {
       __publicField(this, "browser", "chrome");
@@ -1575,24 +1592,13 @@ var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "
       __publicField(this, "bookmarks", []);
     }
   }
-  var BrowserType = /* @__PURE__ */ ((BrowserType2) => {
-    BrowserType2[BrowserType2["FIREFOX"] = 0] = "FIREFOX";
-    BrowserType2[BrowserType2["CHROME"] = 1] = "CHROME";
-    BrowserType2[BrowserType2["EDGE"] = 2] = "EDGE";
-    return BrowserType2;
-  })(BrowserType || {});
   var OperType = /* @__PURE__ */ ((OperType2) => {
     OperType2[OperType2["NONE"] = 0] = "NONE";
     OperType2[OperType2["SYNC"] = 1] = "SYNC";
+    OperType2[OperType2["UPLOAD"] = 2] = "UPLOAD";
+    OperType2[OperType2["DOWNLOAD"] = 3] = "DOWNLOAD";
     return OperType2;
   })(OperType || {});
-  var RootBookmarksType = /* @__PURE__ */ ((RootBookmarksType2) => {
-    RootBookmarksType2["MenuFolder"] = "MenuFolder";
-    RootBookmarksType2["ToolbarFolder"] = "ToolbarFolder";
-    RootBookmarksType2["UnfiledFolder"] = "UnfiledFolder";
-    RootBookmarksType2["MobileFolder"] = "MobileFolder";
-    return RootBookmarksType2;
-  })(RootBookmarksType || {});
   background;
   class WebDAVService {
     constructor(url, username, password) {
@@ -1810,228 +1816,114 @@ ${errorText}`);
     }
   }
   background;
-  let syncTimerId = null;
   const definition = defineBackground(() => {
-    browser.runtime.onInstalled.addListener(async (details) => {
-      console.log(`扩展已${details.reason}，版本: ${browser.runtime.getManifest().version}`);
-      try {
-        console.log("开始初始化远程书签数量...");
-        await initRemoteCount();
-        console.log("远程书签数量初始化完成");
-        console.log("开始初始化自动同步...");
-        await initAutoSync();
-        console.log("自动同步初始化完成");
-        if (details.reason === "install") {
-          console.log("首次安装扩展，执行额外初始化...");
-          await browser.storage.local.set({
-            hasLocalChanges: false,
-            syncIncomplete: false
-          });
-          setTimeout(async () => {
-            try {
-              console.log("首次安装，延迟执行远程书签检查...");
-              await checkRemoteChanges();
-            } catch (error) {
-              console.error("首次安装远程检查失败:", error);
-            }
-          }, 3e3);
-        }
-      } catch (error) {
-        console.error("扩展初始化过程中发生错误:", error);
-        browser.storage.local.set({
-          initError: String(error),
-          initErrorTime: Date.now()
-        }).catch((e) => console.error("记录初始化错误失败:", e));
-        setTimeout(async () => {
-          console.log("尝试延迟重新初始化...");
-          try {
-            await initRemoteCount();
-            await initAutoSync();
-          } catch (retryError) {
-            console.error("延迟重新初始化也失败:", retryError);
-          }
-        }, 5e3);
-      }
+    const SYNC_ALARM_NAME = "bookmark-sync-alarm";
+    let curOperType = OperType.NONE;
+    console.log("Background script 启动");
+    browser.action.setIcon({ path: iconLogo });
+    refreshLocalCount().catch((error) => {
+      console.error("初始化本地计数失败:", error);
+    });
+    initAutoSync().catch((error) => {
+      console.error("初始化自动同步失败:", error);
+      setTimeout(() => {
+        initAutoSync().catch((retryError) => {
+          console.error("重新初始化自动同步失败:", retryError);
+        });
+      }, 5e3);
     });
     browser.storage.onChanged.addListener((changes, area) => {
-      if (area === "sync" || area === "local") {
-        console.log("检测到存储变更:", changes);
+      if (area === "local") {
         if (changes.autoSync || changes.syncInterval) {
-          console.log("自动同步设置已变更，正在重新初始化...");
-          initAutoSync().catch((e) => console.error("重新初始化自动同步失败:", e));
+          console.log("检测到自动同步设置变化，重新初始化");
+          initAutoSync().catch((error) => {
+            console.error("重新初始化自动同步失败:", error);
+          });
         }
       }
     });
-    let lastSyncData = null;
-    let lastSyncTime = 0;
+    chrome.alarms.onAlarm.addListener((alarm) => {
+      if (alarm.name === SYNC_ALARM_NAME) {
+        console.log(`执行定时同步检查，当前时间: ${(/* @__PURE__ */ new Date()).toLocaleTimeString()}`);
+        browser.storage.local.set({ lastSyncTimerFired: Date.now() }).catch((e) => console.error("记录定时器触发时间失败:", e));
+        checkRemoteChanges().catch((error) => {
+          console.error("定时同步检查失败:", error);
+        });
+      }
+    });
     async function initAutoSync() {
       try {
-        console.log("开始初始化自动同步...");
-        stopAutoSync();
+        console.log(`[${(/* @__PURE__ */ new Date()).toLocaleString()}] 初始化自动同步设置`);
         const setting = await Setting.build();
-        console.log("获取到的设置信息:", {
-          autoSync: setting.autoSync,
-          syncInterval: setting.syncInterval
-        });
-        if (setting.autoSync) {
-          console.log(`准备启动自动同步，间隔: ${setting.syncInterval}秒`);
+        console.log(`[调试] 当前设置 - autoSync: ${setting.autoSync}, syncInterval: ${setting.syncInterval}`);
+        if (setting.autoSync && setting.syncInterval && setting.syncInterval > 0) {
+          console.log(`[${(/* @__PURE__ */ new Date()).toLocaleString()}] 自动同步已启用，间隔: ${setting.syncInterval}秒`);
           startAutoSync(setting.syncInterval);
         } else {
-          console.log("自动同步已禁用，不启动定时器");
+          console.log(`[${(/* @__PURE__ */ new Date()).toLocaleString()}] 自动同步未启用或间隔无效 - autoSync: ${setting.autoSync}, syncInterval: ${setting.syncInterval}`);
+          stopAutoSync();
         }
+        browser.storage.local.set({
+          autoSyncInitialized: true,
+          autoSyncInitTime: Date.now(),
+          autoSyncEnabled: setting.autoSync,
+          autoSyncInterval: setting.syncInterval
+        }).catch((e) => {
+          console.error("记录自动同步初始化状态失败:", e);
+        });
         try {
-          const data = await browser.storage.local.get("lastSyncTime");
-          if (data.lastSyncTime) {
-            lastSyncTime = Number(data.lastSyncTime);
-            console.log("已恢复最后同步时间:", new Date(lastSyncTime).toLocaleString());
+          const stored = await browser.storage.local.get(["lastSyncTime", "lastSyncData"]);
+          if (stored.lastSyncTime) {
+            console.log(`恢复上次同步时间: ${new Date(stored.lastSyncTime).toLocaleString()}`);
           }
-        } catch (e) {
-          console.error("恢复同步时间失败:", e);
-        }
-        try {
-          const data = await browser.storage.local.get("lastSyncDataCache");
-          if (data.lastSyncDataCache) {
-            try {
-              lastSyncData = JSON.parse(data.lastSyncDataCache);
-              console.log("已恢复同步基准数据:");
-              console.log(`- 基准时间: ${(lastSyncData == null ? void 0 : lastSyncData.lastModified) ? new Date(lastSyncData.lastModified).toLocaleString() : "未知"}`);
-              console.log(`- 同步版本: ${(lastSyncData == null ? void 0 : lastSyncData.syncVersion) || "未知"}`);
-              console.log(`- 浏览器: ${(lastSyncData == null ? void 0 : lastSyncData.browser) || "未知"}`);
-            } catch (parseError) {
-              console.error("解析缓存的同步基准数据失败:", parseError);
-              lastSyncData = null;
-            }
-          } else {
-            console.log("未找到缓存的同步基准数据，将在下次同步时创建");
+          if (stored.lastSyncData) {
+            console.log("恢复上次同步数据");
           }
-        } catch (e) {
-          console.error("恢复同步基准数据失败:", e);
+        } catch (recoverError) {
+          console.error("恢复同步状态失败:", recoverError);
         }
-        console.log("自动同步初始化完成");
       } catch (error) {
         console.error("初始化自动同步失败:", error);
       }
     }
     function startAutoSync(intervalSeconds) {
       try {
-        let scheduleNextSync = function() {
-          console.log(`安排下一次同步, 预计${safeInterval}秒后执行`);
-          try {
-            syncTimerId = setTimeout(() => {
-              console.log(`执行定时同步检查，当前时间: ${(/* @__PURE__ */ new Date()).toLocaleTimeString()}`);
-              browser.storage.local.set({ lastSyncTimerFired: Date.now() }).catch((e) => console.error("记录定时器触发时间失败:", e));
-              try {
-                console.log("快速更新远程书签计数...");
-                (async () => {
-                  try {
-                    const setting = await Setting.build();
-                    const service = await SyncServiceFactory.create(setting);
-                    const content = await service.get();
-                    if (content) {
-                      const syncdata = JSON.parse(content);
-                      if (syncdata.bookmarks) {
-                        const remoteCount = getBookmarkCount(syncdata.bookmarks);
-                        const storedData = await browser.storage.local.get("remoteCount");
-                        const storedRemoteCount = storedData.remoteCount || 0;
-                        if (remoteCount !== storedRemoteCount) {
-                          console.log(`快速更新: 远程书签计数 ${storedRemoteCount} -> ${remoteCount}`);
-                          await browser.storage.local.set({ remoteCount });
-                          try {
-                            browser.runtime.sendMessage({ name: "countsUpdated" });
-                          } catch (msgError) {
-                          }
-                        }
-                      }
-                    }
-                  } catch (e) {
-                    console.error("快速更新远程书签计数失败:", e);
-                  }
-                })();
-              } catch (countError) {
-                console.error("快速计数更新过程中发生错误:", countError);
-              }
-              try {
-                checkRemoteChanges().then(() => {
-                  console.log("同步检查完成，安排下一次检查");
-                  scheduleNextSync();
-                }).catch((error) => {
-                  console.error("同步检查出错，但仍将继续定时:", error);
-                  scheduleNextSync();
-                });
-              } catch (unexpectedError) {
-                console.error("执行同步检查过程中发生意外错误:", unexpectedError);
-                scheduleNextSync();
-              }
-            }, intervalMs);
-            browser.storage.local.set({
-              syncTimerStatus: "active",
-              syncTimerCreatedAt: Date.now(),
-              syncTimerIntervalMs: intervalMs
-            }).catch((e) => console.error("记录定时器状态失败:", e));
-            console.log(`定时器已创建，ID类型: ${typeof syncTimerId}`);
-          } catch (error) {
-            console.error("创建定时器失败:", error);
-            browser.storage.local.set({
-              syncTimerStatus: "error",
-              syncTimerError: String(error)
-            }).catch((e) => console.error("记录定时器错误失败:", e));
-            console.log("尝试在5秒后重新创建定时器");
-            setTimeout(() => {
-              console.log("重新尝试创建定时器");
-              scheduleNextSync();
-            }, 5e3);
-          }
-        };
         stopAutoSync();
-        const safeInterval = Math.max(1, intervalSeconds);
+        const safeInterval = Math.max(60, intervalSeconds);
         console.log(`准备启动自动同步，间隔: ${safeInterval}秒`);
         browser.storage.local.set({ actualSyncInterval: safeInterval, syncTimerStatus: "starting" }).catch((e) => console.error("保存实际同步间隔失败:", e));
-        const intervalMs = safeInterval * 1e3;
-        console.log(`计算后的间隔毫秒数: ${intervalMs}ms`);
-        scheduleNextSync();
-        console.log("立即执行首次同步检查");
-        try {
-          checkRemoteChanges().catch((error) => {
-            console.error("初始同步检查失败:", error);
-          });
-        } catch (error) {
-          console.error("执行初始同步检查时发生意外错误:", error);
-        }
-        console.log(`自动同步定时器已创建，间隔: ${safeInterval}秒`);
+        const intervalMinutes = safeInterval / 60;
+        console.log(`计算后的间隔分钟数: ${intervalMinutes}分钟`);
+        chrome.alarms.create(SYNC_ALARM_NAME, {
+          delayInMinutes: intervalMinutes,
+          periodInMinutes: intervalMinutes
+        });
+        browser.storage.local.set({
+          syncTimerStatus: "active",
+          syncTimerCreatedAt: Date.now(),
+          syncTimerIntervalMinutes: intervalMinutes
+        }).catch((e) => console.error("记录定时器状态失败:", e));
+        console.log(`自动同步闹钟已创建，间隔: ${intervalMinutes}分钟`);
+        checkRemoteChanges().catch((error) => {
+          console.error("立即同步检查失败:", error);
+        });
       } catch (error) {
         console.error("启动自动同步失败:", error);
         browser.storage.local.set({
-          syncTimerStatus: "failed",
+          syncTimerStatus: "start_error",
           startSyncError: String(error)
         }).catch((e) => console.error("记录启动自动同步失败状态失败:", e));
-        console.log("尝试在10秒后重新启动自动同步");
-        setTimeout(() => {
-          console.log("重新尝试启动自动同步");
-          startAutoSync(intervalSeconds);
-        }, 1e4);
       }
     }
     function stopAutoSync() {
       try {
         console.log("尝试停止自动同步");
-        browser.storage.local.set({ syncTimerStatus: "stopping" }).catch((e) => console.error("记录停止定时器状态失败:", e));
-        if (syncTimerId) {
-          console.log("清除定时器，类型:", typeof syncTimerId);
-          try {
-            clearTimeout(syncTimerId);
-            console.log("定时器已清除");
-          } catch (e) {
-            console.error("清除定时器失败:", e);
-          }
-          syncTimerId = null;
-        } else {
-          console.log("没有活动的定时器需要清除");
-        }
+        chrome.alarms.clear(SYNC_ALARM_NAME);
         browser.storage.local.set({
           syncTimerStatus: "stopped",
           syncTimerStoppedAt: Date.now()
-        }).catch((e) => console.error("记录定时器已停止状态失败:", e));
-        console.log("已停止自动同步");
+        }).catch((e) => console.error("记录停止定时器状态失败:", e));
+        console.log("自动同步已停止");
       } catch (error) {
         console.error("停止自动同步失败:", error);
         browser.storage.local.set({
@@ -2046,1055 +1938,400 @@ ${errorText}`);
         return;
       }
       try {
-        console.log("检查远程书签变化...");
+        console.log(`[${(/* @__PURE__ */ new Date()).toLocaleString()}] 开始检查远程书签变化...`);
         const setting = await Setting.build();
         const service = await SyncServiceFactory.create(setting);
         const content = await service.get();
         if (!content) {
-          console.log("远程文件不存在，跳过检查");
+          console.log("远程没有数据");
           return;
         }
-        const remoteData = JSON.parse(content);
-        if (remoteData.bookmarks) {
-          const remoteCount = getBookmarkCount(remoteData.bookmarks);
-          console.log(`检测到远程书签数量: ${remoteCount}`);
-          const storedData = await browser.storage.local.get("remoteCount");
-          const storedRemoteCount = storedData.remoteCount || 0;
-          if (remoteCount !== storedRemoteCount) {
-            console.log(`更新远程书签计数: ${storedRemoteCount} -> ${remoteCount}`);
-            await browser.storage.local.set({ remoteCount });
-            try {
-              browser.runtime.sendMessage({ name: "countsUpdated" });
-              console.log("已发送计数更新通知到所有页面");
-            } catch (msgError) {
-              console.log("发送计数更新通知失败，可能没有活动的popup页面");
-            }
-          }
-        }
-        if (!lastSyncData) {
-          lastSyncData = { ...remoteData };
-          console.log("首次获取远程数据，保存为基准并执行下载");
-          updateLastSyncTime();
-          await browser.storage.local.set({ lastSyncDataCache: JSON.stringify(lastSyncData) });
-          curOperType = OperType.SYNC;
-          try {
-            console.log("首次运行，执行书签下载...");
-            const downloadResult = await downloadBookmarks();
-            console.log(`首次下载结果: ${downloadResult ? "成功" : "失败"}`);
-            browser.notifications.create({
-              type: "basic",
-              iconUrl: iconLogo,
-              title: "书签同步",
-              message: downloadResult ? "首次同步成功，已下载远程书签" : "首次同步失败，请手动尝试下载"
-            });
-          } catch (error) {
-            console.error("首次下载失败:", error);
-            browser.notifications.create({
-              type: "basic",
-              iconUrl: iconLogo,
-              title: "书签同步错误",
-              message: `首次同步失败: ${error}`
-            });
-          } finally {
-            curOperType = OperType.NONE;
-          }
+        const syncdata = JSON.parse(content);
+        if (!syncdata.bookmarks) {
+          console.log("远程数据格式无效");
           return;
         }
-        if (remoteData.lastModified > lastSyncData.lastModified) {
-          console.log(`检测到远程书签有更新，远程修改时间: ${new Date(remoteData.lastModified).toLocaleString()}，本地基准时间: ${new Date(lastSyncData.lastModified).toLocaleString()}`);
-          console.log(`远程数据版本: ${remoteData.syncVersion || "未知"}，本地基准版本: ${lastSyncData.syncVersion || "未知"}`);
-          const hasLocalChanges = await browser.storage.local.get("hasLocalChanges").then((result2) => result2.hasLocalChanges === true).catch(() => false);
-          console.log(`本地是否有未同步的更改: ${hasLocalChanges}`);
-          browser.notifications.create({
-            type: "basic",
-            iconUrl: iconLogo,
-            title: "书签同步",
-            message: hasLocalChanges ? "检测到双向更改，正在智能合并..." : "检测到远程书签有更新，正在下载..."
-          });
-          curOperType = OperType.SYNC;
+        const remoteCount = getBookmarkCount(syncdata.bookmarks);
+        const storedData = await browser.storage.local.get("remoteCount");
+        const storedRemoteCount = storedData.remoteCount || 0;
+        console.log(`[${(/* @__PURE__ */ new Date()).toLocaleString()}] 远程书签计数: ${remoteCount}, 存储的计数: ${storedRemoteCount}`);
+        if (remoteCount !== storedRemoteCount) {
+          console.log(`检测到远程书签变化: ${storedRemoteCount} -> ${remoteCount}`);
+          await browser.storage.local.set({ remoteCount });
           try {
-            const remoteDataBeforeSync = { ...remoteData };
-            console.log("开始处理远程书签变更...");
-            if (hasLocalChanges) {
-              console.log("检测到本地有未同步更改，执行智能合并...");
-              const localBookmarks = await getBookmarks();
-              await mergeBookmarks(localBookmarks, remoteData.bookmarks);
-              const mergedBookmarks = await getBookmarks();
-              const newSyncData = new SyncDataInfo();
-              newSyncData.version = browser.runtime.getManifest().version;
-              newSyncData.createDate = remoteData.createDate;
-              newSyncData.lastModified = Date.now();
-              newSyncData.bookmarks = formatBookmarks(mergedBookmarks);
-              newSyncData.syncVersion = (remoteData.syncVersion || 0) + 1;
-              newSyncData.browser = navigator.userAgent;
-              console.log("上传智能合并后的书签...");
-              await service.update(newSyncData);
-              lastSyncData = { ...newSyncData };
-              await browser.storage.local.set({ hasLocalChanges: false });
-              console.log("智能合并并上传完成");
-              console.log(`已更新基准数据（合并后），基准时间: ${new Date(lastSyncData.lastModified).toLocaleString()}`);
-              await browser.storage.local.set({ lastSyncDataCache: JSON.stringify(lastSyncData) });
-              console.log("已将同步基准数据保存到本地存储");
-              await refreshLocalCount();
-              updateLastSyncTime();
-              browser.action.setBadgeText({ text: "" });
-              browser.notifications.create({
-                type: "basic",
-                iconUrl: iconLogo,
-                title: "书签同步",
-                message: "双向书签更改已智能合并"
-              });
-            } else {
-              console.log("本地无未同步更改，直接下载远程书签...");
-              let downloadSuccess = false;
-              let notificationMessage = "";
-              try {
-                console.log("使用与手动下载相同的流程执行下载...");
-                const downloadResult = await downloadBookmarks();
-                console.log(`下载远程书签结果: ${downloadResult ? "成功" : "失败"}`);
-                if (downloadResult) {
-                  lastSyncData = remoteDataBeforeSync;
-                  downloadSuccess = true;
-                  notificationMessage = "远程书签已成功下载并更新";
-                  console.log("下载成功，已更新同步基准");
-                  await browser.storage.local.set({ hasLocalChanges: false });
-                  console.log(`已更新基准数据（下载后），基准时间: ${new Date(lastSyncData.lastModified).toLocaleString()}`);
-                  await browser.storage.local.set({ lastSyncDataCache: JSON.stringify(lastSyncData) });
-                  console.log("已将同步基准数据保存到本地存储");
-                  await browser.storage.local.set({ hasLocalChanges: false });
-                  const currentBookmarks = await getBookmarks();
-                  const currentCount = getBookmarkCount(currentBookmarks);
-                  await browser.storage.local.set({ localCount: currentCount });
-                  console.log(`强制更新本地书签计数: ${currentCount}`);
-                  const remoteCount = getBookmarkCount(remoteData.bookmarks);
-                  await browser.storage.local.set({ remoteCount });
-                  console.log(`强制更新远程书签计数: ${remoteCount}`);
-                  updateLastSyncTime();
-                  browser.action.setBadgeText({ text: "" });
-                  try {
-                    browser.runtime.sendMessage({ name: "countsUpdated" });
-                    console.log("已发送计数更新通知");
-                  } catch (msgError) {
-                    console.log("发送计数更新通知失败，可能没有活动的popup页面");
-                  }
-                  if (currentCount < remoteCount * 0.9) {
-                    console.warn(`警告: 本地书签数量(${currentCount})与远程(${remoteCount})不一致，可能下载不完整`);
-                    await browser.storage.local.set({ syncIncomplete: true });
-                  } else {
-                    await browser.storage.local.set({ syncIncomplete: false });
-                  }
-                } else {
-                  notificationMessage = "自动下载远程书签失败，请稍后重试或手动下载";
-                  console.warn("下载失败，未更新同步基准");
-                }
-              } catch (downloadError) {
-                console.error("自动下载过程中发生错误:", downloadError);
-                notificationMessage = `自动下载失败: ${downloadError}`;
-                console.warn("下载出错，未更新同步基准");
-              }
-              browser.notifications.create({
-                type: "basic",
-                iconUrl: iconLogo,
-                title: "书签同步",
-                message: notificationMessage
-              });
-            }
-          } catch (error) {
-            console.error("处理远程书签变更失败:", error);
-            browser.notifications.create({
-              type: "basic",
-              iconUrl: iconLogo,
-              title: "书签同步错误",
-              message: `同步失败: ${error}`
-            });
-          } finally {
-            curOperType = OperType.NONE;
+            browser.runtime.sendMessage({ name: "countsUpdated" });
+          } catch (msgError) {
           }
-        } else {
-          console.log("远程书签无变化，最后检查时间: " + (/* @__PURE__ */ new Date()).toLocaleString());
-        }
-      } catch (error) {
-        console.error("检查远程书签变化失败:", error);
-        browser.notifications.create({
-          type: "basic",
-          iconUrl: iconLogo,
-          title: "书签同步错误",
-          message: `检查远程书签失败: ${error}`
-        });
-      }
-    }
-    async function autoUploadChanges() {
-      if (curOperType === OperType.SYNC) {
-        console.log("正在进行同步操作，跳过自动上传");
-        return;
-      }
-      try {
-        const setting = await Setting.build();
-        if (!setting.autoSync) {
-          console.log("自动同步未启用，跳过自动上传");
-          return;
-        }
-        console.log("检测到本地书签变化，准备自动上传");
-        browser.notifications.create({
-          type: "basic",
-          iconUrl: iconLogo,
-          title: "书签同步",
-          message: "检测到本地书签变化，正在上传..."
-        });
-        curOperType = OperType.SYNC;
-        await uploadBookmarks();
-        curOperType = OperType.NONE;
-        browser.action.setBadgeText({ text: "" });
-        await refreshLocalCount();
-        updateLastSyncTime();
-        browser.notifications.create({
-          type: "basic",
-          iconUrl: iconLogo,
-          title: "书签同步",
-          message: "本地书签已成功上传"
-        });
-      } catch (error) {
-        console.error("自动上传书签失败:", error);
-        curOperType = OperType.NONE;
-        browser.notifications.create({
-          type: "basic",
-          iconUrl: iconLogo,
-          title: "书签同步错误",
-          message: `上传书签失败: ${error}`
-        });
-      }
-    }
-    let curOperType = OperType.NONE;
-    let curBrowserType = BrowserType.CHROME;
-    async function initRemoteCount() {
-      try {
-        const setting = await Setting.build();
-        const service = await SyncServiceFactory.create(setting);
-        const content = await service.get();
-        if (content) {
-          const syncdata = JSON.parse(content);
-          if (syncdata.bookmarks) {
-            const count = getBookmarkCount(syncdata.bookmarks);
-            await browser.storage.local.set({ remoteCount: count });
-          }
-        }
-      } catch (error) {
-        console.error("初始化远程书签数量失败:", error);
-        await browser.storage.local.set({ remoteCount: 0 });
-      }
-    }
-    browser.runtime.onMessage.addListener((message, sender, sendResponse) => {
-      const msg = message;
-      if (msg.name === "upload") {
-        curOperType = OperType.SYNC;
-        (async () => {
-          try {
-            await uploadBookmarks();
-            curOperType = OperType.NONE;
-            browser.action.setBadgeText({ text: "" });
-            await refreshLocalCount();
-            sendResponse(true);
-          } catch (error) {
-            curOperType = OperType.NONE;
-            console.error("上传失败:", error);
-            sendResponse(false);
-          }
-        })();
-      }
-      if (msg.name === "download") {
-        curOperType = OperType.SYNC;
-        (async () => {
+          console.log("远程书签已更新，开始自动下载更新本地书签...");
           try {
             await downloadBookmarks();
-            curOperType = OperType.NONE;
-            browser.action.setBadgeText({ text: "" });
-            await refreshLocalCount();
-            sendResponse(true);
-          } catch (error) {
-            curOperType = OperType.NONE;
-            console.error("下载失败:", error);
-            sendResponse(false);
-          }
-        })();
-      }
-      if (msg.name === "setting") {
-        browser.runtime.openOptionsPage().then(() => {
-          sendResponse(true);
-        }).catch(() => {
-          sendResponse(false);
-        });
-      }
-      if (msg.name === "getSetting") {
-        (async () => {
-          try {
-            const setting = await Setting.build();
-            const result2 = {
-              useWebDAV: setting.useWebDAV,
-              webDAVUrl: setting.webDAVUrl,
-              autoSync: setting.autoSync,
-              syncInterval: setting.syncInterval
-            };
-            try {
-              const service = await SyncServiceFactory.create(setting);
-              const content = await service.get();
-              if (content) {
-                const syncdata = JSON.parse(content);
-                if (syncdata.bookmarks) {
-                  const count = getBookmarkCount(syncdata.bookmarks);
-                  await browser.storage.local.set({ remoteCount: count });
-                }
-              }
-            } catch (error) {
-              console.error("获取远程书签数量失败:", error);
-              await browser.storage.local.set({ remoteCount: 0 });
-            }
-            sendResponse(result2);
-          } catch (error) {
-            console.error("获取设置失败:", error);
-            sendResponse({});
-          }
-        })();
-      }
-      if (msg.name === "updateSetting") {
-        (async () => {
-          try {
-            console.log("收到设置更新消息:", msg.setting);
-            const setting = await Setting.build();
-            let settingsChanged = false;
-            if (msg.setting) {
-              if (msg.setting.useWebDAV !== void 0) {
-                setting.useWebDAV = msg.setting.useWebDAV;
-                settingsChanged = true;
-              }
-              if (msg.setting.webDAVUrl !== void 0) {
-                setting.webDAVUrl = msg.setting.webDAVUrl;
-                settingsChanged = true;
-              }
-              if (msg.setting.webDAVUsername !== void 0) {
-                setting.webDAVUsername = msg.setting.webDAVUsername;
-                settingsChanged = true;
-              }
-              if (msg.setting.webDAVPassword !== void 0) {
-                setting.webDAVPassword = msg.setting.webDAVPassword;
-                settingsChanged = true;
-              }
-              const autoSyncChanged = msg.setting.autoSync !== void 0 && setting.autoSync !== msg.setting.autoSync;
-              const intervalChanged = msg.setting.syncInterval !== void 0 && setting.syncInterval !== msg.setting.syncInterval;
-              if (msg.setting.autoSync !== void 0) {
-                setting.autoSync = msg.setting.autoSync;
-                settingsChanged = true;
-              }
-              if (msg.setting.syncInterval !== void 0) {
-                setting.syncInterval = msg.setting.syncInterval;
-                settingsChanged = true;
-              }
-              if (settingsChanged) {
-                console.log("保存设置变更:", {
-                  autoSync: setting.autoSync,
-                  syncInterval: setting.syncInterval,
-                  useWebDAV: setting.useWebDAV,
-                  webDAVUrl: setting.webDAVUrl
-                });
-                await setting.save();
-              }
-              if (autoSyncChanged || intervalChanged) {
-                if (setting.autoSync) {
-                  console.log(`自动同步设置已更新: 已启用, 间隔 ${setting.syncInterval} 秒`);
-                  stopAutoSync();
-                  startAutoSync(setting.syncInterval);
-                } else {
-                  stopAutoSync();
-                  console.log("自动同步设置已更新: 已禁用");
-                }
-              }
-            }
-            sendResponse(true);
-          } catch (error) {
-            console.error("更新设置失败:", error);
-            sendResponse(false);
-          }
-        })();
-      }
-      if (msg.name === "testWebDAVConnection") {
-        (async () => {
-          var _a2;
-          try {
-            console.log("收到测试WebDAV连接消息:", msg.config);
-            if (!msg.config || !msg.config.webDAVUrl || !msg.config.webDAVUsername || !msg.config.webDAVPassword) {
-              console.error("测试连接配置信息不完整");
-              sendResponse(false);
-              return;
-            }
-            const setting = await Setting.build();
-            const testSetting = setting.clone();
-            testSetting.webDAVUrl = msg.config.webDAVUrl;
-            testSetting.webDAVUsername = msg.config.webDAVUsername;
-            testSetting.webDAVPassword = msg.config.webDAVPassword;
-            testSetting.useWebDAV = true;
-            console.log("创建WebDAV服务进行测试...");
-            const service = await SyncServiceFactory.create(testSetting);
-            console.log("开始测试连接...");
-            const result2 = await ((_a2 = service.test) == null ? void 0 : _a2.call(service));
-            console.log("测试结果:", result2);
-            sendResponse(result2 || false);
-          } catch (error) {
-            console.error("测试WebDAV连接失败:", error);
-            sendResponse(false);
-          }
-        })();
-      }
-      return true;
-    });
-    browser.bookmarks.onCreated.addListener((id, info) => {
-      if (curOperType === OperType.NONE) {
-        browser.action.setBadgeText({ text: "!" });
-        browser.action.setBadgeBackgroundColor({ color: "#F00" });
-        refreshLocalCount();
-        browser.storage.local.set({ hasLocalChanges: true }).catch((e) => console.error("标记本地变更失败:", e));
-        setTimeout(async () => {
-          await autoUploadChanges();
-        }, 2e3);
-      }
-    });
-    browser.bookmarks.onChanged.addListener((id, info) => {
-      if (curOperType === OperType.NONE) {
-        browser.action.setBadgeText({ text: "!" });
-        browser.action.setBadgeBackgroundColor({ color: "#F00" });
-        browser.storage.local.set({ hasLocalChanges: true }).catch((e) => console.error("标记本地变更失败:", e));
-        setTimeout(async () => {
-          await autoUploadChanges();
-        }, 2e3);
-      }
-    });
-    browser.bookmarks.onMoved.addListener((id, info) => {
-      if (curOperType === OperType.NONE) {
-        browser.action.setBadgeText({ text: "!" });
-        browser.action.setBadgeBackgroundColor({ color: "#F00" });
-        browser.storage.local.set({ hasLocalChanges: true }).catch((e) => console.error("标记本地变更失败:", e));
-        setTimeout(async () => {
-          await autoUploadChanges();
-        }, 2e3);
-      }
-    });
-    browser.bookmarks.onRemoved.addListener((id, info) => {
-      if (curOperType === OperType.NONE) {
-        browser.action.setBadgeText({ text: "!" });
-        browser.action.setBadgeBackgroundColor({ color: "#F00" });
-        refreshLocalCount();
-        browser.storage.local.set({ hasLocalChanges: true }).catch((e) => console.error("标记本地变更失败:", e));
-        setTimeout(async () => {
-          await autoUploadChanges();
-        }, 2e3);
-      }
-    });
-    async function uploadBookmarks() {
-      try {
-        let setting = await Setting.build();
-        const service = await SyncServiceFactory.create(setting);
-        console.log("开始上传书签");
-        let bookmarks = await getBookmarks();
-        let syncdata = new SyncDataInfo();
-        syncdata.version = browser.runtime.getManifest().version;
-        syncdata.createDate = Date.now();
-        const currentTime = Date.now();
-        syncdata.lastModified = currentTime;
-        console.log(`设置上传数据的修改时间: ${new Date(currentTime).toLocaleString()}`);
-        const remoteContent = await service.get();
-        if (remoteContent) {
-          try {
-            const remoteData = JSON.parse(remoteContent);
-            if (lastSyncData && remoteData.lastModified > lastSyncData.lastModified) {
-              console.log(`检测到可能的冲突，远程数据已更新`);
-              console.log(`远程修改时间: ${new Date(remoteData.lastModified).toLocaleString()}`);
-              console.log(`本地基准时间: ${new Date(lastSyncData.lastModified).toLocaleString()}`);
-              browser.notifications.create({
-                type: "basic",
-                iconUrl: iconLogo,
-                title: "书签同步冲突",
-                message: "检测到远程书签已被修改，正在合并变更..."
-              });
-              console.log("开始智能合并本地和远程变更...");
-              const remoteBookmarks = remoteData.bookmarks;
-              await mergeBookmarks(bookmarks, remoteBookmarks);
-              bookmarks = await getBookmarks();
-              syncdata.bookmarks = formatBookmarks(bookmarks);
-              syncdata.syncVersion = (remoteData.syncVersion || 0) + 1;
-              syncdata.createDate = remoteData.createDate;
-              console.log(`冲突合并完成，新版本号: ${syncdata.syncVersion}`);
-            } else {
-              syncdata.bookmarks = formatBookmarks(bookmarks);
-              syncdata.syncVersion = (remoteData.syncVersion || 0) + 1;
-              syncdata.createDate = remoteData.createDate;
-              console.log(`无冲突，新版本号: ${syncdata.syncVersion}`);
-            }
-          } catch (error) {
-            console.error("解析远程数据失败:", error);
-            syncdata.bookmarks = formatBookmarks(bookmarks);
-            syncdata.syncVersion = 1;
-            console.log("解析远程数据失败，使用本地数据，版本号: 1");
+            console.log("自动下载更新完成");
+          } catch (downloadError) {
+            console.error("自动下载更新失败:", downloadError);
+            console.log("自动下载失败，请手动同步");
           }
         } else {
-          syncdata.bookmarks = formatBookmarks(bookmarks);
-          syncdata.syncVersion = 1;
-          console.log("远程无数据，直接上传，版本号: 1");
+          console.log("远程书签无变化");
         }
-        syncdata.browser = navigator.userAgent;
-        console.log("准备更新到远程服务器");
-        console.log(`上传数据详情: 版本=${syncdata.syncVersion}, 修改时间=${new Date(syncdata.lastModified).toLocaleString()}`);
-        await service.update(syncdata);
-        console.log("更新成功");
-        lastSyncData = { ...syncdata };
-        console.log(`更新同步基准数据: 修改时间=${new Date(lastSyncData.lastModified).toLocaleString()}, 版本=${lastSyncData.syncVersion}`);
-        await browser.storage.local.set({ hasLocalChanges: false });
-        const count = getBookmarkCount(syncdata.bookmarks);
-        await browser.storage.local.set({ remoteCount: count });
-        console.log(`更新远程书签计数: ${count}`);
-        await browser.storage.local.set({ lastSyncDataCache: JSON.stringify(lastSyncData) });
+      } catch (error) {
+        console.error("检查远程变化失败:", error);
+      }
+    }
+    browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+      console.log("收到消息:", msg);
+      if (msg.name === "upload") {
+        uploadBookmarks().then(() => {
+          sendResponse({ success: true });
+        }).catch((error) => {
+          console.error("上传失败:", error);
+          sendResponse({ success: false, error: error.message });
+        });
         return true;
+      }
+      if (msg.name === "download") {
+        downloadBookmarks().then(() => {
+          sendResponse({ success: true });
+        }).catch((error) => {
+          console.error("下载失败:", error);
+          sendResponse({ success: false, error: error.message });
+        });
+        return true;
+      }
+      if (msg.name === "getSetting") {
+        Setting.build().then((setting) => {
+          sendResponse({
+            success: true,
+            setting: {
+              useWebDAV: setting.useWebDAV,
+              webDAVUrl: setting.webDAVUrl,
+              webDAVUsername: setting.webDAVUsername,
+              webDAVPassword: setting.webDAVPassword,
+              autoSync: setting.autoSync,
+              syncInterval: setting.syncInterval
+            }
+          });
+        }).catch((error) => {
+          console.error("获取设置失败:", error);
+          sendResponse({ success: false, error: error.message });
+        });
+        return true;
+      }
+      if (msg.name === "updateSetting") {
+        if (msg.setting) {
+          Setting.build().then(async (setting) => {
+            if (msg.setting.useWebDAV !== void 0) setting.useWebDAV = msg.setting.useWebDAV;
+            if (msg.setting.webDAVUrl !== void 0) setting.webDAVUrl = msg.setting.webDAVUrl;
+            if (msg.setting.webDAVUsername !== void 0) setting.webDAVUsername = msg.setting.webDAVUsername;
+            if (msg.setting.webDAVPassword !== void 0) setting.webDAVPassword = msg.setting.webDAVPassword;
+            if (msg.setting.autoSync !== void 0) setting.autoSync = msg.setting.autoSync;
+            if (msg.setting.syncInterval !== void 0) setting.syncInterval = msg.setting.syncInterval;
+            await setting.save();
+            await initAutoSync();
+            sendResponse({ success: true });
+          }).catch((error) => {
+            console.error("更新设置失败:", error);
+            sendResponse({ success: false, error: error.message });
+          });
+        } else {
+          sendResponse({ success: false, error: "缺少设置数据" });
+        }
+        return true;
+      }
+      if (msg.name === "testWebDAVConnection") {
+        if (msg.config) {
+          Setting.build().then(async (testSetting) => {
+            try {
+              testSetting.useWebDAV = true;
+              testSetting.webDAVUrl = msg.config.webDAVUrl;
+              testSetting.webDAVUsername = msg.config.webDAVUsername;
+              testSetting.webDAVPassword = msg.config.webDAVPassword;
+              const service = await SyncServiceFactory.create(testSetting);
+              await service.get();
+              sendResponse({ success: true, message: "连接成功" });
+            } catch (error) {
+              console.error("WebDAV连接测试失败:", error);
+              sendResponse({ success: false, error: error.message });
+            }
+          }).catch((error) => {
+            console.error("创建测试设置失败:", error);
+            sendResponse({ success: false, error: "创建测试设置失败: " + error.message });
+          });
+        } else {
+          sendResponse({ success: false, error: "缺少配置数据" });
+        }
+        return true;
+      }
+      return false;
+    });
+    browser.bookmarks.onCreated.addListener((id, info) => {
+      console.log("书签已创建:", id);
+      autoUploadChanges();
+    });
+    browser.bookmarks.onChanged.addListener((id, info) => {
+      console.log("书签已更改:", id);
+      autoUploadChanges();
+    });
+    browser.bookmarks.onMoved.addListener((id, info) => {
+      console.log("书签已移动:", id);
+      autoUploadChanges();
+    });
+    browser.bookmarks.onRemoved.addListener((id, info) => {
+      console.log("书签已删除:", id);
+      autoUploadChanges();
+    });
+    async function uploadBookmarks() {
+      if (curOperType !== OperType.NONE) {
+        console.log("当前正在进行其他操作，跳过上传");
+        return;
+      }
+      curOperType = OperType.UPLOAD;
+      try {
+        console.log("开始上传书签...");
+        const setting = await Setting.build();
+        const service = await SyncServiceFactory.create(setting);
+        const bookmarks = await getBookmarks();
+        const syncData = new SyncDataInfo();
+        syncData.bookmarks = bookmarks;
+        syncData.lastModified = Date.now();
+        syncData.version = "1.0.0";
+        await service.update(syncData);
+        const localCount = getBookmarkCount(bookmarks);
+        await browser.storage.local.set({
+          localCount,
+          remoteCount: localCount
+        });
+        updateLastSyncTime();
+        console.log("书签上传完成");
+        try {
+          browser.runtime.sendMessage({ name: "countsUpdated" });
+        } catch (msgError) {
+        }
       } catch (error) {
         console.error("上传书签失败:", error);
         throw error;
+      } finally {
+        curOperType = OperType.NONE;
       }
     }
     async function downloadBookmarks() {
+      if (curOperType !== OperType.NONE) {
+        console.log("当前正在进行其他操作，跳过下载");
+        return;
+      }
+      curOperType = OperType.DOWNLOAD;
       try {
-        let setting = await Setting.build();
+        console.log("开始下载书签...");
+        const setting = await Setting.build();
         const service = await SyncServiceFactory.create(setting);
-        console.log("开始下载书签");
-        console.log("从远程服务器获取数据");
         const content = await service.get();
         if (!content) {
-          console.error("远程文件不存在，无法下载书签");
-          throw new Error("远程文件不存在");
+          throw new Error("远程没有数据");
         }
-        console.log("解析书签数据");
-        let syncdata;
-        try {
-          syncdata = JSON.parse(content);
-          console.log(`远程数据版本: ${syncdata.version}, 同步版本: ${syncdata.syncVersion || "未知"}`);
-          console.log(`远程数据修改时间: ${new Date(syncdata.lastModified).toLocaleString()}`);
-        } catch (parseError) {
-          console.error("解析远程数据失败:", parseError);
-          throw new Error(`解析远程数据失败: ${parseError}`);
+        const syncdata = JSON.parse(content);
+        if (!syncdata.bookmarks) {
+          throw new Error("远程数据格式无效");
         }
-        if (!syncdata.bookmarks || syncdata.bookmarks.length === 0) {
-          console.error("远程书签数据为空，无法应用到本地");
-          throw new Error("远程书签数据为空");
-        }
+        await createBookmarkTree(syncdata.bookmarks);
         const remoteCount = getBookmarkCount(syncdata.bookmarks);
-        console.log(`远程书签数量: ${remoteCount}`);
-        const hasLocalChanges = await browser.storage.local.get("hasLocalChanges").then((result2) => result2.hasLocalChanges === true).catch(() => false);
-        console.log(`本地是否有未同步的更改: ${hasLocalChanges}`);
-        lastSyncData = { ...syncdata };
-        await browser.storage.local.set({ lastSyncDataCache: JSON.stringify(lastSyncData) });
-        console.log("已更新同步基准数据");
-        if (hasLocalChanges) {
-          console.log("检测到本地有未同步的更改，执行智能合并而非直接覆盖");
-          const localBookmarks = await getBookmarks();
-          return await mergeBookmarks(localBookmarks, syncdata.bookmarks);
-        } else {
-          console.log("没有检测到本地更改，执行标准下载替换");
-          console.log("清理本地书签");
-          let bookmarks = await getBookmarks();
-          const rootFolders = [];
-          if (curBrowserType === BrowserType.CHROME) {
-            rootFolders.push("1", "2", "3");
-          } else {
-            rootFolders.push("toolbar_____", "menu________", "unfiled_____", "mobile______");
-          }
-          console.log(`当前浏览器类型: ${curBrowserType === BrowserType.CHROME ? "Chrome" : "Firefox"}`);
-          console.log(`将尝试清除根文件夹: ${rootFolders.join(", ")}`);
-          const validRootFolders = [];
-          for (const rootId of rootFolders) {
-            try {
-              const folder = await browser.bookmarks.get(rootId);
-              if (folder && folder.length > 0) {
-                validRootFolders.push(rootId);
-                console.log(`根文件夹 ${rootId} 验证存在`);
-              } else {
-                console.log(`根文件夹 ${rootId} 不存在，将跳过`);
-              }
-            } catch (error) {
-              console.log(`获取根文件夹 ${rootId} 失败，将跳过: ${error}`);
-            }
-          }
-          console.log(`实际有效的根文件夹: ${validRootFolders.join(", ")}`);
-          let deleteErrors = 0;
-          for (const rootId of validRootFolders) {
-            try {
-              console.log(`开始清除根文件夹 ${rootId} 下的内容...`);
-              const children = await browser.bookmarks.getChildren(rootId);
-              if (children.length === 0) {
-                console.log(`根文件夹 ${rootId} 下没有子项，无需清除`);
-                continue;
-              }
-              for (const child of children) {
-                try {
-                  await browser.bookmarks.removeTree(child.id);
-                  console.log(`已删除: ${child.title} (ID: ${child.id})`);
-                } catch (removeError) {
-                  console.error(`无法删除 ${child.title} (ID: ${child.id}):`, removeError);
-                  deleteErrors++;
-                }
-                await new Promise((resolve) => setTimeout(resolve, 10));
-              }
-              console.log(`根文件夹 ${rootId} 清除完成`);
-            } catch (rootError) {
-              console.error(`处理根文件夹 ${rootId} 时出错:`, rootError);
-              deleteErrors++;
-            }
-          }
-          if (deleteErrors > 0) {
-            console.warn(`删除书签过程中发生 ${deleteErrors} 个错误，这可能会影响新书签的创建`);
-          }
-          const checkAfterDelete = async () => {
-            let empty = true;
-            for (const rootId of validRootFolders) {
-              try {
-                const remaining = await browser.bookmarks.getChildren(rootId);
-                if (remaining.length > 0) {
-                  console.warn(`警告: 根文件夹 ${rootId} 删除后仍有 ${remaining.length} 个子项`);
-                  empty = false;
-                }
-              } catch (checkError) {
-                console.error(`检查根文件夹 ${rootId} 时出错:`, checkError);
-              }
-            }
-            return empty;
-          };
-          const isClean = await checkAfterDelete();
-          if (!isClean) {
-            console.warn("警告: 部分根文件夹未能完全清空，这可能导致同步不完全");
-            console.log("尝试第二次清除根文件夹内容...");
-            for (const rootId of validRootFolders) {
-              try {
-                const remaining = await browser.bookmarks.getChildren(rootId);
-                for (const child of remaining) {
-                  try {
-                    await browser.bookmarks.removeTree(child.id);
-                    console.log(`第二次尝试删除: ${child.title}`);
-                  } catch (retryError) {
-                    console.error(`第二次尝试删除失败: ${child.title}`, retryError);
-                  }
-                  await new Promise((resolve) => setTimeout(resolve, 50));
-                }
-              } catch (retryRootError) {
-                console.error(`第二次清除根文件夹 ${rootId} 失败:`, retryRootError);
-              }
-            }
-          }
-          console.log("创建新书签");
-          try {
-            console.log("开始创建书签树...");
-            await createBookmarkTree(syncdata.bookmarks);
-            console.log("书签树创建成功");
-            const newBookmarks = await getBookmarks();
-            const newCount = getBookmarkCount(newBookmarks);
-            console.log(`验证: 创建后的书签数量为 ${newCount}，期望数量为 ${remoteCount}`);
-            if (newCount < remoteCount * 0.8) {
-              console.warn(`书签创建不完整: 只有 ${newCount}/${remoteCount} 个书签被创建，但将继续执行`);
-              if (newCount < remoteCount * 0.5) {
-                console.log("尝试第二次创建书签...");
-                await createBookmarkTree(syncdata.bookmarks);
-                const finalBookmarks = await getBookmarks();
-                const finalCount = getBookmarkCount(finalBookmarks);
-                console.log(`第二次创建后: 书签数量为 ${finalCount}，期望数量为 ${remoteCount}`);
-                if (finalCount < remoteCount * 0.9) {
-                  console.warn(`警告: 即使在第二次尝试后，书签创建仍不完整 (${finalCount}/${remoteCount})`);
-                  await browser.storage.local.set({ syncIncomplete: true });
-                } else {
-                  await browser.storage.local.set({ syncIncomplete: false });
-                }
-              }
-            } else {
-              await browser.storage.local.set({ syncIncomplete: false });
-            }
-          } catch (createError) {
-            console.error("创建书签树失败:", createError);
-            await browser.storage.local.set({ syncIncomplete: true, lastSyncError: String(createError) });
-            throw new Error(`创建书签树失败: ${createError}`);
-          }
-        }
-        await browser.storage.local.set({ hasLocalChanges: false });
+        await refreshLocalCount();
         await browser.storage.local.set({ remoteCount });
-        console.log(`下载完成，书签数量: ${remoteCount}`);
-        const finalLocalBookmarks = await getBookmarks();
-        const finalLocalCount = getBookmarkCount(finalLocalBookmarks);
-        await browser.storage.local.set({ localCount: finalLocalCount });
-        console.log(`最终本地书签数量: ${finalLocalCount}`);
-        if (lastSyncData) {
-          console.log(`确认同步基准数据，基准时间: ${new Date(lastSyncData.lastModified).toLocaleString()}`);
-          await browser.storage.local.set({ lastSyncDataCache: JSON.stringify(lastSyncData) });
-        }
         updateLastSyncTime();
-        await browser.storage.local.set({ syncIncomplete: false });
-        return true;
+        console.log("书签下载完成");
+        try {
+          browser.runtime.sendMessage({ name: "countsUpdated" });
+        } catch (msgError) {
+        }
       } catch (error) {
         console.error("下载书签失败:", error);
-        await browser.storage.local.set({ lastSyncError: String(error), syncIncomplete: true });
         throw error;
+      } finally {
+        curOperType = OperType.NONE;
       }
     }
     async function getBookmarks() {
-      let bookmarkTree = await browser.bookmarks.getTree();
-      if (bookmarkTree && bookmarkTree[0].id === "root________") {
-        curBrowserType = BrowserType.FIREFOX;
-      } else {
-        curBrowserType = BrowserType.CHROME;
+      const bookmarkTreeNodes = await browser.bookmarks.getTree();
+      const rootNode = bookmarkTreeNodes[0];
+      const result2 = [];
+      if (rootNode.children) {
+        for (const child of rootNode.children) {
+          if (child.title === "书签栏" || child.title === "Bookmarks bar" || child.title === "Bookmarks Bar" || child.id === "1") {
+            const toolbarFolder = new BookmarkInfo("ToolbarFolder");
+            toolbarFolder.id = "toolbar_____";
+            toolbarFolder.children = formatBookmarks(child.children || []);
+            if (toolbarFolder.children && toolbarFolder.children.length > 0) {
+              result2.push(toolbarFolder);
+            }
+          } else if (child.title === "其他书签" || child.title === "Other bookmarks" || child.title === "Other Bookmarks" || child.id === "2") {
+            const unfiledFolder = new BookmarkInfo("UnfiledFolder");
+            unfiledFolder.id = "unfiled_____";
+            unfiledFolder.children = formatBookmarks(child.children || []);
+            if (unfiledFolder.children && unfiledFolder.children.length > 0) {
+              result2.push(unfiledFolder);
+            }
+          } else if (child.title === "移动设备书签" || child.title === "Mobile bookmarks" || child.title === "Mobile Bookmarks" || child.id === "3") {
+            const mobileFolder = new BookmarkInfo("MobileFolder");
+            mobileFolder.id = "mobile______";
+            mobileFolder.children = formatBookmarks(child.children || []);
+            if (mobileFolder.children && mobileFolder.children.length > 0) {
+              result2.push(mobileFolder);
+            }
+          }
+        }
       }
-      return bookmarkTree;
+      return result2;
     }
     async function createBookmarkTree(bookmarkList) {
       if (!bookmarkList || bookmarkList.length === 0) {
-        console.log("要创建的书签列表为空，跳过");
         return;
       }
-      const rootFoldersMap = /* @__PURE__ */ new Map();
-      if (curBrowserType == BrowserType.FIREFOX) {
-        const firefoxRoots = ["menu________", "toolbar_____", "unfiled_____", "mobile______"];
-        for (const rootId of firefoxRoots) {
-          try {
-            const folder = await browser.bookmarks.get(rootId);
-            if (folder && folder.length > 0) {
-              console.log(`Firefox根文件夹 ${rootId} 存在`);
-              rootFoldersMap.set(rootId, rootId);
+      const bookmarkTreeNodes = await browser.bookmarks.getTree();
+      const rootNode = bookmarkTreeNodes[0];
+      if (rootNode.children) {
+        for (const child of rootNode.children) {
+          if (child.id && child.children) {
+            for (const grandChild of child.children) {
+              if (grandChild.id) {
+                try {
+                  await browser.bookmarks.removeTree(grandChild.id);
+                } catch (error) {
+                  console.error("删除书签失败:", error);
+                }
+              }
             }
-          } catch (error) {
-            console.log(`Firefox根文件夹 ${rootId} 不存在: ${error}`);
-          }
-        }
-      } else {
-        const chromeRoots = ["1", "2", "3"];
-        for (const rootId of chromeRoots) {
-          try {
-            const folder = await browser.bookmarks.get(rootId);
-            if (folder && folder.length > 0) {
-              console.log(`Chrome根文件夹 ${rootId} 存在`);
-              rootFoldersMap.set(rootId, rootId);
-            }
-          } catch (error) {
-            console.log(`Chrome根文件夹 ${rootId} 不存在: ${error}`);
           }
         }
       }
-      let defaultFolderId = "2";
-      if (curBrowserType == BrowserType.FIREFOX) {
-        defaultFolderId = "unfiled_____";
+      const folderMap = /* @__PURE__ */ new Map();
+      if (rootNode.children) {
+        for (const child of rootNode.children) {
+          if (child.title === "书签栏" || child.title === "Bookmarks bar" || child.title === "Bookmarks Bar" || child.id === "1") {
+            folderMap.set("ToolbarFolder", child.id);
+            folderMap.set("toolbar_____", child.id);
+          } else if (child.title === "其他书签" || child.title === "Other bookmarks" || child.title === "Other Bookmarks" || child.id === "2") {
+            folderMap.set("UnfiledFolder", child.id);
+            folderMap.set("unfiled_____", child.id);
+          } else if (child.title === "移动设备书签" || child.title === "Mobile bookmarks" || child.title === "Mobile Bookmarks" || child.id === "3") {
+            folderMap.set("MobileFolder", child.id);
+            folderMap.set("mobile______", child.id);
+          }
+        }
       }
-      if (!rootFoldersMap.has(defaultFolderId)) {
-        if (rootFoldersMap.size > 0) {
-          defaultFolderId = rootFoldersMap.keys().next().value;
-          console.log(`默认文件夹不存在，使用 ${defaultFolderId} 作为替代`);
+      for (const bookmark of bookmarkList) {
+        let targetParentId = void 0;
+        if (bookmark.title === "ToolbarFolder" || bookmark.id === "toolbar_____") {
+          targetParentId = folderMap.get("ToolbarFolder");
+          if (bookmark.children) {
+            for (const child of bookmark.children) {
+              await createBookmarkRecursive(child, targetParentId);
+            }
+          }
+        } else if (bookmark.title === "UnfiledFolder" || bookmark.id === "unfiled_____") {
+          targetParentId = folderMap.get("UnfiledFolder");
+          if (bookmark.children) {
+            for (const child of bookmark.children) {
+              await createBookmarkRecursive(child, targetParentId);
+            }
+          }
+        } else if (bookmark.title === "MobileFolder" || bookmark.id === "mobile______") {
+          targetParentId = folderMap.get("MobileFolder");
+          if (bookmark.children) {
+            for (const child of bookmark.children) {
+              await createBookmarkRecursive(child, targetParentId);
+            }
+          }
         } else {
-          console.error("没有找到任何有效的根文件夹，无法创建书签");
-          return;
-        }
-      }
-      const getValidParentId = async (proposedId) => {
-        if (typeof proposedId !== "string" || !proposedId) {
-          return defaultFolderId;
-        }
-        try {
-          const result2 = await browser.bookmarks.get(proposedId);
-          if (result2 && result2.length > 0) {
-            return proposedId;
-          }
-        } catch (error) {
-          console.log(`父ID ${proposedId} 无效: ${error}`);
-        }
-        return defaultFolderId;
-      };
-      for (const node of bookmarkList) {
-        if (node.title === RootBookmarksType.MenuFolder || node.title === RootBookmarksType.MobileFolder || node.title === RootBookmarksType.ToolbarFolder || node.title === RootBookmarksType.UnfiledFolder) {
-          let targetParentId = defaultFolderId;
-          if (curBrowserType === BrowserType.FIREFOX) {
-            switch (node.title) {
-              case RootBookmarksType.MenuFolder:
-                targetParentId = rootFoldersMap.has("menu________") ? "menu________" : defaultFolderId;
-                break;
-              case RootBookmarksType.MobileFolder:
-                targetParentId = rootFoldersMap.has("mobile______") ? "mobile______" : defaultFolderId;
-                break;
-              case RootBookmarksType.ToolbarFolder:
-                targetParentId = rootFoldersMap.has("toolbar_____") ? "toolbar_____" : defaultFolderId;
-                break;
-              case RootBookmarksType.UnfiledFolder:
-                targetParentId = rootFoldersMap.has("unfiled_____") ? "unfiled_____" : defaultFolderId;
-                break;
-            }
-          } else {
-            switch (node.title) {
-              case RootBookmarksType.MobileFolder:
-                targetParentId = rootFoldersMap.has("3") ? "3" : defaultFolderId;
-                break;
-              case RootBookmarksType.ToolbarFolder:
-                targetParentId = rootFoldersMap.has("1") ? "1" : defaultFolderId;
-                break;
-              case RootBookmarksType.UnfiledFolder:
-              case RootBookmarksType.MenuFolder:
-                targetParentId = rootFoldersMap.has("2") ? "2" : defaultFolderId;
-                break;
-            }
-          }
-          if (node.children && node.children.length > 0) {
-            for (const child of node.children) {
-              if (child) {
-                child.parentId = targetParentId;
-              }
-            }
-            await createBookmarkTree(node.children);
-          }
-          continue;
-        }
-        try {
-          const validParentId = await getValidParentId(node.parentId);
-          console.log(`创建书签: ${node.title}${node.url ? ", URL: " + node.url : " (文件夹)"}, 使用父ID: ${validParentId}`);
-          let createdNode;
-          try {
-            createdNode = await browser.bookmarks.create({
-              parentId: validParentId,
-              title: node.title,
-              url: node.url
-            });
-            console.log(`书签创建成功: ${node.title}, 新ID: ${createdNode.id}`);
-          } catch (createError) {
-            console.error(`创建书签失败: ${node.title}`, createError);
-            if (node.url) {
-              try {
-                console.log(`尝试将 ${node.title} 作为文件夹创建`);
-                createdNode = await browser.bookmarks.create({
-                  parentId: validParentId,
-                  title: node.title
-                });
-                console.log(`作为文件夹创建成功: ${node.title}, 新ID: ${createdNode.id}`);
-              } catch (folderError) {
-                console.error(`作为文件夹创建也失败: ${node.title}`, folderError);
-                continue;
-              }
-            } else {
-              continue;
-            }
-          }
-          if (createdNode && createdNode.id && node.children && node.children.length > 0) {
-            const createdNodeId = createdNode.id;
-            for (const child of node.children) {
-              child.parentId = createdNodeId;
-            }
-            await createBookmarkTree(node.children);
-          }
-        } catch (nodeError) {
-          console.error(`处理书签节点失败: ${node.title}`, nodeError);
+          targetParentId = folderMap.get("ToolbarFolder") || (rootNode.children && rootNode.children[0] ? rootNode.children[0].id : void 0);
+          await createBookmarkRecursive(bookmark, targetParentId);
         }
       }
     }
-    function getBookmarkCount(bookmarkList) {
-      let count = 0;
-      if (bookmarkList) {
-        bookmarkList.forEach((c) => {
-          if (c.url) {
-            count = count + 1;
-          } else {
-            count = count + getBookmarkCount(c.children);
+    async function createBookmarkRecursive(bookmark, parentId) {
+      try {
+        if (bookmark.url) {
+          await browser.bookmarks.create({
+            parentId,
+            title: bookmark.title,
+            url: bookmark.url
+          });
+        } else {
+          const folder = await browser.bookmarks.create({
+            parentId,
+            title: bookmark.title
+          });
+          if (bookmark.children) {
+            for (const child of bookmark.children) {
+              await createBookmarkRecursive(child, folder.id);
+            }
           }
-        });
+        }
+      } catch (error) {
+        console.error("创建书签失败:", error);
+      }
+    }
+    function getBookmarkCount(bookmarkList) {
+      if (!bookmarkList) return 0;
+      let count = 0;
+      for (const bookmark of bookmarkList) {
+        if (bookmark.url) {
+          count++;
+        }
+        if (bookmark.children) {
+          count += getBookmarkCount(bookmark.children);
+        }
       }
       return count;
     }
     async function refreshLocalCount() {
-      let bookmarkList = await getBookmarks();
-      const count = getBookmarkCount(bookmarkList);
-      await browser.storage.local.set({ localCount: count });
+      const bookmarks = await getBookmarks();
+      const localCount = getBookmarkCount(bookmarks);
+      await browser.storage.local.set({ localCount });
     }
     function updateLastSyncTime() {
-      lastSyncTime = Date.now();
-      browser.storage.local.set({ lastSyncTime });
-      console.log("更新最后同步时间:", new Date(lastSyncTime).toLocaleString());
+      const now = Date.now();
+      browser.storage.local.set({ lastSyncTime: now }).catch((e) => console.error("更新同步时间失败:", e));
+    }
+    async function autoUploadChanges() {
+      try {
+        const setting = await Setting.build();
+        if (setting.autoSync) {
+          console.log("检测到书签变化，准备自动上传");
+          setTimeout(() => {
+            uploadBookmarks().catch((error) => {
+              console.error("自动上传失败:", error);
+            });
+          }, 2e3);
+        }
+      } catch (error) {
+        console.error("自动上传检查失败:", error);
+      }
     }
     function formatBookmarks(bookmarks) {
-      if (bookmarks[0].children) {
-        for (let a2 of bookmarks[0].children) {
-          switch (a2.id) {
-            case "1":
-            case "toolbar_____":
-              a2.title = RootBookmarksType.ToolbarFolder;
-              break;
-            case "menu________":
-              a2.title = RootBookmarksType.MenuFolder;
-              break;
-            case "2":
-            case "unfiled_____":
-              a2.title = RootBookmarksType.UnfiledFolder;
-              break;
-            case "3":
-            case "mobile______":
-              a2.title = RootBookmarksType.MobileFolder;
-              break;
-          }
+      if (!bookmarks || bookmarks.length === 0) {
+        return void 0;
+      }
+      const result2 = [];
+      for (const bookmark of bookmarks) {
+        const formatted = format(bookmark);
+        if (formatted) {
+          result2.push(formatted);
         }
       }
-      let a = format(bookmarks[0]);
-      return a.children;
+      return result2.length > 0 ? result2 : void 0;
     }
     function format(b) {
-      var _a2;
-      b.dateAdded = void 0;
-      b.dateGroupModified = void 0;
-      b.id = void 0;
-      b.index = void 0;
-      b.parentId = void 0;
-      b.type = void 0;
-      b.unmodifiable = void 0;
+      const result2 = {
+        id: b.id,
+        title: b.title || "",
+        url: b.url,
+        dateAdded: b.dateAdded,
+        dateGroupModified: b.dateGroupModified,
+        index: b.index,
+        parentId: b.parentId
+      };
       if (b.children && b.children.length > 0) {
-        (_a2 = b.children) == null ? void 0 : _a2.map((c) => format(c));
+        result2.children = formatBookmarks(b.children);
       }
-      return b;
-    }
-    function createBookmarkMap(bookmarks) {
-      const urlMap = {};
-      const folderMap = {};
-      function traverse(items, path = "") {
-        if (!items) return;
-        for (const item of items) {
-          const currentPath = path ? `${path}/${item.title}` : item.title;
-          if (item.url) {
-            urlMap[item.url] = item;
-          } else {
-            folderMap[currentPath] = item;
-          }
-          if (item.children && item.children.length > 0) {
-            traverse(item.children, currentPath);
-          }
-        }
-      }
-      traverse(bookmarks);
-      return { urlMap, folderMap };
-    }
-    async function mergeBookmarks(localBookmarks, remoteBookmarks) {
-      console.log("开始智能合并本地和远程书签");
-      try {
-        if (!remoteBookmarks || remoteBookmarks.length === 0) {
-          console.warn("远程书签为空，保留本地书签");
-          return true;
-        }
-        const localMaps = createBookmarkMap(localBookmarks);
-        const remoteMaps = createBookmarkMap(remoteBookmarks);
-        const localMap = localMaps.urlMap;
-        const remoteMap = remoteMaps.urlMap;
-        console.log(`本地书签映射创建完成，URL条目数: ${Object.keys(localMap).length}，文件夹条目数: ${Object.keys(localMaps.folderMap).length}`);
-        console.log(`远程书签映射创建完成，URL条目数: ${Object.keys(remoteMap).length}，文件夹条目数: ${Object.keys(remoteMaps.folderMap).length}`);
-        const toAdd = [];
-        const toUpdate = [];
-        const toDelete = [];
-        for (const url in remoteMap) {
-          if (!localMap[url]) {
-            console.log(`发现新书签需要添加: ${remoteMap[url].title}, URL: ${url}`);
-            toAdd.push(remoteMap[url]);
-          } else if (localMap[url].title !== remoteMap[url].title) {
-            console.log(`发现书签需要更新: ${localMap[url].title} -> ${remoteMap[url].title}, URL: ${url}`);
-            toUpdate.push({
-              id: localMap[url].id || "",
-              title: remoteMap[url].title,
-              url
-            });
-          }
-        }
-        for (const url in localMap) {
-          if (!remoteMap[url]) {
-            console.log(`发现书签需要删除: ${localMap[url].title}, URL: ${url}`);
-            toDelete.push(url);
-          }
-        }
-        console.log(`需要添加 ${toAdd.length} 个远程书签到本地`);
-        console.log(`需要更新 ${toUpdate.length} 个本地书签`);
-        console.log(`需要删除 ${toDelete.length} 个本地书签`);
-        if (toDelete.length > 0) {
-          console.log("开始删除不在远程的本地书签...");
-          const allBookmarkNodes = await browser.bookmarks.search({});
-          for (const url of toDelete) {
-            const matchingNodes = allBookmarkNodes.filter((node) => node.url === url);
-            for (const node of matchingNodes) {
-              try {
-                console.log(`删除书签: ${node.title}, URL: ${url}, ID: ${node.id}`);
-                await browser.bookmarks.remove(node.id);
-              } catch (error) {
-                console.error(`删除书签失败: ${node.title}, URL: ${url}`, error);
-              }
-            }
-          }
-        }
-        if (toUpdate.length > 0) {
-          console.log("开始更新本地书签...");
-          for (const item of toUpdate) {
-            try {
-              console.log(`更新书签: ID=${item.id}, 标题从旧标题变为 "${item.title}", URL: ${item.url}`);
-              await browser.bookmarks.update(item.id, {
-                title: item.title
-              });
-            } catch (error) {
-              console.error(`更新书签失败: ID=${item.id}, 新标题="${item.title}"`, error);
-            }
-          }
-        }
-        if (toAdd.length > 0) {
-          console.log("开始添加远程书签到本地...");
-          try {
-            console.log("正在映射远程文件夹结构到本地");
-            const allLocalFolders = await browser.bookmarks.search({});
-            const localFolderMap = /* @__PURE__ */ new Map();
-            const rootFolderIds = {};
-            if (curBrowserType === BrowserType.CHROME) {
-              rootFolderIds[RootBookmarksType.ToolbarFolder] = "1";
-              rootFolderIds[RootBookmarksType.UnfiledFolder] = "2";
-              rootFolderIds[RootBookmarksType.MobileFolder] = "3";
-            } else {
-              rootFolderIds[RootBookmarksType.MenuFolder] = "menu________";
-              rootFolderIds[RootBookmarksType.ToolbarFolder] = "toolbar_____";
-              rootFolderIds[RootBookmarksType.UnfiledFolder] = "unfiled_____";
-              rootFolderIds[RootBookmarksType.MobileFolder] = "mobile______";
-            }
-            async function addBookmarkWithStructure(bookmark, defaultParentId) {
-              try {
-                let parentId = defaultParentId;
-                if (!bookmark.url) {
-                  console.log(`创建文件夹: ${bookmark.title}`);
-                  const newFolder = await browser.bookmarks.create({
-                    parentId,
-                    title: bookmark.title
-                  });
-                  if (bookmark.children && bookmark.children.length > 0) {
-                    for (const child of bookmark.children) {
-                      await addBookmarkWithStructure(child, newFolder.id);
-                    }
-                  }
-                } else {
-                  console.log(`添加书签: ${bookmark.title}, URL: ${bookmark.url}`);
-                  await browser.bookmarks.create({
-                    parentId,
-                    title: bookmark.title,
-                    url: bookmark.url
-                  });
-                }
-              } catch (error) {
-                console.error(`添加书签结构失败: ${bookmark.title}`, error);
-              }
-            }
-            for (const bookmark of toAdd) {
-              let defaultParentId = "2";
-              if (curBrowserType === BrowserType.FIREFOX) {
-                defaultParentId = "unfiled_____";
-              }
-              await addBookmarkWithStructure(bookmark, defaultParentId);
-            }
-          } catch (error) {
-            console.error("批量添加书签过程中发生错误:", error);
-          }
-        }
-        console.log("智能合并完成");
-        return true;
-      } catch (error) {
-        console.error("智能合并书签时发生错误:", error);
-        return false;
-      }
+      return result2;
     }
   });
   background;

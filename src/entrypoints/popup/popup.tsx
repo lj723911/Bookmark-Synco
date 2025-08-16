@@ -40,7 +40,12 @@ const Popup = () => {
       const result = await browser.storage.local.get(['remoteCount']);
       setRemoteCount(Number(result.remoteCount) || 0);
       // 同时触发后台更新远程数量
-      browser.runtime.sendMessage({ name: 'getSetting' });
+      try {
+        await browser.runtime.sendMessage({ name: 'getSetting' });
+      } catch (msgError) {
+        // 忽略消息发送错误，这通常发生在background script还未完全加载时
+        console.log('发送getSetting消息失败，可能background script还未准备好:', msgError);
+      }
     } catch (error) {
       console.error('获取远程书签数量失败:', error);
     }
@@ -178,14 +183,19 @@ const Popup = () => {
         }
 
         // 发送测试连接消息给后台
-        const result = await browser.runtime.sendMessage({
-          name: 'testWebDAVConnection',
-          config: {
-            webDAVUrl: tempSettings.webDAVUrl,
-            webDAVUsername: tempSettings.webDAVUsername,
-            webDAVPassword: tempSettings.webDAVPassword
-          }
-        });
+        let result;
+        try {
+          result = await browser.runtime.sendMessage({
+            name: 'testWebDAVConnection',
+            config: {
+              webDAVUrl: tempSettings.webDAVUrl,
+              webDAVUsername: tempSettings.webDAVUsername,
+              webDAVPassword: tempSettings.webDAVPassword
+            }
+          });
+        } catch (msgError) {
+          throw new Error('无法连接到后台服务，请刷新扩展后重试');
+        }
         
         setTestResult({
           success: result,
