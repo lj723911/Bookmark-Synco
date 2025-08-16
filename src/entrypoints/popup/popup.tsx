@@ -1,15 +1,21 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
-import { browser } from 'wxt/browser';
 import './popup.css';
+import { Setting } from '../../utils/setting';
+
+// 使用全局的chrome API
+const browser = chrome;
 
 type ButtonState = 'idle' | 'loading' | 'success' | 'error';
+type PageState = 'main' | 'settings';
 
 const Popup = () => {
   const [localCount, setLocalCount] = useState(0);
   const [remoteCount, setRemoteCount] = useState(0);
   const [uploadState, setUploadState] = useState<ButtonState>('idle');
   const [downloadState, setDownloadState] = useState<ButtonState>('idle');
+  const [currentPage, setCurrentPage] = useState<PageState>('main');
+  const [setting, setSetting] = useState<Setting | null>(null);
 
   // 获取本地书签数量
   const updateLocalCount = async () => {
@@ -49,6 +55,13 @@ const Popup = () => {
   useEffect(() => {
     updateCounts();
     
+    // 加载设置
+    const loadSetting = async () => {
+      const loadedSetting = await Setting.build();
+      setSetting(loadedSetting);
+    };
+    loadSetting();
+    
     // 添加消息监听器，用于接收后台的计数更新通知
     const messageListener = (message: any) => {
       if (message.name === 'countsUpdated') {
@@ -68,7 +81,7 @@ const Popup = () => {
 
   const handleUpload = () => {
     setUploadState('loading');
-    browser.runtime.sendMessage({ name: 'upload' }).then((success) => {
+    browser.runtime.sendMessage({ name: 'upload' }).then((success: boolean) => {
       setUploadState(success ? 'success' : 'error');
       updateCounts();
       setTimeout(() => setUploadState('idle'), 1000);
@@ -80,7 +93,7 @@ const Popup = () => {
 
   const handleDownload = () => {
     setDownloadState('loading');
-    browser.runtime.sendMessage({ name: 'download' }).then((success) => {
+    browser.runtime.sendMessage({ name: 'download' }).then((success: boolean) => {
       setDownloadState(success ? 'success' : 'error');
       updateCounts();
       setTimeout(() => setDownloadState('idle'), 1000);
@@ -91,7 +104,16 @@ const Popup = () => {
   };
 
   const handleSetting = () => {
-    browser.runtime.sendMessage({ name: 'setting' });
+    setCurrentPage('settings');
+  };
+
+  const handleBackToMain = () => {
+    setCurrentPage('main');
+  };
+
+  const handleSettingChange = async (newSetting: Setting) => {
+    await newSetting.save();
+    setSetting(newSetting);
   };
 
   const getButtonClass = (state: ButtonState) => {
@@ -121,6 +143,194 @@ const Popup = () => {
     }
   };
 
+  // 设置页面组件
+  const SettingsPage = () => {
+    const [tempSettings, setTempSettings] = useState({
+      webDAVUrl: setting?.webDAVUrl || '',
+      webDAVUsername: setting?.webDAVUsername || '',
+      webDAVPassword: setting?.webDAVPassword || '',
+      useWebDAV: setting?.useWebDAV || false,
+      autoSync: setting?.autoSync || false,
+      syncInterval: setting?.syncInterval || 60
+    });
+    const [testing, setTesting] = useState(false);
+    const [testResult, setTestResult] = useState<{
+      success: boolean;
+      message: string;
+    } | null>(null);
+
+    const updateTempSettings = (updates: Partial<typeof tempSettings>) => {
+      setTempSettings(prev => ({ ...prev, ...updates }));
+      setTestResult(null);
+    };
+
+    const handleTestConnection = async () => {
+      try {
+        setTesting(true);
+        setTestResult(null);
+
+        if (!tempSettings.webDAVUrl || !tempSettings.webDAVUsername || !tempSettings.webDAVPassword) {
+          setTestResult({
+            success: false,
+            message: '请填写完整的 WebDAV 配置信息'
+          });
+          return;
+        }
+
+        // 发送测试连接消息给后台
+        const result = await browser.runtime.sendMessage({
+          name: 'testWebDAVConnection',
+          config: {
+            webDAVUrl: tempSettings.webDAVUrl,
+            webDAVUsername: tempSettings.webDAVUsername,
+            webDAVPassword: tempSettings.webDAVPassword
+          }
+        });
+        
+        setTestResult({
+          success: result,
+          message: result ? '连接成功！WebDAV 服务器可以正常访问。' : '连接失败，请检查配置信息。'
+        });
+      } catch (error) {
+        setTestResult({
+          success: false,
+          message: '连接失败：' + (error instanceof Error ? error.message : String(error))
+        });
+      } finally {
+        setTesting(false);
+      }
+    };
+
+    const handleSave = async () => {
+      if (setting) {
+        const newSetting = setting.clone();
+        newSetting.webDAVUrl = tempSettings.webDAVUrl;
+        newSetting.webDAVUsername = tempSettings.webDAVUsername;
+        newSetting.webDAVPassword = tempSettings.webDAVPassword;
+        newSetting.useWebDAV = tempSettings.useWebDAV;
+        newSetting.autoSync = tempSettings.autoSync;
+        newSetting.syncInterval = Math.max(1, tempSettings.syncInterval);
+        
+        await handleSettingChange(newSetting);
+        
+        // 通知后台更新设置
+        try {
+          browser.runtime.sendMessage({ 
+            name: 'updateSetting', 
+            setting: {
+              useWebDAV: newSetting.useWebDAV,
+              webDAVUrl: newSetting.webDAVUrl,
+              webDAVUsername: newSetting.webDAVUsername, 
+              webDAVPassword: newSetting.webDAVPassword,
+              autoSync: newSetting.autoSync,
+              syncInterval: newSetting.syncInterval
+            }
+          });
+        } catch (error) {
+          console.error('发送设置更新消息失败:', error);
+        }
+        
+        handleBackToMain();
+      }
+    };
+
+    return (
+      <div className="popup-container">
+        <div className="popup-header">
+          <button className="btn-back" onClick={handleBackToMain}>← 返回</button>
+          <h3>Bookmark Sync 设置</h3>
+        </div>
+        <div className="popup-content settings-content">
+          <div className="settings-section">
+            <h4>WebDAV 设置</h4>
+            <div className="form-group">
+              <label>WebDAV 服务器地址:</label>
+              <input
+                type="text"
+                value={tempSettings.webDAVUrl}
+                onChange={(e) => updateTempSettings({ webDAVUrl: e.target.value })}
+                placeholder="https://your-webdav-server.com/path"
+              />
+              <small className="form-text">请输入完整的 WebDAV 服务器地址，例如：https://dav.jianguoyun.com/dav/</small>
+            </div>
+            <div className="form-group">
+              <label>用户名:</label>
+              <input
+                type="text"
+                value={tempSettings.webDAVUsername}
+                onChange={(e) => updateTempSettings({ webDAVUsername: e.target.value })}
+              />
+            </div>
+            <div className="form-group">
+              <label>密码:</label>
+              <input
+                type="password"
+                value={tempSettings.webDAVPassword}
+                onChange={(e) => updateTempSettings({ webDAVPassword: e.target.value })}
+              />
+            </div>
+            <div className="form-group">
+              <button
+                className={`btn btn-secondary ${testing ? 'btn-loading' : ''}`}
+                onClick={handleTestConnection}
+                disabled={testing || !tempSettings.webDAVUrl || !tempSettings.webDAVUsername || !tempSettings.webDAVPassword}
+              >
+                {testing ? '测试中...' : '测试连接'}
+              </button>
+            </div>
+            {testResult && (
+              <div className={`alert ${testResult.success ? 'alert-success' : 'alert-error'}`}>
+                {testResult.message}
+                {!testResult.success && (
+                  <div className="alert-detail">
+                    请打开浏览器开发者工具（F12），切换到 Console 标签查看详细错误信息。
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+          
+          <div className="settings-section">
+            <h4>自动同步设置</h4>
+            <div className="form-group">
+              <label className="checkbox-label">
+                <input
+                  type="checkbox"
+                  checked={tempSettings.autoSync}
+                  onChange={(e) => updateTempSettings({ autoSync: e.target.checked })}
+                />
+                <span>启用自动同步</span>
+              </label>
+              <small className="form-text">启用后，浏览器将自动检测远程书签变化并同步</small>
+            </div>
+            <div className="form-group">
+              <label>同步间隔（秒）:</label>
+              <input
+                type="number"
+                value={tempSettings.syncInterval}
+                onChange={(e) => updateTempSettings({ syncInterval: parseInt(e.target.value) || 60 })}
+                disabled={!tempSettings.autoSync}
+                min="1"
+              />
+              <small className="form-text">浏览器将每隔指定秒数自动检查远程书签变化</small>
+            </div>
+          </div>
+          
+          <div className="settings-button-group">
+            <button className="btn btn-primary" onClick={handleSave}>
+              保存设置
+            </button>
+          </div>
+        </div>
+      </div>
+    );
+  };
+
+  // 根据当前页面状态渲染不同内容
+  if (currentPage === 'settings') {
+    return setting ? <SettingsPage /> : <div className="popup-container"><div className="popup-content">加载中...</div></div>;
+  }
+
   return (
     <div className="popup-container">
       <div className="popup-header">
@@ -128,8 +338,14 @@ const Popup = () => {
       </div>
       <div className="popup-content">
         <div className="bookmark-count">
-          <div>本地书签：{localCount}</div>
-          <div>远程书签：{remoteCount}</div>
+          <div>
+            <span>📱 本地书签</span>
+            <span className="count-number">{localCount}</span>
+          </div>
+          <div>
+            <span>☁️ 远程书签</span>
+            <span className="count-number">{remoteCount}</span>
+          </div>
         </div>
         <div className="button-group">
           <button 
@@ -137,6 +353,7 @@ const Popup = () => {
             onClick={handleUpload}
             disabled={uploadState !== 'idle'}
           >
+            <span className="btn-icon">⬆️</span>
             {getButtonText(uploadState, 'upload')}
           </button>
           <button 
@@ -144,9 +361,13 @@ const Popup = () => {
             onClick={handleDownload}
             disabled={downloadState !== 'idle'}
           >
+            <span className="btn-icon">⬇️</span>
             {getButtonText(downloadState, 'download')}
           </button>
-          <button className="btn btn-secondary" onClick={handleSetting}>设置</button>
+          <button className="btn btn-secondary" onClick={handleSetting}>
+            <span className="btn-icon">⚙️</span>
+            设置
+          </button>
         </div>
       </div>
     </div>

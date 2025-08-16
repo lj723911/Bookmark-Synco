@@ -10,7 +10,7 @@ import { ISyncService } from '../utils/sync-service'
 let syncTimerId: ReturnType<typeof setTimeout> | null = null;
 
 interface MessageType {
-  name: 'upload' | 'download' | 'setting' | 'getSetting' | 'updateSetting' | 'closeOptionsPage';
+  name: 'upload' | 'download' | 'setting' | 'getSetting' | 'updateSetting' | 'closeOptionsPage' | 'testWebDAVConnection';
   setting?: {
     useWebDAV?: boolean;
     webDAVUrl?: string;
@@ -19,6 +19,11 @@ interface MessageType {
     autoSync?: boolean;
     syncInterval?: number;
   }; // 用于updateSetting消息传递设置数据
+  config?: {
+    webDAVUrl: string;
+    webDAVUsername: string;
+    webDAVPassword: string;
+  }; // 用于testWebDAVConnection消息传递测试配置
 }
 
 export default defineBackground(() => {
@@ -894,6 +899,39 @@ export default defineBackground(() => {
         });
       
       sendResponse(true);
+    }
+    if (msg.name === 'testWebDAVConnection') {
+      (async () => {
+        try {
+          console.log('收到测试WebDAV连接消息:', msg.config);
+          
+          if (!msg.config || !msg.config.webDAVUrl || !msg.config.webDAVUsername || !msg.config.webDAVPassword) {
+            console.error('测试连接配置信息不完整');
+            sendResponse(false);
+            return;
+          }
+          
+          // 创建临时设置对象进行测试
+          const setting = await Setting.build();
+          const testSetting = setting.clone();
+          testSetting.webDAVUrl = msg.config.webDAVUrl;
+          testSetting.webDAVUsername = msg.config.webDAVUsername;
+          testSetting.webDAVPassword = msg.config.webDAVPassword;
+          testSetting.useWebDAV = true;
+          
+          console.log('创建WebDAV服务进行测试...');
+          const service = await SyncServiceFactory.create(testSetting);
+          
+          console.log('开始测试连接...');
+          const result = await service.test?.();
+          console.log('测试结果:', result);
+          
+          sendResponse(result || false);
+        } catch (error) {
+          console.error('测试WebDAV连接失败:', error);
+          sendResponse(false);
+        }
+      })();
     }
     return true;
   });
