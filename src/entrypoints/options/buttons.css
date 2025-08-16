@@ -1,0 +1,71 @@
+/* 按钮样式优化 */
+
+/* 所有按钮的基础样式 */
+.btn {
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 500;
+  transition: all 0.25s ease;
+  padding: 8px 16px;
+  outline: none;
+  position: relative;
+  overflow: hidden;
+}
+
+/* 按钮点击效果 */
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* 禁用按钮状态 */
+.btn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+/* 取消按钮样式 */
+.btn-secondary {
+  background-color: #f8f9fa;
+  color: #4a5568;
+  border: 1px solid #e2e8f0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+.btn-secondary:hover, .btn-secondary:focus {
+  background-color: #edf2f7;
+  color: #2d3748;
+  border-color: #cbd5e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* 保存按钮样式 */
+.btn-primary {
+  background-color: #4299e1;
+  border-color: #4299e1;
+  color: white;
+  box-shadow: 0 1px 3px rgba(66, 153, 225, 0.3);
+}
+
+.btn-primary:hover, .btn-primary:focus {
+  background-color: #3182ce;
+  border-color: #3182ce;
+  box-shadow: 0 3px 6px rgba(49, 130, 206, 0.4);
+}
+
+/* 底部按钮容器样式 */
+.button-container {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #eee;
+}
+
+/* 按钮尺寸调整 */
+.action-button {
+  min-width: 85px;
+  border-radius: 6px;
+  padding: 8px 16px;
+}
