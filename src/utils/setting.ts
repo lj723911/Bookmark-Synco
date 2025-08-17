@@ -6,24 +6,33 @@ export interface SettingData {
     webDAVUsername: string;
     webDAVPassword: string;
     autoSync: boolean; // 是否启用自动同步
-    syncInterval: number; // 同步间隔（秒）
+    syncInterval: number; // 同步间隔（分钟）
     [key: string]: string | boolean | number;
 }
+
+export const DefaultSetting: SettingData = {
+    useWebDAV: false,
+    webDAVUrl: '',
+    webDAVUsername: '',
+    webDAVPassword: '',
+    autoSync: false,
+    syncInterval: 1,
+};
 
 export class Setting {
     private data: SettingData;
     private static instance: Setting;
     private static sync: OptionsSync<SettingData>;
 
-    private constructor() {
-        this.data = {
+    private constructor(data?: Partial<SettingData>) {
+        this.data = Object.assign({
             useWebDAV: false,
             webDAVUrl: '',
             webDAVUsername: '',
             webDAVPassword: '',
             autoSync: false,
-            syncInterval: 10
-        };
+            syncInterval: 1,
+        }, data);
     }
 
     public static async build(): Promise<Setting> {

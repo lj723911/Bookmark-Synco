@@ -156,7 +156,7 @@ const Popup = () => {
       webDAVPassword: setting?.webDAVPassword || '',
       useWebDAV: setting?.useWebDAV || false,
       autoSync: setting?.autoSync || false,
-      syncInterval: setting?.syncInterval || 60
+      syncInterval: setting?.syncInterval || 1
     });
     const [testing, setTesting] = useState(false);
     const [testResult, setTestResult] = useState<{
@@ -314,15 +314,15 @@ const Popup = () => {
               <small className="form-text">启用后，浏览器将自动检测远程书签变化并同步</small>
             </div>
             <div className="form-group">
-              <label>同步间隔（秒）:</label>
+              <label>同步间隔（分钟）:</label>
               <input
                 type="number"
                 value={tempSettings.syncInterval}
-                onChange={(e) => updateTempSettings({ syncInterval: parseInt(e.target.value) || 60 })}
+                onChange={(e) => updateTempSettings({ syncInterval: Math.max(1, Math.floor(parseInt(e.target.value) || 1)) })}
                 disabled={!tempSettings.autoSync}
                 min="1"
               />
-              <small className="form-text">浏览器将每隔指定秒数自动检查远程书签变化</small>
+              <small className="form-text">浏览器将每隔指定分钟数自动检查远程书签变化</small>
             </div>
           </div>
           

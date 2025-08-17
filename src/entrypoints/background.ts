@@ -10,6 +10,13 @@ export default defineBackground(() => {
   
   // 设置图标
   browser.action.setIcon({ path: iconLogo });
+  try {
+    // 初始化徽标：背景色为红色，默认不显示文本
+    browser.action.setBadgeText({ text: '' });
+    browser.action.setBadgeBackgroundColor({ color: '#ff3b30' });
+  } catch (e) {
+    console.warn('初始化徽标失败:', e);
+  }
   
   // 初始化本地和远程计数
   refreshLocalCount().catch((error: any) => {
@@ -36,6 +43,11 @@ export default defineBackground(() => {
         initAutoSync().catch((error: any) => {
           console.error('重新初始化自动同步失败:', error);
         });
+      }
+      
+      // 计数变化时，同步徽标状态
+      if (changes.localCount || changes.remoteCount) {
+        reconcileBadge();
       }
     }
   });
@@ -65,7 +77,7 @@ export default defineBackground(() => {
       console.log(`[调试] 当前设置 - autoSync: ${setting.autoSync}, syncInterval: ${setting.syncInterval}`);
       
       if (setting.autoSync && setting.syncInterval && setting.syncInterval > 0) {
-        console.log(`[${new Date().toLocaleString()}] 自动同步已启用，间隔: ${setting.syncInterval}秒`);
+        console.log(`[${new Date().toLocaleString()}] 自动同步已启用，间隔: ${setting.syncInterval}分钟`);
         startAutoSync(setting.syncInterval);
       } else {
         console.log(`[${new Date().toLocaleString()}] 自动同步未启用或间隔无效 - autoSync: ${setting.autoSync}, syncInterval: ${setting.syncInterval}`);
@@ -101,28 +113,28 @@ export default defineBackground(() => {
   }
   
   // 启动自动同步
-  function startAutoSync(intervalSeconds: number) {
+  function startAutoSync(intervalMinutes: number) {
     try {
       // 先清除可能存在的定时器
       stopAutoSync();
       
       // 确保间隔至少为1分钟（chrome.alarms的最小间隔）
-      const safeInterval = Math.max(60, intervalSeconds);
+      const safeMinutes = Math.max(1, Math.floor(intervalMinutes));
       
-      console.log(`准备启动自动同步，间隔: ${safeInterval}秒`);
+      console.log(`准备启动自动同步，间隔: ${safeMinutes}分钟`);
       
       // 记录设定的时间间隔到本地存储，以便调试
-      browser.storage.local.set({ actualSyncInterval: safeInterval, syncTimerStatus: 'starting' })
+      browser.storage.local.set({ actualSyncIntervalMinutes: safeMinutes, syncTimerStatus: 'starting' })
         .catch((e: any) => console.error('保存实际同步间隔失败:', e));
       
       // 使用 chrome.alarms 替代 setTimeout，确保在 Service Worker 休眠时也能工作
-      const intervalMinutes = safeInterval / 60; // 转换为分钟
-      console.log(`计算后的间隔分钟数: ${intervalMinutes}分钟`);
+      const minutes = safeMinutes;
+      console.log(`计算后的间隔分钟数: ${minutes}分钟`);
       
       // 创建定期闹钟
       chrome.alarms.create(SYNC_ALARM_NAME, {
-        delayInMinutes: intervalMinutes,
-        periodInMinutes: intervalMinutes
+        delayInMinutes: minutes,
+        periodInMinutes: minutes
       });
       
       // 记录定时器状态到存储
@@ -182,9 +194,9 @@ export default defineBackground(() => {
   
   // 检查远程书签变化
   async function checkRemoteChanges() {
-    // 如果当前正在进行同步操作，则跳过本次检查
-    if (curOperType === OperType.SYNC) {
-      console.log('正在进行同步操作，跳过远程变化检查');
+    // 如果当前正在进行其他操作，则跳过本次检查
+    if (curOperType !== OperType.NONE) {
+      console.log('当前正在进行其他操作，跳过远程变化检查');
       return;
     }
     
@@ -224,10 +236,14 @@ export default defineBackground(() => {
         
         // 通知UI更新
         try {
-          browser.runtime.sendMessage({ name: 'countsUpdated' });
+        browser.runtime.sendMessage({ name: 'countsUpdated' }).catch(() => {});
         } catch (msgError) {
-          // 忽略消息发送错误
+        // 忽略消息发送错误
         }
+        
+        
+        // 远程有变更，显示红色感叹号
+        showAlertBadge();
         
         // 自动下载更新本地书签
         console.log('远程书签已更新，开始自动下载更新本地书签...');
@@ -241,6 +257,8 @@ export default defineBackground(() => {
         }
       } else {
         console.log('远程书签无变化');
+        // 根据当前计数状态更新徽标（若一致则清除）
+        reconcileBadge();
       }
       
     } catch (error) {
@@ -351,21 +369,25 @@ export default defineBackground(() => {
   // 书签事件监听器
   browser.bookmarks.onCreated.addListener((id: string, info: any) => {
     console.log('书签已创建:', id);
+    showAlertBadge();
     autoUploadChanges();
   });
   
   browser.bookmarks.onChanged.addListener((id: string, info: any) => {
     console.log('书签已更改:', id);
+    showAlertBadge();
     autoUploadChanges();
   });
   
   browser.bookmarks.onMoved.addListener((id: string, info: any) => {
     console.log('书签已移动:', id);
+    showAlertBadge();
     autoUploadChanges();
   });
   
   browser.bookmarks.onRemoved.addListener((id: string, info: any) => {
     console.log('书签已删除:', id);
+    showAlertBadge();
     autoUploadChanges();
   });
   
@@ -408,9 +430,13 @@ export default defineBackground(() => {
       
       console.log('书签上传完成');
       
+      // 同步成功，清除徽标
+      clearAlertBadge();
+      reconcileBadge();
+      
       // 通知UI更新
       try {
-        browser.runtime.sendMessage({ name: 'countsUpdated' });
+        browser.runtime.sendMessage({ name: 'countsUpdated' }).catch(() => {});
       } catch (msgError) {
         // 忽略消息发送错误
       }
@@ -462,9 +488,13 @@ export default defineBackground(() => {
       
       console.log('书签下载完成');
       
+      // 同步成功，清除徽标
+      clearAlertBadge();
+      reconcileBadge();
+      
       // 通知UI更新
       try {
-        browser.runtime.sendMessage({ name: 'countsUpdated' });
+        browser.runtime.sendMessage({ name: 'countsUpdated' }).catch(() => {});
       } catch (msgError) {
         // 忽略消息发送错误
       }
@@ -730,3 +760,39 @@ import { SyncServiceFactory } from '../utils/sync-service';
 declare const browser: any;
 declare const chrome: any;
 declare const defineBackground: any;
+
+// 徽标控制：显示/清除红色感叹号
+function showAlertBadge() {
+  try {
+    browser.action.setBadgeBackgroundColor({ color: '#ff3b30' });
+    browser.action.setBadgeText({ text: '!' });
+  } catch (e) {
+    console.error('设置徽标失败:', e);
+  }
+}
+
+function clearAlertBadge() {
+  try {
+    browser.action.setBadgeText({ text: '' });
+  } catch (e) {
+    console.error('清除徽标失败:', e);
+  }
+}
+
+// 根据本地与远程计数同步徽标状态
+async function reconcileBadge() {
+  try {
+    const data = await browser.storage.local.get(['localCount', 'remoteCount']);
+    const lc = data.localCount;
+    const rc = data.remoteCount;
+    if (typeof lc === 'number' && typeof rc === 'number') {
+      if (lc === rc) {
+        clearAlertBadge();
+      } else {
+        showAlertBadge();
+      }
+    }
+  } catch (e) {
+    console.error('更新徽标状态失败:', e);
+  }
+}

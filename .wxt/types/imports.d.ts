@@ -4,6 +4,7 @@ declare global {
   const BookmarkInfo: typeof import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/models')['BookmarkInfo']
   const BrowserType: typeof import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/models')['BrowserType']
   const ContentScriptContext: typeof import('wxt/client')['ContentScriptContext']
+  const DefaultSetting: typeof import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/setting')['DefaultSetting']
   const InvalidMatchPattern: typeof import('wxt/sandbox')['InvalidMatchPattern']
   const MatchPattern: typeof import('wxt/sandbox')['MatchPattern']
   const MigrationError: typeof import('wxt/storage')['MigrationError']
