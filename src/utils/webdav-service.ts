@@ -55,12 +55,11 @@ export class WebDAVService implements ISyncService {
             console.error('URL构造失败:', error);
             throw new Error(`无效的WebDAV URL: ${this.baseUrl}${path}，请确保WebDAV服务器地址格式正确（包含http://或https://前缀）`);
         }
-        const contentType = body instanceof ArrayBuffer ? 'application/octet-stream' : 'application/json';
-        const headers = this.getAuthHeaders(contentType);
-        
-        if (body) {
-            const contentLength = body instanceof ArrayBuffer ? body.byteLength : body.length;
-            headers.append('Content-Length', contentLength.toString());
+        // 仅在必要时设置 Content-Type，避免 GET 触发预检
+        const headers = this.getAuthHeaders();
+        if (body !== undefined) {
+            const contentType = body instanceof ArrayBuffer ? 'application/octet-stream' : 'application/json';
+            headers.append('Content-Type', contentType);
         }
 
         dlog(`发送请求: ${method} ${url}`);
@@ -76,9 +75,7 @@ export class WebDAVService implements ISyncService {
             const response = await fetch(url, {
                 method: method,
                 headers: headers,
-                body: body,
-                mode: 'cors',
-                credentials: 'include'
+                body: body
             });
 
             // 对于 WebDAV，207 是成功的状态码，404 用于文件不存在
@@ -156,7 +153,7 @@ export class WebDAVService implements ISyncService {
             
             // 验证baseUrl是否有效
             if (!this.baseUrl) {
-                console.error('WebDAV URL未设置');
+                dlog('WebDAV URL未设置');
                 return false;
             }
             
@@ -164,61 +161,44 @@ export class WebDAVService implements ISyncService {
             try {
                 new URL(this.baseUrl);
             } catch (error) {
-                console.error('无效的WebDAV URL格式:', error);
+                dlog('无效的WebDAV URL格式:', error);
                 return false;
             }
             
-            // 尝试 PROPFIND 请求
+            // 使用 PROPFIND Depth: 0 测试凭据与连通性（WebDAV 典型做法）
             try {
-                const headers = this.getAuthHeaders('application/xml');
+                const headers = this.getAuthHeaders();
                 headers.append('Depth', '0');
-
-                const propfindBody = `<?xml version="1.0" encoding="utf-8" ?>
-                    <propfind xmlns="DAV:">
-                        <prop>
-                            <resourcetype/>
-                        </prop>
-                    </propfind>`;
                 
                 const response = await fetch(this.baseUrl, {
                     method: 'PROPFIND',
-                    headers: headers,
-                    body: propfindBody,
-                    mode: 'cors',
-                    credentials: 'include'
+                    headers: headers
                 });
 
                 if (DEBUG) {
-                    const responseText = await response.text();
+                    const responseText = await response.text().catch(() => '');
                     dlog('测试响应状态:', response.status, response.statusText);
-                    dlog('测试响应内容:', responseText);
+                    if (responseText) dlog('测试响应内容(截断):', responseText.slice(0, 200));
                 }
 
-                // WebDAV 成功状态码可能是 200 或 207
-                if (response.ok || response.status === 207) {
+                // 成功：207 Multi-Status（常见），或部分服务返回 200
+                if (response.status === 207 || response.ok) {
                     dlog('连接测试成功');
                     return true;
                 }
 
-                console.error('请求失败:', response.status, response.statusText);
+                // 明确失败：401/403/405 等
+                dlog('测试请求失败:', response.status, response.statusText);
                 return false;
             } catch (error) {
-                console.error('PROPFIND 请求失败:', error);
-                if (error instanceof Error && DEBUG) {
-                    console.error('错误详情:', {
-                        name: error.name,
-                        message: error.message,
-                        stack: error.stack
-                    });
-                }
+                dlog('测试请求异常:', error);
                 return false; // 返回失败而不是抛出异常
             }
         } catch (error) {
             if (error instanceof Error) {
-                console.error('WebDAV 连接测试失败:', error.message);
-                if (DEBUG) console.error('错误堆栈:', error.stack);
+                dlog('WebDAV 连接测试失败:', error.message);
             } else {
-                console.error('WebDAV 连接测试失败，未知错误:', error);
+                dlog('WebDAV 连接测试失败，未知错误:', error);
             }
             return false; // 返回失败而不是抛出异常
         }

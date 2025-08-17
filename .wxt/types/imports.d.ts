@@ -43,7 +43,7 @@ declare global {
   export type { BookmarkInfo, SyncDataInfo, BrowserType, RootBookmarksType } from '/Users/ljing/Desktop/Code/BookmarkSync/src/utils/models'
   import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/models')
   // @ts-ignore
-  export type { Setting, SettingData } from '/Users/ljing/Desktop/Code/BookmarkSync/src/utils/setting'
+  export type { Setting, StorageProvider, SettingData } from '/Users/ljing/Desktop/Code/BookmarkSync/src/utils/setting'
   import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/setting')
   // @ts-ignore
   export type { SyncServiceFactory, ISyncService } from '/Users/ljing/Desktop/Code/BookmarkSync/src/utils/sync-service'

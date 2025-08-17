@@ -151,6 +151,7 @@ const Popup = () => {
   // 设置页面组件
   const SettingsPage = () => {
     const [tempSettings, setTempSettings] = useState({
+      storageProvider: setting?.storageProvider || 'webdav',
       webDAVUrl: setting?.webDAVUrl || '',
       webDAVUsername: setting?.webDAVUsername || '',
       webDAVPassword: setting?.webDAVPassword || '',
@@ -174,42 +175,44 @@ const Popup = () => {
         setTesting(true);
         setTestResult(null);
 
-        if (!tempSettings.webDAVUrl || !tempSettings.webDAVUsername || !tempSettings.webDAVPassword) {
-          setTestResult({
-            success: false,
-            message: '请填写完整的 WebDAV 配置信息'
-          });
-          return;
+        if (tempSettings.storageProvider === 'webdav') {
+          if (!tempSettings.webDAVUrl || !tempSettings.webDAVUsername || !tempSettings.webDAVPassword) {
+            setTestResult({
+              success: false,
+              message: '请填写完整的 WebDAV 配置信息'
+            });
+            return;
+          }
+          // 发送测试连接消息给后台
+          let result;
+          try {
+            result = await browser.runtime.sendMessage({
+              name: 'testWebDAVConnection',
+              config: {
+                webDAVUrl: tempSettings.webDAVUrl,
+                webDAVUsername: tempSettings.webDAVUsername,
+                webDAVPassword: tempSettings.webDAVPassword
+              }
+            });
+          } catch (msgError) {
+            throw new Error('无法连接到后台服务，请刷新扩展后重试');
+          }
+          
+          // 兼容两种返回：布尔值 或 { success, message?, error? }
+          const resp = result as any;
+          const success = typeof resp === 'boolean' ? resp : !!resp?.success;
+          const message = typeof resp === 'boolean'
+            ? (resp ? '连接成功！WebDAV 服务器可以正常访问。' : '连接失败，请检查配置信息。')
+            : (resp.success
+                ? (resp.message || '连接成功！WebDAV 服务器可以正常访问。')
+                : ('连接失败：' + (resp.error || '请检查配置信息。')));
+          
+          setTestResult({ success, message });
+        } else if (tempSettings.storageProvider === 'googledrive') {
+          setTestResult({ success: false, message: 'Google Drive 测试暂未实现' });
+        } else if (tempSettings.storageProvider === 'onecloud') {
+          setTestResult({ success: false, message: 'OneCloud 测试暂未实现' });
         }
-
-        // 发送测试连接消息给后台
-        let result;
-        try {
-          result = await browser.runtime.sendMessage({
-            name: 'testWebDAVConnection',
-            config: {
-              webDAVUrl: tempSettings.webDAVUrl,
-              webDAVUsername: tempSettings.webDAVUsername,
-              webDAVPassword: tempSettings.webDAVPassword
-            }
-          });
-        } catch (msgError) {
-          throw new Error('无法连接到后台服务，请刷新扩展后重试');
-        }
-        
-        // 兼容两种返回：布尔值 或 { success, message?, error? }
-        const resp = result as any;
-        const success = typeof resp === 'boolean' ? resp : !!resp?.success;
-        const message = typeof resp === 'boolean'
-          ? (resp ? '连接成功！WebDAV 服务器可以正常访问。' : '连接失败，请检查配置信息。')
-          : (resp.success
-              ? (resp.message || '连接成功！WebDAV 服务器可以正常访问。')
-              : ('连接失败：' + (resp.error || '请检查配置信息。')));
-        
-        setTestResult({
-          success,
-          message
-        });
       } catch (error) {
         setTestResult({
           success: false,
@@ -223,10 +226,14 @@ const Popup = () => {
     const handleSave = async () => {
       if (setting) {
         const newSetting = setting.clone();
+        // 保存提供商
+        (newSetting as any).storageProvider = tempSettings.storageProvider as any;
+
+        // 兼容旧字段：仍然保存 useWebDAV，供旧逻辑使用（可后续移除）
+        newSetting.useWebDAV = tempSettings.storageProvider === 'webdav';
         newSetting.webDAVUrl = tempSettings.webDAVUrl;
         newSetting.webDAVUsername = tempSettings.webDAVUsername;
         newSetting.webDAVPassword = tempSettings.webDAVPassword;
-        newSetting.useWebDAV = tempSettings.useWebDAV;
         newSetting.autoSync = tempSettings.autoSync;
         newSetting.syncInterval = Math.max(1, tempSettings.syncInterval);
         
@@ -237,6 +244,7 @@ const Popup = () => {
           browser.runtime.sendMessage({ 
             name: 'updateSetting', 
             setting: {
+              storageProvider: tempSettings.storageProvider,
               useWebDAV: newSetting.useWebDAV,
               webDAVUrl: newSetting.webDAVUrl,
               webDAVUsername: newSetting.webDAVUsername, 
@@ -261,50 +269,73 @@ const Popup = () => {
         </div>
         <div className="popup-content settings-content">
           <div className="settings-section">
-            <h4>WebDAV 设置</h4>
+            <h4>远程存储设置</h4>
             <div className="form-group">
-              <label>WebDAV 服务器地址:</label>
-              <input
-                type="text"
-                value={tempSettings.webDAVUrl}
-                onChange={(e) => updateTempSettings({ webDAVUrl: e.target.value })}
-                placeholder="https://your-webdav-server.com/path"
-              />
-              <small className="form-text">请输入完整的 WebDAV 服务器地址，例如：https://dav.jianguoyun.com/dav/</small>
-            </div>
-            <div className="form-group">
-              <label>用户名:</label>
-              <input
-                type="text"
-                value={tempSettings.webDAVUsername}
-                onChange={(e) => updateTempSettings({ webDAVUsername: e.target.value })}
-              />
-            </div>
-            <div className="form-group">
-              <label>密码:</label>
-              <input
-                type="password"
-                value={tempSettings.webDAVPassword}
-                onChange={(e) => updateTempSettings({ webDAVPassword: e.target.value })}
-              />
-            </div>
-            <div className="form-group">
-              <button
-                className={`btn btn-secondary ${testing ? 'btn-loading' : ''}`}
-                onClick={handleTestConnection}
-                disabled={testing || !tempSettings.webDAVUrl || !tempSettings.webDAVUsername || !tempSettings.webDAVPassword}
+              <label>提供商:</label>
+              <select
+                value={tempSettings.storageProvider}
+                onChange={(e) => updateTempSettings({ storageProvider: e.target.value as any })}
               >
-                {testing ? '测试中...' : '测试连接'}
-              </button>
+                <option value="webdav">WebDAV</option>
+                <option value="googledrive">Google Drive</option>
+                <option value="onecloud">OneCloud</option>
+              </select>
             </div>
-            {testResult && (
-              <div className={`alert ${testResult.success ? 'alert-success' : 'alert-error'}`}>
-                {testResult.message}
-                {!testResult.success && (
-                  <div className="alert-detail">
-                    请打开浏览器开发者工具（F12），切换到 Console 标签查看详细错误信息。
+
+            {tempSettings.storageProvider === 'webdav' && (
+              <div className="provider-section">
+                <div className="form-group">
+                  <label>WebDAV 服务器地址:</label>
+                  <input
+                    type="text"
+                    value={tempSettings.webDAVUrl}
+                    onChange={(e) => updateTempSettings({ webDAVUrl: e.target.value })}
+                    placeholder="https://your-webdav-server.com/path"
+                  />
+                  <small className="form-text">请输入完整的 WebDAV 服务器地址，例如：https://dav.jianguoyun.com/dav/</small>
+                </div>
+                <div className="form-group">
+                  <label>用户名:</label>
+                  <input
+                    type="text"
+                    value={tempSettings.webDAVUsername}
+                    onChange={(e) => updateTempSettings({ webDAVUsername: e.target.value })}
+                  />
+                </div>
+                <div className="form-group">
+                  <label>密码:</label>
+                  <input
+                    type="password"
+                    value={tempSettings.webDAVPassword}
+                    onChange={(e) => updateTempSettings({ webDAVPassword: e.target.value })}
+                  />
+                </div>
+                <div className="form-group">
+                  <button
+                    className={`btn btn-secondary ${testing ? 'btn-loading' : ''}`}
+                    onClick={handleTestConnection}
+                    disabled={testing || !tempSettings.webDAVUrl || !tempSettings.webDAVUsername || !tempSettings.webDAVPassword}
+                  >
+                    {testing ? '测试中...' : '测试连接'}
+                  </button>
+                </div>
+                {testResult && (
+                  <div className={`alert ${testResult.success ? 'alert-success' : 'alert-error'}`}>
+                    {testResult.message}
                   </div>
                 )}
+              </div>
+            )}
+
+            {tempSettings.storageProvider === 'googledrive' && (
+              <div className="provider-section">
+                <div className="alert">Google Drive 配置暂未提供，请等待后续版本。</div>
+              </div>
+            )}
+
+            {tempSettings.storageProvider === 'onecloud' && (
+              <div className="provider-section">
+                <div className="alert">OneCloud 配置暂未提供，请等待后续版本。</div>
               </div>
             )}
           </div>

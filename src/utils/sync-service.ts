@@ -1,5 +1,5 @@
 import { SyncDataInfo } from './models';
-import { Setting } from './setting';
+import { Setting, StorageProvider } from './setting';
 import { WebDAVService } from './webdav-service';
 
 export interface ISyncService {
@@ -10,10 +10,21 @@ export interface ISyncService {
 
 export class SyncServiceFactory {
     static async create(setting: Setting): Promise<ISyncService> {
-        return new WebDAVService(
-            setting.webDAVUrl,
-            setting.webDAVUsername,
-            setting.webDAVPassword
-        );
+        switch (setting.storageProvider) {
+            case 'webdav':
+                return new WebDAVService(
+                    setting.webDAVUrl,
+                    setting.webDAVUsername,
+                    setting.webDAVPassword
+                );
+            case 'googledrive':
+                // TODO: 实现 Google Drive 服务
+                throw new Error('Google Drive 服务暂未实现');
+            case 'onecloud':
+                // TODO: 实现 OneCloud 服务
+                throw new Error('OneCloud 服务暂未实现');
+            default:
+                throw new Error(`不支持的存储提供商: ${setting.storageProvider}`);
+        }
     }
-} 
+}

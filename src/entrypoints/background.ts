@@ -76,13 +76,13 @@ export default defineBackground(() => {
       const setting = await Setting.build();
       console.log(`[调试] 当前设置 - autoSync: ${setting.autoSync}, syncInterval: ${setting.syncInterval}`);
       
-      // 新增：未配置完整的 WebDAV 信息时，不启动自动同步
-      const hasWebDAVConfig = !!(setting.webDAVUrl && setting.webDAVUsername && setting.webDAVPassword);
-      if (!hasWebDAVConfig) {
-        console.log('WebDAV 配置不完整，自动同步不会启动');
+      // 新增：使用新的通用提供商配置检查方法
+      const hasProviderConfig = setting.hasCompleteProviderConfig();
+      if (!hasProviderConfig) {
+        console.log(`当前提供商(${setting.storageProvider})配置不完整，自动同步不会启动`);
       }
       
-      if (setting.autoSync && setting.syncInterval && setting.syncInterval > 0 && hasWebDAVConfig) {
+      if (setting.autoSync && setting.syncInterval && setting.syncInterval > 0 && hasProviderConfig) {
         console.log(`[${new Date().toLocaleString()}] 自动同步已启用，间隔: ${setting.syncInterval}分钟`);
         startAutoSync(setting.syncInterval);
       } else {
@@ -210,10 +210,10 @@ export default defineBackground(() => {
       console.log(`[${new Date().toLocaleString()}] 开始检查远程书签变化...`);
       
       const setting = await Setting.build();
-      // 新增：未配置完整的 WebDAV 信息时，跳过检查
-      const hasWebDAVConfig = !!(setting.webDAVUrl && setting.webDAVUsername && setting.webDAVPassword);
-      if (!hasWebDAVConfig) {
-        console.log('WebDAV 配置不完整，跳过远程变化检查');
+      // 新增：使用新的通用提供商配置检查方法
+      const hasProviderConfig = setting.hasCompleteProviderConfig();
+      if (!hasProviderConfig) {
+        console.log(`当前提供商(${setting.storageProvider})配置不完整，跳过远程变化检查`);
         return;
       }
       const service = await SyncServiceFactory.create(setting);
@@ -307,6 +307,7 @@ export default defineBackground(() => {
         sendResponse({ 
           success: true, 
           setting: {
+            storageProvider: (setting as any).storageProvider || 'webdav',
             useWebDAV: setting.useWebDAV,
             webDAVUrl: setting.webDAVUrl,
             webDAVUsername: setting.webDAVUsername,
@@ -325,6 +326,7 @@ export default defineBackground(() => {
     if (msg.name === 'updateSetting') {
       if (msg.setting) {
         Setting.build().then(async (setting) => {
+          if (msg.setting.storageProvider !== undefined) (setting as any).storageProvider = msg.setting.storageProvider;
           if (msg.setting.useWebDAV !== undefined) setting.useWebDAV = msg.setting.useWebDAV;
           if (msg.setting.webDAVUrl !== undefined) setting.webDAVUrl = msg.setting.webDAVUrl;
           if (msg.setting.webDAVUsername !== undefined) setting.webDAVUsername = msg.setting.webDAVUsername;
@@ -353,21 +355,33 @@ export default defineBackground(() => {
         Setting.build().then(async (testSetting) => {
           try {
             // 重置为测试配置
+            (testSetting as any).storageProvider = 'webdav';
             testSetting.useWebDAV = true;
             testSetting.webDAVUrl = msg.config.webDAVUrl;
             testSetting.webDAVUsername = msg.config.webDAVUsername;
             testSetting.webDAVPassword = msg.config.webDAVPassword;
             
             const service = await SyncServiceFactory.create(testSetting);
-            await service.get();
-            sendResponse({ success: true, message: '连接成功' });
+            // 使用服务内置的 test()，更能准确校验 401/403
+            if (typeof (service as any).test === 'function') {
+              const ok = await (service as any).test();
+              sendResponse(ok ? { success: true, message: '连接成功' } : { success: false, error: '认证失败或服务器不可用' });
+            } else {
+              // 回退：尝试一次 GET；若 404 视为连通但无文件
+              try {
+                const content = await service.get();
+                sendResponse({ success: true, message: content ? '连接成功' : '连接成功（远程暂无数据）' });
+              } catch (e: any) {
+                sendResponse({ success: false, error: e?.message || String(e) });
+              }
+            }
           } catch (error: any) {
-            console.error('WebDAV连接测试失败:', error);
-            sendResponse({ success: false, error: error.message });
+            // 静默日志，仅把错误返回给前端
+            sendResponse({ success: false, error: error?.message || String(error) });
           }
         }).catch((error: any) => {
-          console.error('创建测试设置失败:', error);
-          sendResponse({ success: false, error: '创建测试设置失败: ' + error.message });
+          // 静默日志，仅把错误返回给前端
+          sendResponse({ success: false, error: '创建测试设置失败: ' + (error?.message || String(error)) });
         });
       } else {
         sendResponse({ success: false, error: '缺少配置数据' });
@@ -710,10 +724,10 @@ export default defineBackground(() => {
   async function autoUploadChanges() {
     try {
       const setting = await Setting.build();
-      // 新增：未配置完整的 WebDAV 信息时，跳过自动上传
-      const hasWebDAVConfig = !!(setting.webDAVUrl && setting.webDAVUsername && setting.webDAVPassword);
-      if (!hasWebDAVConfig) {
-        console.log('WebDAV 配置不完整，跳过自动上传');
+      // 新增：使用新的通用提供商配置检查方法
+      const hasProviderConfig = setting.hasCompleteProviderConfig();
+      if (!hasProviderConfig) {
+        console.log(`当前提供商(${setting.storageProvider})配置不完整，跳过自动上传`);
         return;
       }
       if (setting.autoSync) {

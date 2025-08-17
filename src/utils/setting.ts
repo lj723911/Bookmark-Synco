@@ -1,6 +1,9 @@
 import OptionsSync from 'webext-options-sync';
 
+export type StorageProvider = 'webdav' | 'googledrive' | 'onecloud';
+
 export interface SettingData {
+    storageProvider: StorageProvider;
     useWebDAV: boolean;
     webDAVUrl: string;
     webDAVUsername: string;
@@ -11,6 +14,7 @@ export interface SettingData {
 }
 
 export const DefaultSetting: SettingData = {
+    storageProvider: 'webdav',
     useWebDAV: false,
     webDAVUrl: '',
     webDAVUsername: '',
@@ -26,6 +30,7 @@ export class Setting {
 
     private constructor(data?: Partial<SettingData>) {
         this.data = Object.assign({
+            storageProvider: 'webdav' as StorageProvider,
             useWebDAV: false,
             webDAVUrl: '',
             webDAVUsername: '',
@@ -39,6 +44,7 @@ export class Setting {
         if (!Setting.sync) {
             Setting.sync = new OptionsSync({
                 defaults: {
+                    storageProvider: 'webdav' as StorageProvider,
                     useWebDAV: false,
                     useLocal: true,
                     webDAVUrl: '',
@@ -73,6 +79,9 @@ export class Setting {
         return newSetting;
     }
 
+    get storageProvider(): StorageProvider { return this.data.storageProvider; }
+    set storageProvider(value: StorageProvider) { this.data.storageProvider = value; }
+
     get useWebDAV(): boolean { return this.data.useWebDAV; }
     set useWebDAV(value: boolean) { this.data.useWebDAV = value; }
 
@@ -90,4 +99,20 @@ export class Setting {
 
     get syncInterval(): number { return this.data.syncInterval; }
     set syncInterval(value: number) { this.data.syncInterval = value; }
+
+    // 检查当前选择的存储提供商配置是否完整
+    hasCompleteProviderConfig(): boolean {
+        switch (this.storageProvider) {
+            case 'webdav':
+                return !!(this.webDAVUrl && this.webDAVUsername && this.webDAVPassword);
+            case 'googledrive':
+                // TODO: 添加Google Drive配置验证
+                return false;
+            case 'onecloud':
+                // TODO: 添加OneCloud配置验证
+                return false;
+            default:
+                return false;
+        }
+    }
 }
