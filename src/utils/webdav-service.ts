@@ -1,6 +1,10 @@
 import { ISyncService } from './sync-service';
 import { SyncDataInfo } from './models';
 
+// 轻量级日志帮助：根据 debug 标志控制日志输出
+const DEBUG = false;
+const dlog = (...args: any[]) => { if (DEBUG) console.log(...args); };
+
 export class WebDAVService implements ISyncService {
     private baseUrl: string;
     private username: string;
@@ -8,21 +12,22 @@ export class WebDAVService implements ISyncService {
     private fileName: string = 'bookmarks.json';
 
     constructor(url: string, username: string, password: string) {
-        console.log('=== 初始化 WebDAV 服务 ===');
+        dlog('=== 初始化 WebDAV 服务 ===');
         // 确保URL格式正确，添加协议前缀如果缺少的话
         if (url) {
             if (!url.startsWith('http://') && !url.startsWith('https://')) {
                 url = 'https://' + url; // 默认使用https
-                console.log('URL缺少协议前缀，已自动添加https://');
+                dlog('URL缺少协议前缀，已自动添加https://');
             }
             this.baseUrl = url.endsWith('/') ? url : url + '/';
         } else {
             this.baseUrl = '';
+            // 仅在必要时提示
             console.warn('WebDAV URL为空');
         }
         this.username = username;
         this.password = password;
-        console.log('基础 URL:', this.baseUrl);
+        dlog('基础 URL:', this.baseUrl);
     }
 
     private getAuthHeaders(contentType?: string): Headers {
@@ -58,19 +63,16 @@ export class WebDAVService implements ISyncService {
             headers.append('Content-Length', contentLength.toString());
         }
 
-        console.log(`\n=== 发送 ${method} 请求 ===`);
-        console.log('URL:', url);
-        console.log('请求头:', Object.fromEntries(headers.entries()));
-        if (body) {
-            const contentLength = body instanceof ArrayBuffer ? body.byteLength : body.length;
-            console.log('请求体长度:', contentLength);
-            if (typeof body === 'string') {
-                console.log('请求体内容:', body);
+        dlog(`发送请求: ${method} ${url}`);
+        if (DEBUG) {
+            dlog('请求头:', Object.fromEntries(headers.entries()));
+            if (body) {
+                const contentLength = body instanceof ArrayBuffer ? body.byteLength : body.length;
+                dlog('请求体长度:', contentLength);
             }
         }
         
         try {
-            console.log('开始发送请求...');
             const response = await fetch(url, {
                 method: method,
                 headers: headers,
@@ -78,28 +80,22 @@ export class WebDAVService implements ISyncService {
                 mode: 'cors',
                 credentials: 'include'
             });
-            console.log('请求已发送，等待响应...');
-
-            console.log('\n=== 收到响应 ===');
-            console.log('状态:', response.status, response.statusText);
-            console.log('响应头:', Object.fromEntries(response.headers.entries()));
 
             // 对于 WebDAV，207 是成功的状态码，404 用于文件不存在
             if (!response.ok && response.status !== 207 && response.status !== 404) {
                 const errorText = await response.text();
-                console.error('响应内容:', errorText);
-                throw new Error(`WebDAV 请求失败: ${response.status} ${response.statusText}\n${errorText}`);
+                console.error(`WebDAV 请求失败: ${response.status} ${response.statusText}`);
+                if (DEBUG) console.error('响应内容:', errorText);
+                throw new Error(`WebDAV 请求失败: ${response.status} ${response.statusText}${errorText ? `\n${errorText}`: ''}`);
             }
 
             return response;
         } catch (error) {
-            console.error('\n=== 请求错误 ===');
             if (error instanceof Error) {
-                console.error('错误名称:', error.name);
-                console.error('错误信息:', error.message);
-                console.error('错误堆栈:', error.stack);
+                console.error('请求错误:', error.message);
+                if (DEBUG) console.error('错误堆栈:', error.stack);
             } else {
-                console.error('未知错误:', error);
+                console.error('未知请求错误:', error);
             }
             throw error;
         }
@@ -107,18 +103,17 @@ export class WebDAVService implements ISyncService {
 
     async get(): Promise<string | null> {
         try {
-            console.log('\n=== 获取文件内容 ===');
-            console.log('检查文件:', this.fileName);
+            dlog('获取文件内容:', this.fileName);
             const response = await this.request('GET', this.fileName);
             
             if (response.status === 404) {
-                console.log('文件不存在');
+                dlog('文件不存在');
                 return null;
             }
 
             const content = await response.text();
-            console.log('获取成功，内容长度:', content.length);
-            console.log('文件内容:', content);
+            dlog('获取成功，内容长度:', content.length);
+            if (DEBUG) dlog('文件内容:', content);
             return content;
         } catch (error) {
             console.error('获取文件失败:', error);
@@ -128,20 +123,19 @@ export class WebDAVService implements ISyncService {
 
     async update(data: SyncDataInfo): Promise<void> {
         try {
-            console.log('\n=== 更新文件 ===');
-            console.log('目标文件:', this.fileName);
+            dlog('更新文件:', this.fileName);
             const content = JSON.stringify(data, null, 2); // 使用格式化的 JSON
-            console.log('准备上传的内容:', content);
+            if (DEBUG) dlog('准备上传的内容长度:', content.length);
 
             // 上传文件
             await this.request('PUT', this.fileName, content);
-            console.log('文件上传成功');
+            dlog('文件上传成功');
 
             // 验证上传
             try {
                 const verifyContent = await this.get();
                 if (verifyContent) {
-                    console.log('文件验证成功，内容已正确保存');
+                    dlog('文件验证成功');
                 } else {
                     console.error('文件验证失败：无法读取上传的文件');
                     throw new Error('文件上传后无法验证');
@@ -158,10 +152,7 @@ export class WebDAVService implements ISyncService {
 
     async test(): Promise<boolean> {
         try {
-            console.log('\n=== 测试 WebDAV 连接 ===');
-            console.log('基础 URL:', this.baseUrl);
-            console.log('用户名:', this.username);
-            console.log('密码长度:', this.password.length);
+            dlog('测试 WebDAV 连接，基础 URL:', this.baseUrl);
             
             // 验证baseUrl是否有效
             if (!this.baseUrl) {
@@ -179,12 +170,8 @@ export class WebDAVService implements ISyncService {
             
             // 尝试 PROPFIND 请求
             try {
-                console.log('\n--- 尝试 PROPFIND 请求 ---');
-                
                 const headers = this.getAuthHeaders('application/xml');
                 headers.append('Depth', '0');
-                
-                console.log('请求头:', Object.fromEntries(headers.entries()));
 
                 const propfindBody = `<?xml version="1.0" encoding="utf-8" ?>
                     <propfind xmlns="DAV:">
@@ -192,9 +179,6 @@ export class WebDAVService implements ISyncService {
                             <resourcetype/>
                         </prop>
                     </propfind>`;
-                
-                console.log('发送请求到:', this.baseUrl);
-                console.log('请求体:', propfindBody);
                 
                 const response = await fetch(this.baseUrl, {
                     method: 'PROPFIND',
@@ -204,16 +188,15 @@ export class WebDAVService implements ISyncService {
                     credentials: 'include'
                 });
 
-                console.log('收到响应');
-                console.log('状态:', response.status, response.statusText);
-                console.log('响应头:', Object.fromEntries(response.headers.entries()));
-
-                const responseText = await response.text();
-                console.log('响应内容:', responseText);
+                if (DEBUG) {
+                    const responseText = await response.text();
+                    dlog('测试响应状态:', response.status, response.statusText);
+                    dlog('测试响应内容:', responseText);
+                }
 
                 // WebDAV 成功状态码可能是 200 或 207
                 if (response.ok || response.status === 207) {
-                    console.log('连接测试成功');
+                    dlog('连接测试成功');
                     return true;
                 }
 
@@ -221,7 +204,7 @@ export class WebDAVService implements ISyncService {
                 return false;
             } catch (error) {
                 console.error('PROPFIND 请求失败:', error);
-                if (error instanceof Error) {
+                if (error instanceof Error && DEBUG) {
                     console.error('错误详情:', {
                         name: error.name,
                         message: error.message,
@@ -231,13 +214,11 @@ export class WebDAVService implements ISyncService {
                 return false; // 返回失败而不是抛出异常
             }
         } catch (error) {
-            console.error('\n=== WebDAV 连接测试失败 ===');
             if (error instanceof Error) {
-                console.error('错误名称:', error.name);
-                console.error('错误信息:', error.message);
-                console.error('错误堆栈:', error.stack);
+                console.error('WebDAV 连接测试失败:', error.message);
+                if (DEBUG) console.error('错误堆栈:', error.stack);
             } else {
-                console.error('未知错误:', error);
+                console.error('WebDAV 连接测试失败，未知错误:', error);
             }
             return false; // 返回失败而不是抛出异常
         }

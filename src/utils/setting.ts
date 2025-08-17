@@ -63,6 +63,8 @@ export class Setting {
 
     public async save(): Promise<void> {
         await Setting.sync.set(this.data);
+        // 保存后刷新单例实例，确保后续读取到最新数据
+        Setting.instance.data = await Setting.sync.getAll();
     }
 
     public clone(): Setting {

@@ -76,7 +76,13 @@ export default defineBackground(() => {
       const setting = await Setting.build();
       console.log(`[调试] 当前设置 - autoSync: ${setting.autoSync}, syncInterval: ${setting.syncInterval}`);
       
-      if (setting.autoSync && setting.syncInterval && setting.syncInterval > 0) {
+      // 新增：未配置完整的 WebDAV 信息时，不启动自动同步
+      const hasWebDAVConfig = !!(setting.webDAVUrl && setting.webDAVUsername && setting.webDAVPassword);
+      if (!hasWebDAVConfig) {
+        console.log('WebDAV 配置不完整，自动同步不会启动');
+      }
+      
+      if (setting.autoSync && setting.syncInterval && setting.syncInterval > 0 && hasWebDAVConfig) {
         console.log(`[${new Date().toLocaleString()}] 自动同步已启用，间隔: ${setting.syncInterval}分钟`);
         startAutoSync(setting.syncInterval);
       } else {
@@ -204,6 +210,12 @@ export default defineBackground(() => {
       console.log(`[${new Date().toLocaleString()}] 开始检查远程书签变化...`);
       
       const setting = await Setting.build();
+      // 新增：未配置完整的 WebDAV 信息时，跳过检查
+      const hasWebDAVConfig = !!(setting.webDAVUrl && setting.webDAVUsername && setting.webDAVPassword);
+      if (!hasWebDAVConfig) {
+        console.log('WebDAV 配置不完整，跳过远程变化检查');
+        return;
+      }
       const service = await SyncServiceFactory.create(setting);
       
       // 获取远程数据
@@ -698,6 +710,12 @@ export default defineBackground(() => {
   async function autoUploadChanges() {
     try {
       const setting = await Setting.build();
+      // 新增：未配置完整的 WebDAV 信息时，跳过自动上传
+      const hasWebDAVConfig = !!(setting.webDAVUrl && setting.webDAVUsername && setting.webDAVPassword);
+      if (!hasWebDAVConfig) {
+        console.log('WebDAV 配置不完整，跳过自动上传');
+        return;
+      }
       if (setting.autoSync) {
         console.log('检测到书签变化，准备自动上传');
         // 延迟一点时间，避免频繁操作
