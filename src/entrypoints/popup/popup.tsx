@@ -197,9 +197,18 @@ const Popup = () => {
           throw new Error('无法连接到后台服务，请刷新扩展后重试');
         }
         
+        // 兼容两种返回：布尔值 或 { success, message?, error? }
+        const resp = result as any;
+        const success = typeof resp === 'boolean' ? resp : !!resp?.success;
+        const message = typeof resp === 'boolean'
+          ? (resp ? '连接成功！WebDAV 服务器可以正常访问。' : '连接失败，请检查配置信息。')
+          : (resp.success
+              ? (resp.message || '连接成功！WebDAV 服务器可以正常访问。')
+              : ('连接失败：' + (resp.error || '请检查配置信息。')));
+        
         setTestResult({
-          success: result,
-          message: result ? '连接成功！WebDAV 服务器可以正常访问。' : '连接失败，请检查配置信息。'
+          success,
+          message
         });
       } catch (error) {
         setTestResult({
