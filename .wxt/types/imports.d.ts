@@ -5,6 +5,8 @@ declare global {
   const BrowserType: typeof import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/models')['BrowserType']
   const ContentScriptContext: typeof import('wxt/client')['ContentScriptContext']
   const DefaultSetting: typeof import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/setting')['DefaultSetting']
+  const GoogleDriveAuth: typeof import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/google-drive-auth')['GoogleDriveAuth']
+  const GoogleDriveService: typeof import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/google-drive-service')['GoogleDriveService']
   const InvalidMatchPattern: typeof import('wxt/sandbox')['InvalidMatchPattern']
   const MatchPattern: typeof import('wxt/sandbox')['MatchPattern']
   const MigrationError: typeof import('wxt/storage')['MigrationError']
@@ -39,6 +41,12 @@ declare global {
 }
 // for type re-export
 declare global {
+  // @ts-ignore
+  export type { GoogleDriveAuth, GoogleDriveAuthResult, GoogleUserInfo } from '/Users/ljing/Desktop/Code/BookmarkSync/src/utils/google-drive-auth'
+  import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/google-drive-auth')
+  // @ts-ignore
+  export type { GoogleDriveService } from '/Users/ljing/Desktop/Code/BookmarkSync/src/utils/google-drive-service'
+  import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/google-drive-service')
   // @ts-ignore
   export type { BookmarkInfo, SyncDataInfo, BrowserType, RootBookmarksType } from '/Users/ljing/Desktop/Code/BookmarkSync/src/utils/models'
   import('/Users/ljing/Desktop/Code/BookmarkSync/src/utils/models')

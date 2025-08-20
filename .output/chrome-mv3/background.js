@@ -1,3 +1,2881 @@
-var background=function(){"use strict";var wt=Object.defineProperty;var Ae=E=>{throw TypeError(E)};var yt=(E,m,x)=>m in E?wt(E,m,{enumerable:!0,configurable:!0,writable:!0,value:x}):E[m]=x;var D=(E,m,x)=>yt(E,typeof m!="symbol"?m+"":m,x),ve=(E,m,x)=>m.has(E)||Ae("Cannot "+x);var B=(E,m,x)=>(ve(E,m,"read from private field"),x?x.call(E):m.get(E)),$=(E,m,x)=>m.has(E)?Ae("Cannot add the same private member more than once"):m instanceof WeakSet?m.add(E):m.set(E,x),pe=(E,m,x,U)=>(ve(E,m,"write to private field"),U?U.call(E,x):m.set(E,x),x);var he,ge,k,V,we,ye;function E(r){return r==null||typeof r=="function"?{main:r}:r}const m=((ge=(he=globalThis.browser)==null?void 0:he.runtime)==null?void 0:ge.id)==null?globalThis.chrome:globalThis.browser;function x(r,e,t){var o=t||{},u=o.noTrailing,g=u===void 0?!1:u,w=o.noLeading,b=w===void 0?!1:w,f=o.debounceMode,d=f===void 0?void 0:f,A,h=!1,y=0;function T(){A&&clearTimeout(A)}function I(O){var n=O||{},l=n.upcomingOnly,c=l===void 0?!1:l;T(),h=!c}function S(){for(var O=arguments.length,n=new Array(O),l=0;l<O;l++)n[l]=arguments[l];var c=this,i=Date.now()-y;if(h)return;function s(){y=Date.now(),e.apply(c,n)}function a(){A=void 0}!b&&d&&!A&&s(),T(),d===void 0&&i>r?b?(y=Date.now(),g||(A=setTimeout(d?a:s,r))):s():g!==!0&&(A=setTimeout(d?a:s,d===void 0?r-i:r))}return S.cancel=I,S}function U(r,e,t){var o={},u=o.atBegin,g=u===void 0?!1:u;return x(r,e,{debounceMode:g!==!1})}function ee(r){return new Proxy(r,{get(e,t){if(e[t])return typeof e[t]!="function"?new ee(e[t]):(...o)=>new Promise((u,g)=>{e[t](...o,w=>{chrome.runtime.lastError?g(new Error(chrome.runtime.lastError.message)):u(w)})})}})}const te=globalThis.chrome&&new ee(globalThis.chrome);function J(r){if(!r)return!1;try{const{pathname:e}=new URL(r,location.origin);return e===location.pathname}catch{return!1}}function re(r){var e,t,o;return(o=(t=(e=globalThis.chrome)==null?void 0:e.runtime)==null?void 0:t.getManifest)==null?void 0:o.call(t)}function ne(r){let e;return()=>(e===void 0&&(e=r()),e)}const be=()=>De()||Te(),De=ne(()=>{var e,t;const r=re();return r?J(r.background_page??((e=r.background)==null?void 0:e.page))?!0:!!((t=r.background)!=null&&t.scripts&&J("/_generated_background_page.html")):!1}),Te=ne(()=>{var r,e;return J((e=(r=re())==null?void 0:r.background)==null?void 0:e.service_worker)});var Ee=typeof Symbol=="function"&&typeof Symbol.iterator=="symbol"?function(r){return typeof r}:function(r){return r&&typeof Symbol=="function"&&r.constructor===Symbol&&r!==Symbol.prototype?"symbol":typeof r},M=function(r,e){if(!(r instanceof e))throw new TypeError("Cannot call a class as a function")},Se=function(){function r(e,t){for(var o=0;o<t.length;o++){var u=t[o];u.enumerable=u.enumerable||!1,u.configurable=!0,"value"in u&&(u.writable=!0),Object.defineProperty(e,u.key,u)}}return function(e,t,o){return t&&r(e.prototype,t),o&&r(e,o),e}}(),R=function(r,e){if(typeof e!="function"&&e!==null)throw new TypeError("Super expression must either be null or a function, not "+typeof e);r.prototype=Object.create(e&&e.prototype,{constructor:{value:r,enumerable:!1,writable:!0,configurable:!0}}),e&&(Object.setPrototypeOf?Object.setPrototypeOf(r,e):r.__proto__=e)},N=function(r,e){if(!r)throw new ReferenceError("this hasn't been initialised - super() hasn't been called");return e&&(typeof e=="object"||typeof e=="function")?e:r},z=function(){function r(){var e=arguments.length>0&&arguments[0]!==void 0?arguments[0]:{};M(this,r),this.registeredTypes=e}return Se(r,[{key:"get",value:function(t){return typeof this.registeredTypes[t]<"u"?this.registeredTypes[t]:this.registeredTypes.default}},{key:"register",value:function(t,o){typeof this.registeredTypes[t]>"u"&&(this.registeredTypes[t]=o)}},{key:"registerDefault",value:function(t){this.register("default",t)}}]),r}(),oe=function(r){R(e,r);function e(t){M(this,e);var o=N(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,t));return o.registerDefault(function(u){return u.getAttribute("name")||""}),o}return e}(z),Ie=function(r){R(e,r);function e(t){M(this,e);var o=N(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,t));return o.registerDefault(function(u){return u.value}),o.register("checkbox",function(u){return u.getAttribute("value")!==null?u.checked?u.getAttribute("value"):null:u.checked}),o.register("select",function(u){return xe(u)}),o}return e}(z);function xe(r){var e,t,o,u=r.options,g=r.selectedIndex,w=r.type==="select-one",b=w?null:[],f=w?g+1:u.length;for(g<0?o=f:o=w?g:0;o<f;o++)if(t=u[o],(t.selected||o===g)&&!t.disabled&&!(t.parentNode.disabled&&t.parentNode.tagName.toLowerCase()==="optgroup")){if(e=t.value,w)return e;b.push(e)}return b}var Oe=function(r){R(e,r);function e(t){M(this,e);var o=N(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,t));return o.registerDefault(function(){return!0}),o.register("radio",function(u){return u.checked}),o}return e}(z);function Ce(r){var e=r.match(/[^[\]]+/g),t=void 0;return r.length>1&&r.indexOf("[]")===r.length-2&&(t=e.pop(),e.push([t])),e}function K(r){var e=void 0,t=r.tagName,o=t;return t.toLowerCase()==="input"&&(e=r.getAttribute("type"),e?o=e:o="text"),o.toLowerCase()}function ie(r,e){return Array.prototype.filter.call(r.querySelectorAll("input,select,textarea"),function(t){if(t.tagName.toLowerCase()==="input"&&(t.type==="submit"||t.type==="reset"))return!1;var o=K(t),u=e.keyExtractors.get(o),g=u(t),w=(e.include||[]).indexOf(g)!==-1,b=(e.exclude||[]).indexOf(g)!==-1,f=!1,d=!1;if(e.ignoredTypes){var A=!0,h=!1,y=void 0;try{for(var T=e.ignoredTypes[Symbol.iterator](),I;!(A=(I=T.next()).done);A=!0){var S=I.value;t.matches(S)&&(f=!0)}}catch(O){h=!0,y=O}finally{try{!A&&T.return&&T.return()}finally{if(h)throw y}}}return w?d=!1:e.include?d=!0:d=b||f,!d})}function se(r,e,t){if(!e)return r;var o=e.shift();return r[o]||(r[o]=Array.isArray(o)?[]:{}),e.length===0&&(Array.isArray(r[o])?t!==null&&r[o].push(t):r[o]=t),e.length>0&&se(r[o],e,t),r}function Pe(r){var e=arguments.length>1&&arguments[1]!==void 0?arguments[1]:{},t={};return e.keySplitter=e.keySplitter||Ce,e.keyExtractors=new oe(e.keyExtractors||{}),e.inputReaders=new Ie(e.inputReaders||{}),e.keyAssignmentValidators=new Oe(e.keyAssignmentValidators||{}),Array.prototype.forEach.call(ie(r,e),function(o){var u=K(o),g=e.keyExtractors.get(u),w=g(o),b=e.inputReaders.get(u),f=b(o),d=e.keyAssignmentValidators.get(u);if(d(o,w,f)){var A=e.keySplitter(w);t=se(t,A,f)}}),t}var je=function(r){R(e,r);function e(t){M(this,e);var o=N(this,(e.__proto__||Object.getPrototypeOf(e)).call(this,t));return o.registerDefault(function(u,g){u.value=g}),o.register("checkbox",function(u,g){g===null?u.indeterminate=!0:u.checked=Array.isArray(g)?g.indexOf(u.value)!==-1:g}),o.register("radio",function(u,g){g!==void 0&&(u.checked=u.value===g.toString())}),o.register("select",Le),o}return e}(z);function Fe(r){var e=[];return r!==null&&(Array.isArray(r)?e.push.apply(e,r):e.push(r)),e}function Le(r,e){for(var t,o,u=r.options,g=Fe(e),w=u.length;w--;)o=u[w],g.indexOf(o.value)>-1&&(o.setAttribute("selected",!0),t=!0);t||(r.selectedIndex=-1)}function ke(r,e){return r+"["+e+"]"}function ae(r,e){var t=arguments.length>2&&arguments[2]!==void 0?arguments[2]:{},o={},u=t.keyJoiner||ke;for(var g in r)if(r.hasOwnProperty(g)){var w=r[g],b={};e&&(g=u(e,g)),Array.isArray(w)?(b[g+"[]"]=w,b[g]=w):(typeof w>"u"?"undefined":Ee(w))==="object"?b=ae(w,g,t):b[g]=w,Object.assign(o,b)}return o}function Ve(r,e){var t=arguments.length>2&&arguments[2]!==void 0?arguments[2]:{},o=ae(e,null,t);t.keyExtractors=new oe(t.keyExtractors||{}),t.inputWriters=new je(t.inputWriters||{}),Array.prototype.forEach.call(ie(r,t),function(u){var g=K(u),w=t.keyExtractors.get(g),b=w(u),f=t.inputWriters.get(g),d=o[b];f(u,d)})}function Be(r){return r&&r.__esModule&&Object.prototype.hasOwnProperty.call(r,"default")?r.default:r}var X={exports:{}};X.exports;var ce;function Me(){return ce||(ce=1,function(r){var e=function(){var t=String.fromCharCode,o="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",u="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$",g={};function w(f,d){if(!g[f]){g[f]={};for(var A=0;A<f.length;A++)g[f][f.charAt(A)]=A}return g[f][d]}var b={compressToBase64:function(f){if(f==null)return"";var d=b._compress(f,6,function(A){return o.charAt(A)});switch(d.length%4){default:case 0:return d;case 1:return d+"===";case 2:return d+"==";case 3:return d+"="}},decompressFromBase64:function(f){return f==null?"":f==""?null:b._decompress(f.length,32,function(d){return w(o,f.charAt(d))})},compressToUTF16:function(f){return f==null?"":b._compress(f,15,function(d){return t(d+32)})+" "},decompressFromUTF16:function(f){return f==null?"":f==""?null:b._decompress(f.length,16384,function(d){return f.charCodeAt(d)-32})},compressToUint8Array:function(f){for(var d=b.compress(f),A=new Uint8Array(d.length*2),h=0,y=d.length;h<y;h++){var T=d.charCodeAt(h);A[h*2]=T>>>8,A[h*2+1]=T%256}return A},decompressFromUint8Array:function(f){if(f==null)return b.decompress(f);for(var d=new Array(f.length/2),A=0,h=d.length;A<h;A++)d[A]=f[A*2]*256+f[A*2+1];var y=[];return d.forEach(function(T){y.push(t(T))}),b.decompress(y.join(""))},compressToEncodedURIComponent:function(f){return f==null?"":b._compress(f,6,function(d){return u.charAt(d)})},decompressFromEncodedURIComponent:function(f){return f==null?"":f==""?null:(f=f.replace(/ /g,"+"),b._decompress(f.length,32,function(d){return w(u,f.charAt(d))}))},compress:function(f){return b._compress(f,16,function(d){return t(d)})},_compress:function(f,d,A){if(f==null)return"";var h,y,T={},I={},S="",O="",n="",l=2,c=3,i=2,s=[],a=0,v=0,p;for(p=0;p<f.length;p+=1)if(S=f.charAt(p),Object.prototype.hasOwnProperty.call(T,S)||(T[S]=c++,I[S]=!0),O=n+S,Object.prototype.hasOwnProperty.call(T,O))n=O;else{if(Object.prototype.hasOwnProperty.call(I,n)){if(n.charCodeAt(0)<256){for(h=0;h<i;h++)a=a<<1,v==d-1?(v=0,s.push(A(a)),a=0):v++;for(y=n.charCodeAt(0),h=0;h<8;h++)a=a<<1|y&1,v==d-1?(v=0,s.push(A(a)),a=0):v++,y=y>>1}else{for(y=1,h=0;h<i;h++)a=a<<1|y,v==d-1?(v=0,s.push(A(a)),a=0):v++,y=0;for(y=n.charCodeAt(0),h=0;h<16;h++)a=a<<1|y&1,v==d-1?(v=0,s.push(A(a)),a=0):v++,y=y>>1}l--,l==0&&(l=Math.pow(2,i),i++),delete I[n]}else for(y=T[n],h=0;h<i;h++)a=a<<1|y&1,v==d-1?(v=0,s.push(A(a)),a=0):v++,y=y>>1;l--,l==0&&(l=Math.pow(2,i),i++),T[O]=c++,n=String(S)}if(n!==""){if(Object.prototype.hasOwnProperty.call(I,n)){if(n.charCodeAt(0)<256){for(h=0;h<i;h++)a=a<<1,v==d-1?(v=0,s.push(A(a)),a=0):v++;for(y=n.charCodeAt(0),h=0;h<8;h++)a=a<<1|y&1,v==d-1?(v=0,s.push(A(a)),a=0):v++,y=y>>1}else{for(y=1,h=0;h<i;h++)a=a<<1|y,v==d-1?(v=0,s.push(A(a)),a=0):v++,y=0;for(y=n.charCodeAt(0),h=0;h<16;h++)a=a<<1|y&1,v==d-1?(v=0,s.push(A(a)),a=0):v++,y=y>>1}l--,l==0&&(l=Math.pow(2,i),i++),delete I[n]}else for(y=T[n],h=0;h<i;h++)a=a<<1|y&1,v==d-1?(v=0,s.push(A(a)),a=0):v++,y=y>>1;l--,l==0&&(l=Math.pow(2,i),i++)}for(y=2,h=0;h<i;h++)a=a<<1|y&1,v==d-1?(v=0,s.push(A(a)),a=0):v++,y=y>>1;for(;;)if(a=a<<1,v==d-1){s.push(A(a));break}else v++;return s.join("")},decompress:function(f){return f==null?"":f==""?null:b._decompress(f.length,32768,function(d){return f.charCodeAt(d)})},_decompress:function(f,d,A){var h=[],y=4,T=4,I=3,S="",O=[],n,l,c,i,s,a,v,p={val:A(0),position:d,index:1};for(n=0;n<3;n+=1)h[n]=n;for(c=0,s=Math.pow(2,2),a=1;a!=s;)i=p.val&p.position,p.position>>=1,p.position==0&&(p.position=d,p.val=A(p.index++)),c|=(i>0?1:0)*a,a<<=1;switch(c){case 0:for(c=0,s=Math.pow(2,8),a=1;a!=s;)i=p.val&p.position,p.position>>=1,p.position==0&&(p.position=d,p.val=A(p.index++)),c|=(i>0?1:0)*a,a<<=1;v=t(c);break;case 1:for(c=0,s=Math.pow(2,16),a=1;a!=s;)i=p.val&p.position,p.position>>=1,p.position==0&&(p.position=d,p.val=A(p.index++)),c|=(i>0?1:0)*a,a<<=1;v=t(c);break;case 2:return""}for(h[3]=v,l=v,O.push(v);;){if(p.index>f)return"";for(c=0,s=Math.pow(2,I),a=1;a!=s;)i=p.val&p.position,p.position>>=1,p.position==0&&(p.position=d,p.val=A(p.index++)),c|=(i>0?1:0)*a,a<<=1;switch(v=c){case 0:for(c=0,s=Math.pow(2,8),a=1;a!=s;)i=p.val&p.position,p.position>>=1,p.position==0&&(p.position=d,p.val=A(p.index++)),c|=(i>0?1:0)*a,a<<=1;h[T++]=t(c),v=T-1,y--;break;case 1:for(c=0,s=Math.pow(2,16),a=1;a!=s;)i=p.val&p.position,p.position>>=1,p.position==0&&(p.position=d,p.val=A(p.index++)),c|=(i>0?1:0)*a,a<<=1;h[T++]=t(c),v=T-1,y--;break;case 2:return O.join("")}if(y==0&&(y=Math.pow(2,I),I++),h[v])S=h[v];else if(v===T)S=l+l.charAt(0);else return null;O.push(S),h[T++]=l+S.charAt(0),y--,l=S,y==0&&(y=Math.pow(2,I),I++)}}};return b}();r!=null?r.exports=e:typeof angular<"u"&&angular!=null&&angular.module("LZString",[]).factory("LZString",function(){return e})}(X)),X.exports}var Ue=Me();const Re=Be(Ue);class Ne{constructor(){$(this,k);$(this,V,new AbortController)}get signal(){return B(this,k)?B(this,V).signal:(pe(this,k,setInterval(()=>{Xe()&&(B(this,V).abort(),clearInterval(B(this,k)))},200)),B(this,V).signal)}get promise(){return new Promise(e=>{this.addListener(e)})}addListener(e,{signal:t}={}){if(this.signal.aborted&&!(t!=null&&t.aborted)){setTimeout(e,0);return}this.signal.addEventListener("abort",e,{once:!0,signal:t})}}k=new WeakMap,V=new WeakMap;const ze=new Ne,Xe=()=>{var r;return!((r=chrome.runtime)!=null&&r.id)};new EventTarget,((we=globalThis.browser)==null?void 0:we.storage)??((ye=globalThis.chrome)==null||ye.storage);async function We(){}setTimeout(We,2);const Qe=Object.prototype.toString,Ye="[object Uint8Array]";function He(r,e,t){return r?r.constructor===e?!0:Qe.call(r)===t:!1}function Je(r){return He(r,Uint8Array,Ye)}function Ke(r){if(!Je(r))throw new TypeError(`Expected \`Uint8Array\`, got \`${typeof r}\``)}new globalThis.TextDecoder("utf8");function le(r){if(typeof r!="string")throw new TypeError(`Expected \`string\`, got \`${typeof r}\``)}const qe=new globalThis.TextEncoder;function Ze(r){return le(r),qe.encode(r)}function Ge(r){return r.replaceAll("+","-").replaceAll("/","_").replace(/=+$/,"")}const _e=65535;function $e(r,{urlSafe:e=!1}={}){Ke(r);let t;if(r.length<_e)t=globalThis.btoa(String.fromCodePoint.apply(this,r));else{t="";for(const o of r)t+=String.fromCodePoint(o);t=globalThis.btoa(t)}return e?Ge(t):t}function et(r,{urlSafe:e=!1}={}){return le(r),$e(Ze(r),{urlSafe:e})}Array.from({length:256},(r,e)=>e.toString(16).padStart(2,"0"));const ue={types:[{accept:{"application/json":".json"}}]},fe=typeof showOpenFilePicker=="function";async function tt(){const r=document.createElement("input");r.type="file",r.accept=".json";const e=new Promise(u=>{r.addEventListener("change",u,{once:!0})});r.click();const o=(await e).target.files[0];if(!o)throw new Error("No file selected");return o.text()}async function rt(r,e){const t=`data:application/json;base64,${et(r)}`,o=document.createElement("a");o.download=e,o.href=t,o.click()}async function nt(){const[r]=await showOpenFilePicker(ue);return(await r.getFile()).text()}async function ot(r,e){const o=await(await showSaveFilePicker({...ue,suggestedName:e})).createWritable();await o.write(r),await o.close()}const it=fe?nt:tt,st=fe?ot:rt,{compressToEncodedURIComponent:at,decompressFromEncodedURIComponent:ct}=Re;function de(r){throw alert(r),new Error(r)}async function lt(){var e;const r=await((e=te.management)==null?void 0:e.getSelf());return(r==null?void 0:r.installType)==="development"?!0:new Promise(t=>{chrome.runtime.onInstalled.addListener(()=>{t(!0)}),setTimeout(t,500,!1)})}class q{constructor({defaults:e={},storageName:t="options",migrations:o=[],logging:u=!0,storageType:g="sync"}={}){D(this,"storageName");D(this,"storageType");D(this,"defaults");D(this,"_form");D(this,"_migrations");D(this,"importFromFile",async()=>{const e=await it();let t;try{t=JSON.parse(e)}catch{de("The file is not a valid JSON file.")}this._jsonIdentityHelper in t||de("The file selected is not a valid recognized options file."),delete t[this._jsonIdentityHelper],await this.set(t),this._form&&this._updateForm(this._form,t)});D(this,"exportToFile",async()=>{const e=chrome.runtime.getManifest(),t=JSON.stringify({[this._jsonIdentityHelper]:e.name,...await this.getAll()},null,"	");await st(t,e.name+" options.json")});D(this,"_handleFormInput",U(300,async({target:e})=>{const t=e;if(t.name){try{await this.set(this._parseForm(t.form))}catch(o){throw t.dispatchEvent(new CustomEvent("options-sync:save-error",{bubbles:!0,detail:o})),o}t.dispatchEvent(new CustomEvent("options-sync:save-success",{bubbles:!0})),t.form.dispatchEvent(new CustomEvent("options-sync:form-synced",{bubbles:!0}))}}));D(this,"_handleStorageChangeOnForm",(e,t)=>{t===this.storageType&&this.storageName in e&&(!document.hasFocus()||!this._form.contains(document.activeElement))&&this._updateForm(this._form,this._decode(e[this.storageName].newValue))});this.storageName=t,this.defaults=e,this.storageType=g,u||(this._log=()=>{}),this._migrations=this._runMigrations(o)}get storage(){return te.storage[this.storageType]}async getAll(){return await this._migrations,this._getAll()}async setAll(e){return await this._migrations,this._setAll(e)}async set(e){return this.setAll({...await this.getAll(),...e})}async syncForm(e){var t,o;this.stopSyncForm(),this._form=e instanceof HTMLFormElement?e:document.querySelector(e),this._form.addEventListener("input",this._handleFormInput),this._form.addEventListener("submit",this._handleFormSubmit),chrome.storage.onChanged.addListener(this._handleStorageChangeOnForm),this._updateForm(this._form,await this.getAll()),(t=this._form.querySelector(".js-export"))==null||t.addEventListener("click",this.exportToFile),(o=this._form.querySelector(".js-import"))==null||o.addEventListener("click",this.importFromFile),ze.addListener(()=>{location.reload()})}stopSyncForm(){var e,t;this._form&&(this._form.removeEventListener("input",this._handleFormInput),this._form.removeEventListener("submit",this._handleFormSubmit),(e=this._form.querySelector(".js-export"))==null||e.removeEventListener("click",this.exportToFile),(t=this._form.querySelector(".js-import"))==null||t.removeEventListener("click",this.importFromFile),chrome.storage.onChanged.removeListener(this._handleStorageChangeOnForm),delete this._form)}get _jsonIdentityHelper(){return"__webextOptionsSync"}onChanged(e,t){const o=(u,g)=>{const w=u[this.storageName];w&&g===this.storageType&&e(this._decode(w.newValue),this._decode(w.oldValue??{}))};chrome.storage.onChanged.addListener(o),t==null||t.addEventListener("abort",()=>{chrome.storage.onChanged.removeListener(o)})}_log(e,...t){console[e](...t)}async _getAll(){const e=await this.storage.get(this.storageName);return this._decode(e[this.storageName])}async _setAll(e){this._log("log","Saving options",e),await this.storage.set({[this.storageName]:this._encode(e)})}_encode(e){const t={...e};for(const[o,u]of Object.entries(t))this.defaults[o]===u&&delete t[o];return this._log("log","Without the default values",t),at(JSON.stringify(t))}_decode(e){let t=e;return typeof e=="string"&&(t=JSON.parse(ct(e))),{...this.defaults,...t}}async _runMigrations(e){if(e.length===0||!be()||!await lt())return;const t=await this._getAll(),o=JSON.stringify(t);this._log("log","Found these stored options",{...t}),this._log("info","Will run",e.length,e.length===1?"migration":" migrations");for(const u of e)await u(t,this.defaults);o!==JSON.stringify(t)&&await this._setAll(t)}_handleFormSubmit(e){e.preventDefault()}_updateForm(e,t){const o=this._parseForm(e);for(const[g,w]of Object.entries(t))o[g]===w&&delete t[g];const u=Object.keys(t);u.length>0&&Ve(e,t,{include:u})}_parseForm(e){const t=[];for(const o of e.querySelectorAll("[name]"))o.validity.valid&&!o.disabled&&t.push(o.name.replace(/\[.*]/,""));return Pe(e,{include:t})}}D(q,"migrations",{removeUnused(e,t){for(const o of Object.keys(e))o in t||delete e[o]}});const C=class C{constructor(e){D(this,"data");this.data=Object.assign({storageProvider:"webdav",useWebDAV:!1,webDAVUrl:"",webDAVUsername:"",webDAVPassword:"",autoSync:!1,syncInterval:1},e)}static async build(){return C.sync||(C.sync=new q({defaults:{storageProvider:"webdav",useWebDAV:!1,useLocal:!0,webDAVUrl:"",webDAVUsername:"",webDAVPassword:"",localPath:"",autoSync:!1,syncInterval:10},migrations:[q.migrations.removeUnused],logging:!0})),C.instance||(C.instance=new C,C.instance.data=await C.sync.getAll()),C.instance}async save(){await C.sync.set(this.data),C.instance.data=await C.sync.getAll()}clone(){const e=new C;return e.data={...this.data},e}get storageProvider(){return this.data.storageProvider}set storageProvider(e){this.data.storageProvider=e}get useWebDAV(){return this.data.useWebDAV}set useWebDAV(e){this.data.useWebDAV=e}get webDAVUrl(){return this.data.webDAVUrl}set webDAVUrl(e){this.data.webDAVUrl=e}get webDAVUsername(){return this.data.webDAVUsername}set webDAVUsername(e){this.data.webDAVUsername=e}get webDAVPassword(){return this.data.webDAVPassword}set webDAVPassword(e){this.data.webDAVPassword=e}get autoSync(){return this.data.autoSync}set autoSync(e){this.data.autoSync=e}get syncInterval(){return this.data.syncInterval}set syncInterval(e){this.data.syncInterval=e}hasCompleteProviderConfig(){switch(this.storageProvider){case"webdav":return!!(this.webDAVUrl&&this.webDAVUsername&&this.webDAVPassword);case"googledrive":return!1;case"onecloud":return!1;default:return!1}}};D(C,"instance"),D(C,"sync");let j=C;const ut="data:image/png;base64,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";class Z{constructor(e,t,o){D(this,"id","");D(this,"parentId","");D(this,"index");D(this,"url");D(this,"title","");D(this,"dateAdded");D(this,"dateGroupModified");D(this,"unmodifiable");D(this,"type");D(this,"children");this.title=e,this.url=t,this.children=o}}class ft{constructor(){D(this,"browser","chrome");D(this,"version","1.0.0");D(this,"createDate",Date.now());D(this,"lastModified",Date.now());D(this,"syncVersion",1);D(this,"bookmarks",[])}}var F=(r=>(r[r.NONE=0]="NONE",r[r.SYNC=1]="SYNC",r[r.UPLOAD=2]="UPLOAD",r[r.DOWNLOAD=3]="DOWNLOAD",r))(F||{});const W=!1,P=(...r)=>{};class dt{constructor(e,t,o){D(this,"baseUrl");D(this,"username");D(this,"password");D(this,"fileName","bookmarks.json");e?(!e.startsWith("http://")&&!e.startsWith("https://")&&(e="https://"+e),this.baseUrl=e.endsWith("/")?e:e+"/"):(this.baseUrl="",console.warn("WebDAV URL为空")),this.username=t,this.password=o,P("基础 URL:",this.baseUrl)}getAuthHeaders(e){const t=new Headers,o=btoa(`${this.username}:${this.password}`);return t.append("Authorization",`Basic ${o}`),t.append("Accept","*/*"),e&&t.append("Content-Type",e),t}async request(e,t,o){if(!this.baseUrl)throw new Error("WebDAV URL未设置，请在设置中配置有效的WebDAV服务器地址");let u;try{u=new URL(t,this.baseUrl).toString()}catch(w){throw console.error("URL构造失败:",w),new Error(`无效的WebDAV URL: ${this.baseUrl}${t}，请确保WebDAV服务器地址格式正确（包含http://或https://前缀）`)}const g=this.getAuthHeaders();if(o!==void 0){const w=o instanceof ArrayBuffer?"application/octet-stream":"application/json";g.append("Content-Type",w)}try{const w=await fetch(u,{method:e,headers:g,body:o});if(!w.ok&&w.status!==207&&w.status!==404){const b=await w.text();throw console.error(`WebDAV 请求失败: ${w.status} ${w.statusText}`),new Error(`WebDAV 请求失败: ${w.status} ${w.statusText}${b?`
-${b}`:""}`)}return w}catch(w){throw w instanceof Error?console.error("请求错误:",w.message):console.error("未知请求错误:",w),w}}async get(){try{P("获取文件内容:",this.fileName);const e=await this.request("GET",this.fileName);if(e.status===404)return P("文件不存在"),null;const t=await e.text();return P("获取成功，内容长度:",t.length),t}catch(e){throw console.error("获取文件失败:",e),e}}async update(e){try{P("更新文件:",this.fileName);const t=JSON.stringify(e,null,2);await this.request("PUT",this.fileName,t),P("文件上传成功");try{if(await this.get())P("文件验证成功");else throw console.error("文件验证失败：无法读取上传的文件"),new Error("文件上传后无法验证")}catch(o){throw console.error("文件验证失败:",o),new Error("文件上传后验证失败")}}catch(t){throw console.error("更新文件失败:",t),t}}async test(){try{if(P("测试 WebDAV 连接，基础 URL:",this.baseUrl),!this.baseUrl)return P("WebDAV URL未设置"),!1;try{new URL(this.baseUrl)}catch(e){return P("无效的WebDAV URL格式:",e),!1}try{const e=this.getAuthHeaders();e.append("Depth","0");const t=await fetch(this.baseUrl,{method:"PROPFIND",headers:e});return t.status===207||t.ok?(P("连接测试成功"),!0):(P("测试请求失败:",t.status,t.statusText),!1)}catch(e){return P("测试请求异常:",e),!1}}catch(e){return e instanceof Error&&P("WebDAV 连接测试失败:",e.message),!1}}}class Q{static async create(e){switch(e.storageProvider){case"webdav":return new dt(e.webDAVUrl,e.webDAVUsername,e.webDAVPassword);case"googledrive":throw new Error("Google Drive 服务暂未实现");case"onecloud":throw new Error("OneCloud 服务暂未实现");default:throw new Error(`不支持的存储提供商: ${e.storageProvider}`)}}}const ht=E(()=>{const r="bookmark-sync-alarm";let e=F.NONE;console.log("Background script 启动"),m.action.setIcon({path:ut});try{m.action.setBadgeText({text:""}),m.action.setBadgeBackgroundColor({color:"#ff3b30"})}catch(n){console.warn("初始化徽标失败:",n)}y().catch(n=>{console.error("初始化本地计数失败:",n)}),t().catch(n=>{console.error("初始化自动同步失败:",n),setTimeout(()=>{t().catch(l=>{console.error("重新初始化自动同步失败:",l)})},5e3)}),m.storage.onChanged.addListener((n,l)=>{l==="local"&&((n.autoSync||n.syncInterval)&&(console.log("检测到自动同步设置变化，重新初始化"),t().catch(c=>{console.error("重新初始化自动同步失败:",c)})),(n.localCount||n.remoteCount)&&Y())}),chrome.alarms.onAlarm.addListener(n=>{n.name===r&&(console.log(`执行定时同步检查，当前时间: ${new Date().toLocaleTimeString()}`),m.storage.local.set({lastSyncTimerFired:Date.now()}).catch(l=>console.error("记录定时器触发时间失败:",l)),g().catch(l=>{console.error("定时同步检查失败:",l)}))});async function t(){try{console.log(`[${new Date().toLocaleString()}] 初始化自动同步设置`);const n=await j.build();console.log(`[调试] 当前设置 - autoSync: ${n.autoSync}, syncInterval: ${n.syncInterval}`);const l=n.hasCompleteProviderConfig();l||console.log(`当前提供商(${n.storageProvider})配置不完整，自动同步不会启动`),n.autoSync&&n.syncInterval&&n.syncInterval>0&&l?(console.log(`[${new Date().toLocaleString()}] 自动同步已启用，间隔: ${n.syncInterval}分钟`),o(n.syncInterval)):(console.log(`[${new Date().toLocaleString()}] 自动同步未启用或间隔无效 - autoSync: ${n.autoSync}, syncInterval: ${n.syncInterval}`),u()),m.storage.local.set({autoSyncInitialized:!0,autoSyncInitTime:Date.now(),autoSyncEnabled:n.autoSync,autoSyncInterval:n.syncInterval}).catch(c=>{console.error("记录自动同步初始化状态失败:",c)});try{const c=await m.storage.local.get(["lastSyncTime","lastSyncData"]);c.lastSyncTime&&console.log(`恢复上次同步时间: ${new Date(c.lastSyncTime).toLocaleString()}`),c.lastSyncData&&console.log("恢复上次同步数据")}catch(c){console.error("恢复同步状态失败:",c)}}catch(n){console.error("初始化自动同步失败:",n)}}function o(n){try{u();const l=Math.max(1,Math.floor(n));console.log(`准备启动自动同步，间隔: ${l}分钟`),m.storage.local.set({actualSyncIntervalMinutes:l,syncTimerStatus:"starting"}).catch(i=>console.error("保存实际同步间隔失败:",i));const c=l;console.log(`计算后的间隔分钟数: ${c}分钟`),chrome.alarms.create(r,{delayInMinutes:c,periodInMinutes:c}),m.storage.local.set({syncTimerStatus:"active",syncTimerCreatedAt:Date.now(),syncTimerIntervalMinutes:n}).catch(i=>console.error("记录定时器状态失败:",i)),console.log(`自动同步闹钟已创建，间隔: ${n}分钟`),g().catch(i=>{console.error("立即同步检查失败:",i)})}catch(l){console.error("启动自动同步失败:",l),m.storage.local.set({syncTimerStatus:"start_error",startSyncError:String(l)}).catch(c=>console.error("记录启动自动同步失败状态失败:",c))}}function u(){try{console.log("尝试停止自动同步"),chrome.alarms.clear(r),m.storage.local.set({syncTimerStatus:"stopped",syncTimerStoppedAt:Date.now()}).catch(n=>console.error("记录停止定时器状态失败:",n)),console.log("自动同步已停止")}catch(n){console.error("停止自动同步失败:",n),m.storage.local.set({syncTimerStatus:"stop_error",stopSyncError:String(n)}).catch(l=>console.error("记录停止自动同步失败状态失败:",l))}}async function g(){if(e!==F.NONE){console.log("当前正在进行其他操作，跳过远程变化检查");return}try{console.log(`[${new Date().toLocaleString()}] 开始检查远程书签变化...`);const n=await j.build();if(!n.hasCompleteProviderConfig()){console.log(`当前提供商(${n.storageProvider})配置不完整，跳过远程变化检查`);return}const i=await(await Q.create(n)).get();if(!i){console.log("远程没有数据");return}const s=JSON.parse(i);if(!s.bookmarks){console.log("远程数据格式无效");return}const a=h(s.bookmarks),p=(await m.storage.local.get("remoteCount")).remoteCount||0;if(console.log(`[${new Date().toLocaleString()}] 远程书签计数: ${a}, 存储的计数: ${p}`),a!==p){console.log(`检测到远程书签变化: ${p} -> ${a}`),await m.storage.local.set({remoteCount:a});try{m.runtime.sendMessage({name:"countsUpdated"}).catch(()=>{})}catch{}L(),console.log("远程书签已更新，开始自动下载更新本地书签...");try{await b(),console.log("自动下载更新完成")}catch(me){console.error("自动下载更新失败:",me),console.log("自动下载失败，请手动同步")}}else console.log("远程书签无变化"),Y()}catch(n){console.error("检查远程变化失败:",n)}}m.runtime.onMessage.addListener((n,l,c)=>(console.log("收到消息:",n),n.name==="upload"?(w().then(()=>{c({success:!0})}).catch(i=>{console.error("上传失败:",i),c({success:!1,error:i.message})}),!0):n.name==="download"?(b().then(()=>{c({success:!0})}).catch(i=>{console.error("下载失败:",i),c({success:!1,error:i.message})}),!0):n.name==="getSetting"?(j.build().then(i=>{c({success:!0,setting:{storageProvider:i.storageProvider||"webdav",useWebDAV:i.useWebDAV,webDAVUrl:i.webDAVUrl,webDAVUsername:i.webDAVUsername,webDAVPassword:i.webDAVPassword,autoSync:i.autoSync,syncInterval:i.syncInterval}})}).catch(i=>{console.error("获取设置失败:",i),c({success:!1,error:i.message})}),!0):n.name==="updateSetting"?(n.setting?j.build().then(async i=>{n.setting.storageProvider!==void 0&&(i.storageProvider=n.setting.storageProvider),n.setting.useWebDAV!==void 0&&(i.useWebDAV=n.setting.useWebDAV),n.setting.webDAVUrl!==void 0&&(i.webDAVUrl=n.setting.webDAVUrl),n.setting.webDAVUsername!==void 0&&(i.webDAVUsername=n.setting.webDAVUsername),n.setting.webDAVPassword!==void 0&&(i.webDAVPassword=n.setting.webDAVPassword),n.setting.autoSync!==void 0&&(i.autoSync=n.setting.autoSync),n.setting.syncInterval!==void 0&&(i.syncInterval=n.setting.syncInterval),await i.save(),await t(),c({success:!0})}).catch(i=>{console.error("更新设置失败:",i),c({success:!1,error:i.message})}):c({success:!1,error:"缺少设置数据"}),!0):n.name==="testWebDAVConnection"?(n.config?j.build().then(async i=>{try{i.storageProvider="webdav",i.useWebDAV=!0,i.webDAVUrl=n.config.webDAVUrl,i.webDAVUsername=n.config.webDAVUsername,i.webDAVPassword=n.config.webDAVPassword;const s=await Q.create(i);if(typeof s.test=="function"){const a=await s.test();c(a?{success:!0,message:"连接成功"}:{success:!1,error:"认证失败或服务器不可用"})}else try{const a=await s.get();c({success:!0,message:a?"连接成功":"连接成功（远程暂无数据）"})}catch(a){c({success:!1,error:(a==null?void 0:a.message)||String(a)})}}catch(s){c({success:!1,error:(s==null?void 0:s.message)||String(s)})}}).catch(i=>{c({success:!1,error:"创建测试设置失败: "+((i==null?void 0:i.message)||String(i))})}):c({success:!1,error:"缺少配置数据"}),!0):!1)),m.bookmarks.onCreated.addListener((n,l)=>{console.log("书签已创建:",n),L(),I()}),m.bookmarks.onChanged.addListener((n,l)=>{console.log("书签已更改:",n),L(),I()}),m.bookmarks.onMoved.addListener((n,l)=>{console.log("书签已移动:",n),L(),I()}),m.bookmarks.onRemoved.addListener((n,l)=>{console.log("书签已删除:",n),L(),I()});async function w(){if(e!==F.NONE){console.log("当前正在进行其他操作，跳过上传");return}e=F.UPLOAD;try{console.log("开始上传书签...");const n=await j.build(),l=await Q.create(n),c=await f(),i=new ft;i.bookmarks=c,i.lastModified=Date.now(),i.version="1.0.0",await l.update(i);const s=h(c);await m.storage.local.set({localCount:s,remoteCount:s}),T(),console.log("书签上传完成"),G(),Y();try{m.runtime.sendMessage({name:"countsUpdated"}).catch(()=>{})}catch{}}catch(n){throw console.error("上传书签失败:",n),n}finally{e=F.NONE}}async function b(){if(e!==F.NONE){console.log("当前正在进行其他操作，跳过下载");return}e=F.DOWNLOAD;try{console.log("开始下载书签...");const n=await j.build(),c=await(await Q.create(n)).get();if(!c)throw new Error("远程没有数据");const i=JSON.parse(c);if(!i.bookmarks)throw new Error("远程数据格式无效");await d(i.bookmarks);const s=h(i.bookmarks);await y(),await m.storage.local.set({remoteCount:s}),T(),console.log("书签下载完成"),G(),Y();try{m.runtime.sendMessage({name:"countsUpdated"}).catch(()=>{})}catch{}}catch(n){throw console.error("下载书签失败:",n),n}finally{e=F.NONE}}async function f(){const l=(await m.bookmarks.getTree())[0],c=[];if(l.children){for(const i of l.children)if(i.title==="书签栏"||i.title==="Bookmarks bar"||i.title==="Bookmarks Bar"||i.id==="1"){const s=new Z("ToolbarFolder");s.id="toolbar_____",s.children=S(i.children||[]),s.children&&s.children.length>0&&c.push(s)}else if(i.title==="其他书签"||i.title==="Other bookmarks"||i.title==="Other Bookmarks"||i.id==="2"){const s=new Z("UnfiledFolder");s.id="unfiled_____",s.children=S(i.children||[]),s.children&&s.children.length>0&&c.push(s)}else if(i.title==="移动设备书签"||i.title==="Mobile bookmarks"||i.title==="Mobile Bookmarks"||i.id==="3"){const s=new Z("MobileFolder");s.id="mobile______",s.children=S(i.children||[]),s.children&&s.children.length>0&&c.push(s)}}return c}async function d(n){if(!n||n.length===0)return;const c=(await m.bookmarks.getTree())[0];if(c.children){for(const s of c.children)if(s.id&&s.children){for(const a of s.children)if(a.id)try{await m.bookmarks.removeTree(a.id)}catch(v){console.error("删除书签失败:",v)}}}const i=new Map;if(c.children)for(const s of c.children)s.title==="书签栏"||s.title==="Bookmarks bar"||s.title==="Bookmarks Bar"||s.id==="1"?(i.set("ToolbarFolder",s.id),i.set("toolbar_____",s.id)):s.title==="其他书签"||s.title==="Other bookmarks"||s.title==="Other Bookmarks"||s.id==="2"?(i.set("UnfiledFolder",s.id),i.set("unfiled_____",s.id)):(s.title==="移动设备书签"||s.title==="Mobile bookmarks"||s.title==="Mobile Bookmarks"||s.id==="3")&&(i.set("MobileFolder",s.id),i.set("mobile______",s.id));for(const s of n){let a;if(s.title==="ToolbarFolder"||s.id==="toolbar_____"){if(a=i.get("ToolbarFolder"),s.children)for(const v of s.children)await A(v,a)}else if(s.title==="UnfiledFolder"||s.id==="unfiled_____"){if(a=i.get("UnfiledFolder"),s.children)for(const v of s.children)await A(v,a)}else if(s.title==="MobileFolder"||s.id==="mobile______"){if(a=i.get("MobileFolder"),s.children)for(const v of s.children)await A(v,a)}else a=i.get("ToolbarFolder")||(c.children&&c.children[0]?c.children[0].id:void 0),await A(s,a)}}async function A(n,l){try{if(n.url)await m.bookmarks.create({parentId:l,title:n.title,url:n.url});else{const c=await m.bookmarks.create({parentId:l,title:n.title});if(n.children)for(const i of n.children)await A(i,c.id)}}catch(c){console.error("创建书签失败:",c)}}function h(n){if(!n)return 0;let l=0;for(const c of n)c.url&&l++,c.children&&(l+=h(c.children));return l}async function y(){const n=await f(),l=h(n);await m.storage.local.set({localCount:l})}function T(){const n=Date.now();m.storage.local.set({lastSyncTime:n}).catch(l=>console.error("更新同步时间失败:",l))}async function I(){try{const n=await j.build();if(!n.hasCompleteProviderConfig()){console.log(`当前提供商(${n.storageProvider})配置不完整，跳过自动上传`);return}n.autoSync&&(console.log("检测到书签变化，准备自动上传"),setTimeout(()=>{w().catch(c=>{console.error("自动上传失败:",c)})},2e3))}catch(n){console.error("自动上传检查失败:",n)}}function S(n){if(!n||n.length===0)return;const l=[];for(const c of n){const i=O(c);i&&l.push(i)}return l.length>0?l:void 0}function O(n){const l={id:n.id,title:n.title||"",url:n.url,dateAdded:n.dateAdded,dateGroupModified:n.dateGroupModified,index:n.index,parentId:n.parentId};return n.children&&n.children.length>0&&(l.children=S(n.children)),l}});function L(){try{m.action.setBadgeBackgroundColor({color:"#ff3b30"}),m.action.setBadgeText({text:"!"})}catch(r){console.error("设置徽标失败:",r)}}function G(){try{m.action.setBadgeText({text:""})}catch(r){console.error("清除徽标失败:",r)}}async function Y(){try{const r=await m.storage.local.get(["localCount","remoteCount"]),e=r.localCount,t=r.remoteCount;typeof e=="number"&&typeof t=="number"&&(e===t?G():L())}catch(r){console.error("更新徽标状态失败:",r)}}function mt(){}function H(r,...e){}const gt={debug:(...r)=>H(console.debug,...r),log:(...r)=>H(console.log,...r),warn:(...r)=>H(console.warn,...r),error:(...r)=>H(console.error,...r)};let _;try{_=ht.main(),_ instanceof Promise&&console.warn("The background's main() function return a promise, but it must be synchronous")}catch(r){throw gt.error("The background crashed on startup!"),r}return _}();
+var background = function() {
+  "use strict";var __defProp = Object.defineProperty;
+var __typeError = (msg) => {
+  throw TypeError(msg);
+};
+var __defNormalProp = (obj, key, value) => key in obj ? __defProp(obj, key, { enumerable: true, configurable: true, writable: true, value }) : obj[key] = value;
+var __publicField = (obj, key, value) => __defNormalProp(obj, typeof key !== "symbol" ? key + "" : key, value);
+var __accessCheck = (obj, member, msg) => member.has(obj) || __typeError("Cannot " + msg);
+var __privateGet = (obj, member, getter) => (__accessCheck(obj, member, "read from private field"), getter ? getter.call(obj) : member.get(obj));
+var __privateAdd = (obj, member, value) => member.has(obj) ? __typeError("Cannot add the same private member more than once") : member instanceof WeakSet ? member.add(obj) : member.set(obj, value);
+var __privateSet = (obj, member, value, setter) => (__accessCheck(obj, member, "write to private field"), setter ? setter.call(obj, value) : member.set(obj, value), value);
+
+  var _a, _b, _timer, _controller, _c, _d;
+  function defineBackground(arg) {
+    if (arg == null || typeof arg === "function") return { main: arg };
+    return arg;
+  }
+  var _MatchPattern = class {
+    constructor(matchPattern) {
+      if (matchPattern === "<all_urls>") {
+        this.isAllUrls = true;
+        this.protocolMatches = [..._MatchPattern.PROTOCOLS];
+        this.hostnameMatch = "*";
+        this.pathnameMatch = "*";
+      } else {
+        const groups = /(.*):\/\/(.*?)(\/.*)/.exec(matchPattern);
+        if (groups == null)
+          throw new InvalidMatchPattern(matchPattern, "Incorrect format");
+        const [_, protocol, hostname, pathname] = groups;
+        validateProtocol(matchPattern, protocol);
+        validateHostname(matchPattern, hostname);
+        this.protocolMatches = protocol === "*" ? ["http", "https"] : [protocol];
+        this.hostnameMatch = hostname;
+        this.pathnameMatch = pathname;
+      }
+    }
+    includes(url) {
+      if (this.isAllUrls)
+        return true;
+      const u = typeof url === "string" ? new URL(url) : url instanceof Location ? new URL(url.href) : url;
+      return !!this.protocolMatches.find((protocol) => {
+        if (protocol === "http")
+          return this.isHttpMatch(u);
+        if (protocol === "https")
+          return this.isHttpsMatch(u);
+        if (protocol === "file")
+          return this.isFileMatch(u);
+        if (protocol === "ftp")
+          return this.isFtpMatch(u);
+        if (protocol === "urn")
+          return this.isUrnMatch(u);
+      });
+    }
+    isHttpMatch(url) {
+      return url.protocol === "http:" && this.isHostPathMatch(url);
+    }
+    isHttpsMatch(url) {
+      return url.protocol === "https:" && this.isHostPathMatch(url);
+    }
+    isHostPathMatch(url) {
+      if (!this.hostnameMatch || !this.pathnameMatch)
+        return false;
+      const hostnameMatchRegexs = [
+        this.convertPatternToRegex(this.hostnameMatch),
+        this.convertPatternToRegex(this.hostnameMatch.replace(/^\*\./, ""))
+      ];
+      const pathnameMatchRegex = this.convertPatternToRegex(this.pathnameMatch);
+      return !!hostnameMatchRegexs.find((regex) => regex.test(url.hostname)) && pathnameMatchRegex.test(url.pathname);
+    }
+    isFileMatch(url) {
+      throw Error("Not implemented: file:// pattern matching. Open a PR to add support");
+    }
+    isFtpMatch(url) {
+      throw Error("Not implemented: ftp:// pattern matching. Open a PR to add support");
+    }
+    isUrnMatch(url) {
+      throw Error("Not implemented: urn:// pattern matching. Open a PR to add support");
+    }
+    convertPatternToRegex(pattern) {
+      const escaped = this.escapeForRegex(pattern);
+      const starsReplaced = escaped.replace(/\\\*/g, ".*");
+      return RegExp(`^${starsReplaced}$`);
+    }
+    escapeForRegex(string) {
+      return string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    }
+  };
+  var MatchPattern = _MatchPattern;
+  MatchPattern.PROTOCOLS = ["http", "https", "file", "ftp", "urn"];
+  var InvalidMatchPattern = class extends Error {
+    constructor(matchPattern, reason) {
+      super(`Invalid match pattern "${matchPattern}": ${reason}`);
+    }
+  };
+  function validateProtocol(matchPattern, protocol) {
+    if (!MatchPattern.PROTOCOLS.includes(protocol) && protocol !== "*")
+      throw new InvalidMatchPattern(
+        matchPattern,
+        `${protocol} not a valid protocol (${MatchPattern.PROTOCOLS.join(", ")})`
+      );
+  }
+  function validateHostname(matchPattern, hostname) {
+    if (hostname.includes(":"))
+      throw new InvalidMatchPattern(matchPattern, `Hostname cannot include a port`);
+    if (hostname.includes("*") && hostname.length > 1 && !hostname.startsWith("*."))
+      throw new InvalidMatchPattern(
+        matchPattern,
+        `If using a wildcard (*), it must go at the start of the hostname`
+      );
+  }
+  const browser = (
+    // @ts-expect-error
+    ((_b = (_a = globalThis.browser) == null ? void 0 : _a.runtime) == null ? void 0 : _b.id) == null ? globalThis.chrome : (
+      // @ts-expect-error
+      globalThis.browser
+    )
+  );
+  function throttle(delay, callback, options) {
+    var _ref = options || {}, _ref$noTrailing = _ref.noTrailing, noTrailing = _ref$noTrailing === void 0 ? false : _ref$noTrailing, _ref$noLeading = _ref.noLeading, noLeading = _ref$noLeading === void 0 ? false : _ref$noLeading, _ref$debounceMode = _ref.debounceMode, debounceMode = _ref$debounceMode === void 0 ? void 0 : _ref$debounceMode;
+    var timeoutID;
+    var cancelled = false;
+    var lastExec = 0;
+    function clearExistingTimeout() {
+      if (timeoutID) {
+        clearTimeout(timeoutID);
+      }
+    }
+    function cancel(options2) {
+      var _ref2 = options2 || {}, _ref2$upcomingOnly = _ref2.upcomingOnly, upcomingOnly = _ref2$upcomingOnly === void 0 ? false : _ref2$upcomingOnly;
+      clearExistingTimeout();
+      cancelled = !upcomingOnly;
+    }
+    function wrapper() {
+      for (var _len = arguments.length, arguments_ = new Array(_len), _key = 0; _key < _len; _key++) {
+        arguments_[_key] = arguments[_key];
+      }
+      var self = this;
+      var elapsed = Date.now() - lastExec;
+      if (cancelled) {
+        return;
+      }
+      function exec() {
+        lastExec = Date.now();
+        callback.apply(self, arguments_);
+      }
+      function clear() {
+        timeoutID = void 0;
+      }
+      if (!noLeading && debounceMode && !timeoutID) {
+        exec();
+      }
+      clearExistingTimeout();
+      if (debounceMode === void 0 && elapsed > delay) {
+        if (noLeading) {
+          lastExec = Date.now();
+          if (!noTrailing) {
+            timeoutID = setTimeout(debounceMode ? clear : exec, delay);
+          }
+        } else {
+          exec();
+        }
+      } else if (noTrailing !== true) {
+        timeoutID = setTimeout(debounceMode ? clear : exec, debounceMode === void 0 ? delay - elapsed : delay);
+      }
+    }
+    wrapper.cancel = cancel;
+    return wrapper;
+  }
+  function debounce(delay, callback, options) {
+    var _ref = {}, _ref$atBegin = _ref.atBegin, atBegin = _ref$atBegin === void 0 ? false : _ref$atBegin;
+    return throttle(delay, callback, {
+      debounceMode: atBegin !== false
+    });
+  }
+  function NestedProxy(target) {
+    return new Proxy(target, {
+      get(target2, prop) {
+        if (!target2[prop]) {
+          return;
+        }
+        if (typeof target2[prop] !== "function") {
+          return new NestedProxy(target2[prop]);
+        }
+        return (...arguments_) => new Promise((resolve, reject) => {
+          target2[prop](...arguments_, (result2) => {
+            if (chrome.runtime.lastError) {
+              reject(new Error(chrome.runtime.lastError.message));
+            } else {
+              resolve(result2);
+            }
+          });
+        });
+      }
+    });
+  }
+  const chromeP = globalThis.chrome && new NestedProxy(globalThis.chrome);
+  function isCurrentPathname(path) {
+    if (!path) {
+      return false;
+    }
+    try {
+      const { pathname } = new URL(path, location.origin);
+      return pathname === location.pathname;
+    } catch {
+      return false;
+    }
+  }
+  function getManifest(_version) {
+    var _a2, _b2, _c2;
+    return (_c2 = (_b2 = (_a2 = globalThis.chrome) == null ? void 0 : _a2.runtime) == null ? void 0 : _b2.getManifest) == null ? void 0 : _c2.call(_b2);
+  }
+  function once(function_) {
+    let result2;
+    return () => {
+      if (result2 === void 0) {
+        result2 = function_();
+      }
+      return result2;
+    };
+  }
+  const isBackground = () => isBackgroundPage() || isBackgroundWorker();
+  const isBackgroundPage = once(() => {
+    var _a2, _b2;
+    const manifest = getManifest();
+    if (!manifest) {
+      return false;
+    }
+    if (isCurrentPathname(manifest.background_page ?? ((_a2 = manifest.background) == null ? void 0 : _a2.page))) {
+      return true;
+    }
+    return Boolean(((_b2 = manifest.background) == null ? void 0 : _b2.scripts) && isCurrentPathname("/_generated_background_page.html"));
+  });
+  const isBackgroundWorker = once(() => {
+    var _a2, _b2;
+    return isCurrentPathname((_b2 = (_a2 = getManifest()) == null ? void 0 : _a2.background) == null ? void 0 : _b2.service_worker);
+  });
+  var _typeof = typeof Symbol === "function" && typeof Symbol.iterator === "symbol" ? function(obj) {
+    return typeof obj;
+  } : function(obj) {
+    return obj && typeof Symbol === "function" && obj.constructor === Symbol && obj !== Symbol.prototype ? "symbol" : typeof obj;
+  };
+  var classCallCheck = function(instance, Constructor) {
+    if (!(instance instanceof Constructor)) {
+      throw new TypeError("Cannot call a class as a function");
+    }
+  };
+  var createClass = /* @__PURE__ */ function() {
+    function defineProperties(target, props) {
+      for (var i = 0; i < props.length; i++) {
+        var descriptor = props[i];
+        descriptor.enumerable = descriptor.enumerable || false;
+        descriptor.configurable = true;
+        if ("value" in descriptor) descriptor.writable = true;
+        Object.defineProperty(target, descriptor.key, descriptor);
+      }
+    }
+    return function(Constructor, protoProps, staticProps) {
+      if (protoProps) defineProperties(Constructor.prototype, protoProps);
+      if (staticProps) defineProperties(Constructor, staticProps);
+      return Constructor;
+    };
+  }();
+  var inherits = function(subClass, superClass) {
+    if (typeof superClass !== "function" && superClass !== null) {
+      throw new TypeError("Super expression must either be null or a function, not " + typeof superClass);
+    }
+    subClass.prototype = Object.create(superClass && superClass.prototype, {
+      constructor: {
+        value: subClass,
+        enumerable: false,
+        writable: true,
+        configurable: true
+      }
+    });
+    if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
+  };
+  var possibleConstructorReturn = function(self, call) {
+    if (!self) {
+      throw new ReferenceError("this hasn't been initialised - super() hasn't been called");
+    }
+    return call && (typeof call === "object" || typeof call === "function") ? call : self;
+  };
+  var TypeRegistry = function() {
+    function TypeRegistry2() {
+      var initial = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {};
+      classCallCheck(this, TypeRegistry2);
+      this.registeredTypes = initial;
+    }
+    createClass(TypeRegistry2, [{
+      key: "get",
+      value: function get(type) {
+        if (typeof this.registeredTypes[type] !== "undefined") {
+          return this.registeredTypes[type];
+        } else {
+          return this.registeredTypes["default"];
+        }
+      }
+    }, {
+      key: "register",
+      value: function register(type, item) {
+        if (typeof this.registeredTypes[type] === "undefined") {
+          this.registeredTypes[type] = item;
+        }
+      }
+    }, {
+      key: "registerDefault",
+      value: function registerDefault(item) {
+        this.register("default", item);
+      }
+    }]);
+    return TypeRegistry2;
+  }();
+  var KeyExtractors = function(_TypeRegistry) {
+    inherits(KeyExtractors2, _TypeRegistry);
+    function KeyExtractors2(options) {
+      classCallCheck(this, KeyExtractors2);
+      var _this = possibleConstructorReturn(this, (KeyExtractors2.__proto__ || Object.getPrototypeOf(KeyExtractors2)).call(this, options));
+      _this.registerDefault(function(el) {
+        return el.getAttribute("name") || "";
+      });
+      return _this;
+    }
+    return KeyExtractors2;
+  }(TypeRegistry);
+  var InputReaders = function(_TypeRegistry) {
+    inherits(InputReaders2, _TypeRegistry);
+    function InputReaders2(options) {
+      classCallCheck(this, InputReaders2);
+      var _this = possibleConstructorReturn(this, (InputReaders2.__proto__ || Object.getPrototypeOf(InputReaders2)).call(this, options));
+      _this.registerDefault(function(el) {
+        return el.value;
+      });
+      _this.register("checkbox", function(el) {
+        return el.getAttribute("value") !== null ? el.checked ? el.getAttribute("value") : null : el.checked;
+      });
+      _this.register("select", function(el) {
+        return getSelectValue(el);
+      });
+      return _this;
+    }
+    return InputReaders2;
+  }(TypeRegistry);
+  function getSelectValue(elem) {
+    var value, option, i;
+    var options = elem.options;
+    var index = elem.selectedIndex;
+    var one = elem.type === "select-one";
+    var values = one ? null : [];
+    var max = one ? index + 1 : options.length;
+    if (index < 0) {
+      i = max;
+    } else {
+      i = one ? index : 0;
+    }
+    for (; i < max; i++) {
+      option = options[i];
+      if ((option.selected || i === index) && // Don't return options that are disabled or in a disabled optgroup
+      !option.disabled && !(option.parentNode.disabled && option.parentNode.tagName.toLowerCase() === "optgroup")) {
+        value = option.value;
+        if (one) {
+          return value;
+        }
+        values.push(value);
+      }
+    }
+    return values;
+  }
+  var KeyAssignmentValidators = function(_TypeRegistry) {
+    inherits(KeyAssignmentValidators2, _TypeRegistry);
+    function KeyAssignmentValidators2(options) {
+      classCallCheck(this, KeyAssignmentValidators2);
+      var _this = possibleConstructorReturn(this, (KeyAssignmentValidators2.__proto__ || Object.getPrototypeOf(KeyAssignmentValidators2)).call(this, options));
+      _this.registerDefault(function() {
+        return true;
+      });
+      _this.register("radio", function(el) {
+        return el.checked;
+      });
+      return _this;
+    }
+    return KeyAssignmentValidators2;
+  }(TypeRegistry);
+  function keySplitter(key) {
+    var matches = key.match(/[^[\]]+/g);
+    var lastKey = void 0;
+    if (key.length > 1 && key.indexOf("[]") === key.length - 2) {
+      lastKey = matches.pop();
+      matches.push([lastKey]);
+    }
+    return matches;
+  }
+  function getElementType(el) {
+    var typeAttr = void 0;
+    var tagName = el.tagName;
+    var type = tagName;
+    if (tagName.toLowerCase() === "input") {
+      typeAttr = el.getAttribute("type");
+      if (typeAttr) {
+        type = typeAttr;
+      } else {
+        type = "text";
+      }
+    }
+    return type.toLowerCase();
+  }
+  function getInputElements(element, options) {
+    return Array.prototype.filter.call(element.querySelectorAll("input,select,textarea"), function(el) {
+      if (el.tagName.toLowerCase() === "input" && (el.type === "submit" || el.type === "reset")) {
+        return false;
+      }
+      var myType = getElementType(el);
+      var extractor = options.keyExtractors.get(myType);
+      var identifier = extractor(el);
+      var foundInInclude = (options.include || []).indexOf(identifier) !== -1;
+      var foundInExclude = (options.exclude || []).indexOf(identifier) !== -1;
+      var foundInIgnored = false;
+      var reject = false;
+      if (options.ignoredTypes) {
+        var _iteratorNormalCompletion = true;
+        var _didIteratorError = false;
+        var _iteratorError = void 0;
+        try {
+          for (var _iterator = options.ignoredTypes[Symbol.iterator](), _step; !(_iteratorNormalCompletion = (_step = _iterator.next()).done); _iteratorNormalCompletion = true) {
+            var selector = _step.value;
+            if (el.matches(selector)) {
+              foundInIgnored = true;
+            }
+          }
+        } catch (err) {
+          _didIteratorError = true;
+          _iteratorError = err;
+        } finally {
+          try {
+            if (!_iteratorNormalCompletion && _iterator.return) {
+              _iterator.return();
+            }
+          } finally {
+            if (_didIteratorError) {
+              throw _iteratorError;
+            }
+          }
+        }
+      }
+      if (foundInInclude) {
+        reject = false;
+      } else {
+        if (options.include) {
+          reject = true;
+        } else {
+          reject = foundInExclude || foundInIgnored;
+        }
+      }
+      return !reject;
+    });
+  }
+  function assignKeyValue(obj, keychain, value) {
+    if (!keychain) {
+      return obj;
+    }
+    var key = keychain.shift();
+    if (!obj[key]) {
+      obj[key] = Array.isArray(key) ? [] : {};
+    }
+    if (keychain.length === 0) {
+      if (!Array.isArray(obj[key])) {
+        obj[key] = value;
+      } else if (value !== null) {
+        obj[key].push(value);
+      }
+    }
+    if (keychain.length > 0) {
+      assignKeyValue(obj[key], keychain, value);
+    }
+    return obj;
+  }
+  function serialize(element) {
+    var options = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {};
+    var data = {};
+    options.keySplitter = options.keySplitter || keySplitter;
+    options.keyExtractors = new KeyExtractors(options.keyExtractors || {});
+    options.inputReaders = new InputReaders(options.inputReaders || {});
+    options.keyAssignmentValidators = new KeyAssignmentValidators(options.keyAssignmentValidators || {});
+    Array.prototype.forEach.call(getInputElements(element, options), function(el) {
+      var type = getElementType(el);
+      var keyExtractor = options.keyExtractors.get(type);
+      var key = keyExtractor(el);
+      var inputReader = options.inputReaders.get(type);
+      var value = inputReader(el);
+      var validKeyAssignment = options.keyAssignmentValidators.get(type);
+      if (validKeyAssignment(el, key, value)) {
+        var keychain = options.keySplitter(key);
+        data = assignKeyValue(data, keychain, value);
+      }
+    });
+    return data;
+  }
+  var InputWriters = function(_TypeRegistry) {
+    inherits(InputWriters2, _TypeRegistry);
+    function InputWriters2(options) {
+      classCallCheck(this, InputWriters2);
+      var _this = possibleConstructorReturn(this, (InputWriters2.__proto__ || Object.getPrototypeOf(InputWriters2)).call(this, options));
+      _this.registerDefault(function(el, value) {
+        el.value = value;
+      });
+      _this.register("checkbox", function(el, value) {
+        if (value === null) {
+          el.indeterminate = true;
+        } else {
+          el.checked = Array.isArray(value) ? value.indexOf(el.value) !== -1 : value;
+        }
+      });
+      _this.register("radio", function(el, value) {
+        if (value !== void 0) {
+          el.checked = el.value === value.toString();
+        }
+      });
+      _this.register("select", setSelectValue);
+      return _this;
+    }
+    return InputWriters2;
+  }(TypeRegistry);
+  function makeArray(arr) {
+    var ret = [];
+    if (arr !== null) {
+      if (Array.isArray(arr)) {
+        ret.push.apply(ret, arr);
+      } else {
+        ret.push(arr);
+      }
+    }
+    return ret;
+  }
+  function setSelectValue(elem, value) {
+    var optionSet, option;
+    var options = elem.options;
+    var values = makeArray(value);
+    var i = options.length;
+    while (i--) {
+      option = options[i];
+      if (values.indexOf(option.value) > -1) {
+        option.setAttribute("selected", true);
+        optionSet = true;
+      }
+    }
+    if (!optionSet) {
+      elem.selectedIndex = -1;
+    }
+  }
+  function keyJoiner(parentKey, childKey) {
+    return parentKey + "[" + childKey + "]";
+  }
+  function flattenData(data, parentKey) {
+    var options = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
+    var flatData = {};
+    var keyJoiner$$ = options.keyJoiner || keyJoiner;
+    for (var keyName in data) {
+      if (!data.hasOwnProperty(keyName)) {
+        continue;
+      }
+      var value = data[keyName];
+      var hash = {};
+      if (parentKey) {
+        keyName = keyJoiner$$(parentKey, keyName);
+      }
+      if (Array.isArray(value)) {
+        hash[keyName + "[]"] = value;
+        hash[keyName] = value;
+      } else if ((typeof value === "undefined" ? "undefined" : _typeof(value)) === "object") {
+        hash = flattenData(value, keyName, options);
+      } else {
+        hash[keyName] = value;
+      }
+      Object.assign(flatData, hash);
+    }
+    return flatData;
+  }
+  function deserialize(form, data) {
+    var options = arguments.length > 2 && arguments[2] !== void 0 ? arguments[2] : {};
+    var flattenedData = flattenData(data, null, options);
+    options.keyExtractors = new KeyExtractors(options.keyExtractors || {});
+    options.inputWriters = new InputWriters(options.inputWriters || {});
+    Array.prototype.forEach.call(getInputElements(form, options), function(el) {
+      var type = getElementType(el);
+      var keyExtractor = options.keyExtractors.get(type);
+      var key = keyExtractor(el);
+      var inputWriter = options.inputWriters.get(type);
+      var value = flattenedData[key];
+      inputWriter(el, value);
+    });
+  }
+  function getDefaultExportFromCjs(x) {
+    return x && x.__esModule && Object.prototype.hasOwnProperty.call(x, "default") ? x["default"] : x;
+  }
+  var lzString = { exports: {} };
+  lzString.exports;
+  var hasRequiredLzString;
+  function requireLzString() {
+    if (hasRequiredLzString) return lzString.exports;
+    hasRequiredLzString = 1;
+    (function(module) {
+      var LZString2 = function() {
+        var f = String.fromCharCode;
+        var keyStrBase64 = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=";
+        var keyStrUriSafe = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+-$";
+        var baseReverseDic = {};
+        function getBaseValue(alphabet, character) {
+          if (!baseReverseDic[alphabet]) {
+            baseReverseDic[alphabet] = {};
+            for (var i = 0; i < alphabet.length; i++) {
+              baseReverseDic[alphabet][alphabet.charAt(i)] = i;
+            }
+          }
+          return baseReverseDic[alphabet][character];
+        }
+        var LZString3 = {
+          compressToBase64: function(input) {
+            if (input == null) return "";
+            var res = LZString3._compress(input, 6, function(a) {
+              return keyStrBase64.charAt(a);
+            });
+            switch (res.length % 4) {
+              // To produce valid Base64
+              default:
+              // When could this happen ?
+              case 0:
+                return res;
+              case 1:
+                return res + "===";
+              case 2:
+                return res + "==";
+              case 3:
+                return res + "=";
+            }
+          },
+          decompressFromBase64: function(input) {
+            if (input == null) return "";
+            if (input == "") return null;
+            return LZString3._decompress(input.length, 32, function(index) {
+              return getBaseValue(keyStrBase64, input.charAt(index));
+            });
+          },
+          compressToUTF16: function(input) {
+            if (input == null) return "";
+            return LZString3._compress(input, 15, function(a) {
+              return f(a + 32);
+            }) + " ";
+          },
+          decompressFromUTF16: function(compressed) {
+            if (compressed == null) return "";
+            if (compressed == "") return null;
+            return LZString3._decompress(compressed.length, 16384, function(index) {
+              return compressed.charCodeAt(index) - 32;
+            });
+          },
+          //compress into uint8array (UCS-2 big endian format)
+          compressToUint8Array: function(uncompressed) {
+            var compressed = LZString3.compress(uncompressed);
+            var buf = new Uint8Array(compressed.length * 2);
+            for (var i = 0, TotalLen = compressed.length; i < TotalLen; i++) {
+              var current_value = compressed.charCodeAt(i);
+              buf[i * 2] = current_value >>> 8;
+              buf[i * 2 + 1] = current_value % 256;
+            }
+            return buf;
+          },
+          //decompress from uint8array (UCS-2 big endian format)
+          decompressFromUint8Array: function(compressed) {
+            if (compressed === null || compressed === void 0) {
+              return LZString3.decompress(compressed);
+            } else {
+              var buf = new Array(compressed.length / 2);
+              for (var i = 0, TotalLen = buf.length; i < TotalLen; i++) {
+                buf[i] = compressed[i * 2] * 256 + compressed[i * 2 + 1];
+              }
+              var result2 = [];
+              buf.forEach(function(c) {
+                result2.push(f(c));
+              });
+              return LZString3.decompress(result2.join(""));
+            }
+          },
+          //compress into a string that is already URI encoded
+          compressToEncodedURIComponent: function(input) {
+            if (input == null) return "";
+            return LZString3._compress(input, 6, function(a) {
+              return keyStrUriSafe.charAt(a);
+            });
+          },
+          //decompress from an output of compressToEncodedURIComponent
+          decompressFromEncodedURIComponent: function(input) {
+            if (input == null) return "";
+            if (input == "") return null;
+            input = input.replace(/ /g, "+");
+            return LZString3._decompress(input.length, 32, function(index) {
+              return getBaseValue(keyStrUriSafe, input.charAt(index));
+            });
+          },
+          compress: function(uncompressed) {
+            return LZString3._compress(uncompressed, 16, function(a) {
+              return f(a);
+            });
+          },
+          _compress: function(uncompressed, bitsPerChar, getCharFromInt) {
+            if (uncompressed == null) return "";
+            var i, value, context_dictionary = {}, context_dictionaryToCreate = {}, context_c = "", context_wc = "", context_w = "", context_enlargeIn = 2, context_dictSize = 3, context_numBits = 2, context_data = [], context_data_val = 0, context_data_position = 0, ii;
+            for (ii = 0; ii < uncompressed.length; ii += 1) {
+              context_c = uncompressed.charAt(ii);
+              if (!Object.prototype.hasOwnProperty.call(context_dictionary, context_c)) {
+                context_dictionary[context_c] = context_dictSize++;
+                context_dictionaryToCreate[context_c] = true;
+              }
+              context_wc = context_w + context_c;
+              if (Object.prototype.hasOwnProperty.call(context_dictionary, context_wc)) {
+                context_w = context_wc;
+              } else {
+                if (Object.prototype.hasOwnProperty.call(context_dictionaryToCreate, context_w)) {
+                  if (context_w.charCodeAt(0) < 256) {
+                    for (i = 0; i < context_numBits; i++) {
+                      context_data_val = context_data_val << 1;
+                      if (context_data_position == bitsPerChar - 1) {
+                        context_data_position = 0;
+                        context_data.push(getCharFromInt(context_data_val));
+                        context_data_val = 0;
+                      } else {
+                        context_data_position++;
+                      }
+                    }
+                    value = context_w.charCodeAt(0);
+                    for (i = 0; i < 8; i++) {
+                      context_data_val = context_data_val << 1 | value & 1;
+                      if (context_data_position == bitsPerChar - 1) {
+                        context_data_position = 0;
+                        context_data.push(getCharFromInt(context_data_val));
+                        context_data_val = 0;
+                      } else {
+                        context_data_position++;
+                      }
+                      value = value >> 1;
+                    }
+                  } else {
+                    value = 1;
+                    for (i = 0; i < context_numBits; i++) {
+                      context_data_val = context_data_val << 1 | value;
+                      if (context_data_position == bitsPerChar - 1) {
+                        context_data_position = 0;
+                        context_data.push(getCharFromInt(context_data_val));
+                        context_data_val = 0;
+                      } else {
+                        context_data_position++;
+                      }
+                      value = 0;
+                    }
+                    value = context_w.charCodeAt(0);
+                    for (i = 0; i < 16; i++) {
+                      context_data_val = context_data_val << 1 | value & 1;
+                      if (context_data_position == bitsPerChar - 1) {
+                        context_data_position = 0;
+                        context_data.push(getCharFromInt(context_data_val));
+                        context_data_val = 0;
+                      } else {
+                        context_data_position++;
+                      }
+                      value = value >> 1;
+                    }
+                  }
+                  context_enlargeIn--;
+                  if (context_enlargeIn == 0) {
+                    context_enlargeIn = Math.pow(2, context_numBits);
+                    context_numBits++;
+                  }
+                  delete context_dictionaryToCreate[context_w];
+                } else {
+                  value = context_dictionary[context_w];
+                  for (i = 0; i < context_numBits; i++) {
+                    context_data_val = context_data_val << 1 | value & 1;
+                    if (context_data_position == bitsPerChar - 1) {
+                      context_data_position = 0;
+                      context_data.push(getCharFromInt(context_data_val));
+                      context_data_val = 0;
+                    } else {
+                      context_data_position++;
+                    }
+                    value = value >> 1;
+                  }
+                }
+                context_enlargeIn--;
+                if (context_enlargeIn == 0) {
+                  context_enlargeIn = Math.pow(2, context_numBits);
+                  context_numBits++;
+                }
+                context_dictionary[context_wc] = context_dictSize++;
+                context_w = String(context_c);
+              }
+            }
+            if (context_w !== "") {
+              if (Object.prototype.hasOwnProperty.call(context_dictionaryToCreate, context_w)) {
+                if (context_w.charCodeAt(0) < 256) {
+                  for (i = 0; i < context_numBits; i++) {
+                    context_data_val = context_data_val << 1;
+                    if (context_data_position == bitsPerChar - 1) {
+                      context_data_position = 0;
+                      context_data.push(getCharFromInt(context_data_val));
+                      context_data_val = 0;
+                    } else {
+                      context_data_position++;
+                    }
+                  }
+                  value = context_w.charCodeAt(0);
+                  for (i = 0; i < 8; i++) {
+                    context_data_val = context_data_val << 1 | value & 1;
+                    if (context_data_position == bitsPerChar - 1) {
+                      context_data_position = 0;
+                      context_data.push(getCharFromInt(context_data_val));
+                      context_data_val = 0;
+                    } else {
+                      context_data_position++;
+                    }
+                    value = value >> 1;
+                  }
+                } else {
+                  value = 1;
+                  for (i = 0; i < context_numBits; i++) {
+                    context_data_val = context_data_val << 1 | value;
+                    if (context_data_position == bitsPerChar - 1) {
+                      context_data_position = 0;
+                      context_data.push(getCharFromInt(context_data_val));
+                      context_data_val = 0;
+                    } else {
+                      context_data_position++;
+                    }
+                    value = 0;
+                  }
+                  value = context_w.charCodeAt(0);
+                  for (i = 0; i < 16; i++) {
+                    context_data_val = context_data_val << 1 | value & 1;
+                    if (context_data_position == bitsPerChar - 1) {
+                      context_data_position = 0;
+                      context_data.push(getCharFromInt(context_data_val));
+                      context_data_val = 0;
+                    } else {
+                      context_data_position++;
+                    }
+                    value = value >> 1;
+                  }
+                }
+                context_enlargeIn--;
+                if (context_enlargeIn == 0) {
+                  context_enlargeIn = Math.pow(2, context_numBits);
+                  context_numBits++;
+                }
+                delete context_dictionaryToCreate[context_w];
+              } else {
+                value = context_dictionary[context_w];
+                for (i = 0; i < context_numBits; i++) {
+                  context_data_val = context_data_val << 1 | value & 1;
+                  if (context_data_position == bitsPerChar - 1) {
+                    context_data_position = 0;
+                    context_data.push(getCharFromInt(context_data_val));
+                    context_data_val = 0;
+                  } else {
+                    context_data_position++;
+                  }
+                  value = value >> 1;
+                }
+              }
+              context_enlargeIn--;
+              if (context_enlargeIn == 0) {
+                context_enlargeIn = Math.pow(2, context_numBits);
+                context_numBits++;
+              }
+            }
+            value = 2;
+            for (i = 0; i < context_numBits; i++) {
+              context_data_val = context_data_val << 1 | value & 1;
+              if (context_data_position == bitsPerChar - 1) {
+                context_data_position = 0;
+                context_data.push(getCharFromInt(context_data_val));
+                context_data_val = 0;
+              } else {
+                context_data_position++;
+              }
+              value = value >> 1;
+            }
+            while (true) {
+              context_data_val = context_data_val << 1;
+              if (context_data_position == bitsPerChar - 1) {
+                context_data.push(getCharFromInt(context_data_val));
+                break;
+              } else context_data_position++;
+            }
+            return context_data.join("");
+          },
+          decompress: function(compressed) {
+            if (compressed == null) return "";
+            if (compressed == "") return null;
+            return LZString3._decompress(compressed.length, 32768, function(index) {
+              return compressed.charCodeAt(index);
+            });
+          },
+          _decompress: function(length, resetValue, getNextValue) {
+            var dictionary = [], enlargeIn = 4, dictSize = 4, numBits = 3, entry = "", result2 = [], i, w, bits, resb, maxpower, power, c, data = { val: getNextValue(0), position: resetValue, index: 1 };
+            for (i = 0; i < 3; i += 1) {
+              dictionary[i] = i;
+            }
+            bits = 0;
+            maxpower = Math.pow(2, 2);
+            power = 1;
+            while (power != maxpower) {
+              resb = data.val & data.position;
+              data.position >>= 1;
+              if (data.position == 0) {
+                data.position = resetValue;
+                data.val = getNextValue(data.index++);
+              }
+              bits |= (resb > 0 ? 1 : 0) * power;
+              power <<= 1;
+            }
+            switch (bits) {
+              case 0:
+                bits = 0;
+                maxpower = Math.pow(2, 8);
+                power = 1;
+                while (power != maxpower) {
+                  resb = data.val & data.position;
+                  data.position >>= 1;
+                  if (data.position == 0) {
+                    data.position = resetValue;
+                    data.val = getNextValue(data.index++);
+                  }
+                  bits |= (resb > 0 ? 1 : 0) * power;
+                  power <<= 1;
+                }
+                c = f(bits);
+                break;
+              case 1:
+                bits = 0;
+                maxpower = Math.pow(2, 16);
+                power = 1;
+                while (power != maxpower) {
+                  resb = data.val & data.position;
+                  data.position >>= 1;
+                  if (data.position == 0) {
+                    data.position = resetValue;
+                    data.val = getNextValue(data.index++);
+                  }
+                  bits |= (resb > 0 ? 1 : 0) * power;
+                  power <<= 1;
+                }
+                c = f(bits);
+                break;
+              case 2:
+                return "";
+            }
+            dictionary[3] = c;
+            w = c;
+            result2.push(c);
+            while (true) {
+              if (data.index > length) {
+                return "";
+              }
+              bits = 0;
+              maxpower = Math.pow(2, numBits);
+              power = 1;
+              while (power != maxpower) {
+                resb = data.val & data.position;
+                data.position >>= 1;
+                if (data.position == 0) {
+                  data.position = resetValue;
+                  data.val = getNextValue(data.index++);
+                }
+                bits |= (resb > 0 ? 1 : 0) * power;
+                power <<= 1;
+              }
+              switch (c = bits) {
+                case 0:
+                  bits = 0;
+                  maxpower = Math.pow(2, 8);
+                  power = 1;
+                  while (power != maxpower) {
+                    resb = data.val & data.position;
+                    data.position >>= 1;
+                    if (data.position == 0) {
+                      data.position = resetValue;
+                      data.val = getNextValue(data.index++);
+                    }
+                    bits |= (resb > 0 ? 1 : 0) * power;
+                    power <<= 1;
+                  }
+                  dictionary[dictSize++] = f(bits);
+                  c = dictSize - 1;
+                  enlargeIn--;
+                  break;
+                case 1:
+                  bits = 0;
+                  maxpower = Math.pow(2, 16);
+                  power = 1;
+                  while (power != maxpower) {
+                    resb = data.val & data.position;
+                    data.position >>= 1;
+                    if (data.position == 0) {
+                      data.position = resetValue;
+                      data.val = getNextValue(data.index++);
+                    }
+                    bits |= (resb > 0 ? 1 : 0) * power;
+                    power <<= 1;
+                  }
+                  dictionary[dictSize++] = f(bits);
+                  c = dictSize - 1;
+                  enlargeIn--;
+                  break;
+                case 2:
+                  return result2.join("");
+              }
+              if (enlargeIn == 0) {
+                enlargeIn = Math.pow(2, numBits);
+                numBits++;
+              }
+              if (dictionary[c]) {
+                entry = dictionary[c];
+              } else {
+                if (c === dictSize) {
+                  entry = w + w.charAt(0);
+                } else {
+                  return null;
+                }
+              }
+              result2.push(entry);
+              dictionary[dictSize++] = w + entry.charAt(0);
+              enlargeIn--;
+              w = entry;
+              if (enlargeIn == 0) {
+                enlargeIn = Math.pow(2, numBits);
+                numBits++;
+              }
+            }
+          }
+        };
+        return LZString3;
+      }();
+      if (module != null) {
+        module.exports = LZString2;
+      } else if (typeof angular !== "undefined" && angular != null) {
+        angular.module("LZString", []).factory("LZString", function() {
+          return LZString2;
+        });
+      }
+    })(lzString);
+    return lzString.exports;
+  }
+  var lzStringExports = requireLzString();
+  const LZString = /* @__PURE__ */ getDefaultExportFromCjs(lzStringExports);
+  class OnContextInvalidated {
+    constructor() {
+      __privateAdd(this, _timer);
+      __privateAdd(this, _controller, new AbortController());
+    }
+    // Calling this will start the polling
+    get signal() {
+      if (__privateGet(this, _timer)) {
+        return __privateGet(this, _controller).signal;
+      }
+      __privateSet(this, _timer, setInterval(() => {
+        if (wasContextInvalidated()) {
+          __privateGet(this, _controller).abort();
+          clearInterval(__privateGet(this, _timer));
+        }
+      }, 200));
+      return __privateGet(this, _controller).signal;
+    }
+    get promise() {
+      return new Promise((resolve) => {
+        this.addListener(resolve);
+      });
+    }
+    /**
+     *
+     * @param callback         The function to call when the context is invalidated
+     * @param options.signal   The signal to remove the listener, like with the regular `addEventListener()`
+     */
+    addListener(callback, { signal } = {}) {
+      if (this.signal.aborted && !(signal == null ? void 0 : signal.aborted)) {
+        setTimeout(callback, 0);
+        return;
+      }
+      this.signal.addEventListener("abort", callback, { once: true, signal });
+    }
+  }
+  _timer = new WeakMap();
+  _controller = new WeakMap();
+  const onContextInvalidated = new OnContextInvalidated();
+  const wasContextInvalidated = () => {
+    var _a2;
+    return !((_a2 = chrome.runtime) == null ? void 0 : _a2.id);
+  };
+  new EventTarget();
+  ((_c = globalThis.browser) == null ? void 0 : _c.storage) ?? ((_d = globalThis.chrome) == null ? void 0 : _d.storage);
+  async function runner() {
+    {
+      return;
+    }
+  }
+  setTimeout(runner, 2);
+  const objectToString = Object.prototype.toString;
+  const uint8ArrayStringified = "[object Uint8Array]";
+  function isType(value, typeConstructor, typeStringified) {
+    if (!value) {
+      return false;
+    }
+    if (value.constructor === typeConstructor) {
+      return true;
+    }
+    return objectToString.call(value) === typeStringified;
+  }
+  function isUint8Array(value) {
+    return isType(value, Uint8Array, uint8ArrayStringified);
+  }
+  function assertUint8Array(value) {
+    if (!isUint8Array(value)) {
+      throw new TypeError(`Expected \`Uint8Array\`, got \`${typeof value}\``);
+    }
+  }
+  ({
+    utf8: new globalThis.TextDecoder("utf8")
+  });
+  function assertString(value) {
+    if (typeof value !== "string") {
+      throw new TypeError(`Expected \`string\`, got \`${typeof value}\``);
+    }
+  }
+  const cachedEncoder = new globalThis.TextEncoder();
+  function stringToUint8Array(string) {
+    assertString(string);
+    return cachedEncoder.encode(string);
+  }
+  function base64ToBase64Url(base64) {
+    return base64.replaceAll("+", "-").replaceAll("/", "_").replace(/=+$/, "");
+  }
+  const MAX_BLOCK_SIZE = 65535;
+  function uint8ArrayToBase64(array, { urlSafe = false } = {}) {
+    assertUint8Array(array);
+    let base64;
+    if (array.length < MAX_BLOCK_SIZE) {
+      base64 = globalThis.btoa(String.fromCodePoint.apply(this, array));
+    } else {
+      base64 = "";
+      for (const value of array) {
+        base64 += String.fromCodePoint(value);
+      }
+      base64 = globalThis.btoa(base64);
+    }
+    return urlSafe ? base64ToBase64Url(base64) : base64;
+  }
+  function stringToBase64(string, { urlSafe = false } = {}) {
+    assertString(string);
+    return uint8ArrayToBase64(stringToUint8Array(string), { urlSafe });
+  }
+  Array.from({ length: 256 }, (_, index) => index.toString(16).padStart(2, "0"));
+  const filePickerOptions = {
+    types: [
+      {
+        accept: {
+          // eslint-disable-next-line @typescript-eslint/naming-convention
+          "application/json": ".json"
+        }
+      }
+    ]
+  };
+  const isModern = typeof showOpenFilePicker === "function";
+  async function loadFileOld() {
+    const input = document.createElement("input");
+    input.type = "file";
+    input.accept = ".json";
+    const eventPromise = new Promise((resolve) => {
+      input.addEventListener("change", resolve, { once: true });
+    });
+    input.click();
+    const event = await eventPromise;
+    const file = event.target.files[0];
+    if (!file) {
+      throw new Error("No file selected");
+    }
+    return file.text();
+  }
+  async function saveFileOld(text, suggestedName) {
+    const url = `data:application/json;base64,${stringToBase64(text)}`;
+    const link = document.createElement("a");
+    link.download = suggestedName;
+    link.href = url;
+    link.click();
+  }
+  async function loadFileModern() {
+    const [fileHandle] = await showOpenFilePicker(filePickerOptions);
+    const file = await fileHandle.getFile();
+    return file.text();
+  }
+  async function saveFileModern(text, suggestedName) {
+    const fileHandle = await showSaveFilePicker({
+      ...filePickerOptions,
+      suggestedName
+    });
+    const writable = await fileHandle.createWritable();
+    await writable.write(text);
+    await writable.close();
+  }
+  const loadFile = isModern ? loadFileModern : loadFileOld;
+  const saveFile = isModern ? saveFileModern : saveFileOld;
+  const { compressToEncodedURIComponent, decompressFromEncodedURIComponent } = LZString;
+  function alertAndThrow(message) {
+    alert(message);
+    throw new Error(message);
+  }
+  async function shouldRunMigrations() {
+    var _a2;
+    const self = await ((_a2 = chromeP.management) == null ? void 0 : _a2.getSelf());
+    if ((self == null ? void 0 : self.installType) === "development") {
+      return true;
+    }
+    return new Promise((resolve) => {
+      chrome.runtime.onInstalled.addListener(() => {
+        resolve(true);
+      });
+      setTimeout(resolve, 500, false);
+    });
+  }
+  class OptionsSync {
+    /**
+    @constructor Returns an instance linked to the chosen storage.
+    @param setup - Configuration for `webext-options-sync`
+    */
+    constructor({
+      // `as` reason: https://github.com/fregante/webext-options-sync/pull/21#issuecomment-500314074
+      defaults = {},
+      storageName = "options",
+      migrations = [],
+      logging = true,
+      storageType = "sync"
+    } = {}) {
+      __publicField(this, "storageName");
+      __publicField(this, "storageType");
+      __publicField(this, "defaults");
+      __publicField(this, "_form");
+      __publicField(this, "_migrations");
+      /**
+      Opens the browser’s file picker to import options from a previously-saved JSON file
+      */
+      __publicField(this, "importFromFile", async () => {
+        const text = await loadFile();
+        let options;
+        try {
+          options = JSON.parse(text);
+        } catch {
+          alertAndThrow("The file is not a valid JSON file.");
+        }
+        if (!(this._jsonIdentityHelper in options)) {
+          alertAndThrow("The file selected is not a valid recognized options file.");
+        }
+        delete options[this._jsonIdentityHelper];
+        await this.set(options);
+        if (this._form) {
+          this._updateForm(this._form, options);
+        }
+      });
+      /**
+      Opens the browser’s "save file" dialog to export options to a JSON file
+      */
+      __publicField(this, "exportToFile", async () => {
+        const extension = chrome.runtime.getManifest();
+        const text = JSON.stringify({
+          [this._jsonIdentityHelper]: extension.name,
+          ...await this.getAll()
+        }, null, "	");
+        await saveFile(text, extension.name + " options.json");
+      });
+      // eslint-disable-next-line @typescript-eslint/member-ordering -- Needs to be near _handleFormSubmit
+      __publicField(this, "_handleFormInput", debounce(300, async ({ target }) => {
+        const field = target;
+        if (!field.name) {
+          return;
+        }
+        try {
+          await this.set(this._parseForm(field.form));
+        } catch (error) {
+          field.dispatchEvent(new CustomEvent("options-sync:save-error", {
+            bubbles: true,
+            detail: error
+          }));
+          throw error;
+        }
+        field.dispatchEvent(new CustomEvent("options-sync:save-success", {
+          bubbles: true
+        }));
+        field.form.dispatchEvent(new CustomEvent("options-sync:form-synced", {
+          bubbles: true
+        }));
+      }));
+      __publicField(this, "_handleStorageChangeOnForm", (changes, areaName) => {
+        if (areaName === this.storageType && this.storageName in changes && (!document.hasFocus() || !this._form.contains(document.activeElement))) {
+          this._updateForm(this._form, this._decode(changes[this.storageName].newValue));
+        }
+      });
+      this.storageName = storageName;
+      this.defaults = defaults;
+      this.storageType = storageType;
+      if (!logging) {
+        this._log = () => {
+        };
+      }
+      this._migrations = this._runMigrations(migrations);
+    }
+    get storage() {
+      return chromeP.storage[this.storageType];
+    }
+    /**
+          Retrieves all the options stored.
+    
+          @returns Promise that will resolve with **all** the options stored, as an object.
+    
+          @example
+          const optionsStorage = new OptionsSync();
+          const options = await optionsStorage.getAll();
+          console.log('The user’s options are', options);
+          if (options.color) {
+              document.body.style.color = color;
+          }
+          */
+    async getAll() {
+      await this._migrations;
+      return this._getAll();
+    }
+    /**
+          Overrides **all** the options stored with your `options`.
+    
+          @param newOptions - A map of default options as strings or booleans. The keys will have to match the form fields' `name` attributes.
+          */
+    async setAll(newOptions) {
+      await this._migrations;
+      return this._setAll(newOptions);
+    }
+    /**
+          Merges new options with the existing stored options.
+    
+          @param newOptions - A map of default options as strings or booleans. The keys will have to match the form fields' `name` attributes.
+          */
+    async set(newOptions) {
+      return this.setAll({ ...await this.getAll(), ...newOptions });
+    }
+    /**
+          Any defaults or saved options will be loaded into the `<form>` and any change will automatically be saved to storage
+    
+          @param selector - The `<form>` that needs to be synchronized or a CSS selector (one element).
+          The form fields' `name` attributes will have to match the option names.
+          */
+    async syncForm(form) {
+      var _a2, _b2;
+      this.stopSyncForm();
+      this._form = form instanceof HTMLFormElement ? form : document.querySelector(form);
+      this._form.addEventListener("input", this._handleFormInput);
+      this._form.addEventListener("submit", this._handleFormSubmit);
+      chrome.storage.onChanged.addListener(this._handleStorageChangeOnForm);
+      this._updateForm(this._form, await this.getAll());
+      (_a2 = this._form.querySelector(".js-export")) == null ? void 0 : _a2.addEventListener("click", this.exportToFile);
+      (_b2 = this._form.querySelector(".js-import")) == null ? void 0 : _b2.addEventListener("click", this.importFromFile);
+      onContextInvalidated.addListener(() => {
+        location.reload();
+      });
+    }
+    /**
+    Removes any listeners added by `syncForm`
+    */
+    stopSyncForm() {
+      var _a2, _b2;
+      if (this._form) {
+        this._form.removeEventListener("input", this._handleFormInput);
+        this._form.removeEventListener("submit", this._handleFormSubmit);
+        (_a2 = this._form.querySelector(".js-export")) == null ? void 0 : _a2.removeEventListener("click", this.exportToFile);
+        (_b2 = this._form.querySelector(".js-import")) == null ? void 0 : _b2.removeEventListener("click", this.importFromFile);
+        chrome.storage.onChanged.removeListener(this._handleStorageChangeOnForm);
+        delete this._form;
+      }
+    }
+    get _jsonIdentityHelper() {
+      return "__webextOptionsSync";
+    }
+    onChanged(callback, signal) {
+      const onChanged = (changes, area) => {
+        const data = changes[this.storageName];
+        if (data && area === this.storageType) {
+          callback(this._decode(data.newValue), this._decode(data.oldValue ?? {}));
+        }
+      };
+      chrome.storage.onChanged.addListener(onChanged);
+      signal == null ? void 0 : signal.addEventListener("abort", () => {
+        chrome.storage.onChanged.removeListener(onChanged);
+      });
+    }
+    _log(method, ...arguments_) {
+      console[method](...arguments_);
+    }
+    async _getAll() {
+      const result2 = await this.storage.get(this.storageName);
+      return this._decode(result2[this.storageName]);
+    }
+    async _setAll(newOptions) {
+      this._log("log", "Saving options", newOptions);
+      await this.storage.set({
+        [this.storageName]: this._encode(newOptions)
+      });
+    }
+    _encode(options) {
+      const thinnedOptions = { ...options };
+      for (const [key, value] of Object.entries(thinnedOptions)) {
+        if (this.defaults[key] === value) {
+          delete thinnedOptions[key];
+        }
+      }
+      this._log("log", "Without the default values", thinnedOptions);
+      return compressToEncodedURIComponent(JSON.stringify(thinnedOptions));
+    }
+    _decode(options) {
+      let decompressed = options;
+      if (typeof options === "string") {
+        decompressed = JSON.parse(decompressFromEncodedURIComponent(options));
+      }
+      return { ...this.defaults, ...decompressed };
+    }
+    async _runMigrations(migrations) {
+      if (migrations.length === 0 || !isBackground() || !await shouldRunMigrations()) {
+        return;
+      }
+      const options = await this._getAll();
+      const initial = JSON.stringify(options);
+      this._log("log", "Found these stored options", { ...options });
+      this._log("info", "Will run", migrations.length, migrations.length === 1 ? "migration" : " migrations");
+      for (const migrate of migrations) {
+        await migrate(options, this.defaults);
+      }
+      if (initial !== JSON.stringify(options)) {
+        await this._setAll(options);
+      }
+    }
+    _handleFormSubmit(event) {
+      event.preventDefault();
+    }
+    _updateForm(form, options) {
+      const currentFormState = this._parseForm(form);
+      for (const [key, value] of Object.entries(options)) {
+        if (currentFormState[key] === value) {
+          delete options[key];
+        }
+      }
+      const include = Object.keys(options);
+      if (include.length > 0) {
+        deserialize(form, options, { include });
+      }
+    }
+    // Parse form into object, except invalid fields
+    _parseForm(form) {
+      const include = [];
+      for (const field of form.querySelectorAll("[name]")) {
+        if (field.validity.valid && !field.disabled) {
+          include.push(field.name.replace(/\[.*]/, ""));
+        }
+      }
+      return serialize(form, { include });
+    }
+  }
+  __publicField(OptionsSync, "migrations", {
+    /**
+    Helper method that removes any option that isn't defined in the defaults. It's useful to avoid leaving old options taking up space.
+    */
+    removeUnused(options, defaults) {
+      for (const key of Object.keys(options)) {
+        if (!(key in defaults)) {
+          delete options[key];
+        }
+      }
+    }
+  });
+  const _Setting = class _Setting {
+    constructor(data) {
+      __publicField(this, "data");
+      this.data = Object.assign({
+        storageProvider: "webdav",
+        useWebDAV: false,
+        webDAVUrl: "",
+        webDAVUsername: "",
+        webDAVPassword: "",
+        googleDriveToken: "",
+        googleDriveUserEmail: "",
+        autoSync: false,
+        syncInterval: 1
+      }, data);
+    }
+    static async build() {
+      if (!_Setting.sync) {
+        _Setting.sync = new OptionsSync({
+          defaults: {
+            storageProvider: "webdav",
+            useWebDAV: false,
+            useLocal: true,
+            webDAVUrl: "",
+            webDAVUsername: "",
+            webDAVPassword: "",
+            googleDriveToken: "",
+            googleDriveUserEmail: "",
+            localPath: "",
+            autoSync: false,
+            syncInterval: 10
+          },
+          migrations: [
+            OptionsSync.migrations.removeUnused
+          ],
+          logging: true
+        });
+      }
+      if (!_Setting.instance) {
+        _Setting.instance = new _Setting();
+        _Setting.instance.data = await _Setting.sync.getAll();
+      }
+      return _Setting.instance;
+    }
+    async save() {
+      await _Setting.sync.set(this.data);
+      _Setting.instance.data = await _Setting.sync.getAll();
+    }
+    clone() {
+      const newSetting = new _Setting();
+      newSetting.data = { ...this.data };
+      return newSetting;
+    }
+    get storageProvider() {
+      return this.data.storageProvider;
+    }
+    set storageProvider(value) {
+      this.data.storageProvider = value;
+    }
+    get useWebDAV() {
+      return this.data.useWebDAV;
+    }
+    set useWebDAV(value) {
+      this.data.useWebDAV = value;
+    }
+    get webDAVUrl() {
+      return this.data.webDAVUrl;
+    }
+    set webDAVUrl(value) {
+      this.data.webDAVUrl = value;
+    }
+    get webDAVUsername() {
+      return this.data.webDAVUsername;
+    }
+    set webDAVUsername(value) {
+      this.data.webDAVUsername = value;
+    }
+    get webDAVPassword() {
+      return this.data.webDAVPassword;
+    }
+    set webDAVPassword(value) {
+      this.data.webDAVPassword = value;
+    }
+    get googleDriveToken() {
+      return this.data.googleDriveToken;
+    }
+    set googleDriveToken(value) {
+      this.data.googleDriveToken = value;
+    }
+    get googleDriveUserEmail() {
+      return this.data.googleDriveUserEmail;
+    }
+    set googleDriveUserEmail(value) {
+      this.data.googleDriveUserEmail = value;
+    }
+    get autoSync() {
+      return this.data.autoSync;
+    }
+    set autoSync(value) {
+      this.data.autoSync = value;
+    }
+    get syncInterval() {
+      return this.data.syncInterval;
+    }
+    set syncInterval(value) {
+      this.data.syncInterval = value;
+    }
+    // 检查当前选择的存储提供商配置是否完整
+    hasCompleteProviderConfig() {
+      switch (this.storageProvider) {
+        case "webdav":
+          return !!(this.webDAVUrl && this.webDAVUsername && this.webDAVPassword);
+        case "googledrive":
+          return !!(this.googleDriveToken && this.googleDriveUserEmail);
+        case "onecloud":
+          return false;
+        default:
+          return false;
+      }
+    }
+  };
+  __publicField(_Setting, "instance");
+  __publicField(_Setting, "sync");
+  let Setting = _Setting;
+  background;
+  const iconLogo = "data:image/png;base64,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";
+  class BookmarkInfo {
+    constructor(title, url, children) {
+      __publicField(this, "id", "");
+      __publicField(this, "parentId", "");
+      __publicField(this, "index");
+      __publicField(this, "url");
+      __publicField(this, "title", "");
+      __publicField(this, "dateAdded");
+      __publicField(this, "dateGroupModified");
+      __publicField(this, "unmodifiable");
+      __publicField(this, "type");
+      __publicField(this, "children");
+      this.title = title;
+      this.url = url;
+      this.children = children;
+    }
+  }
+  class SyncDataInfo {
+    constructor() {
+      __publicField(this, "browser", "chrome");
+      __publicField(this, "version", "1.0.0");
+      __publicField(this, "createDate", Date.now());
+      __publicField(this, "lastModified", Date.now());
+      // 添加最后修改时间，用于冲突检测
+      __publicField(this, "syncVersion", 1);
+      // 添加同步版本号，每次更新时递增
+      __publicField(this, "bookmarks", []);
+    }
+  }
+  var OperType = /* @__PURE__ */ ((OperType2) => {
+    OperType2[OperType2["NONE"] = 0] = "NONE";
+    OperType2[OperType2["SYNC"] = 1] = "SYNC";
+    OperType2[OperType2["UPLOAD"] = 2] = "UPLOAD";
+    OperType2[OperType2["DOWNLOAD"] = 3] = "DOWNLOAD";
+    return OperType2;
+  })(OperType || {});
+  background;
+  const DEBUG = false;
+  const dlog$1 = (...args) => {
+  };
+  class WebDAVService {
+    constructor(url, username, password) {
+      __publicField(this, "baseUrl");
+      __publicField(this, "username");
+      __publicField(this, "password");
+      __publicField(this, "fileName", "bookmarks.json");
+      if (url) {
+        if (!url.startsWith("http://") && !url.startsWith("https://")) {
+          url = "https://" + url;
+        }
+        this.baseUrl = url.endsWith("/") ? url : url + "/";
+      } else {
+        this.baseUrl = "";
+        console.warn("WebDAV URL为空");
+      }
+      this.username = username;
+      this.password = password;
+      dlog$1("基础 URL:", this.baseUrl);
+    }
+    getAuthHeaders(contentType) {
+      const headers = new Headers();
+      const authString = btoa(`${this.username}:${this.password}`);
+      headers.append("Authorization", `Basic ${authString}`);
+      headers.append("Accept", "*/*");
+      if (contentType) {
+        headers.append("Content-Type", contentType);
+      }
+      return headers;
+    }
+    async request(method, path, body) {
+      if (!this.baseUrl) {
+        throw new Error("WebDAV URL未设置，请在设置中配置有效的WebDAV服务器地址");
+      }
+      let url;
+      try {
+        url = new URL(path, this.baseUrl).toString();
+      } catch (error) {
+        console.error("URL构造失败:", error);
+        throw new Error(`无效的WebDAV URL: ${this.baseUrl}${path}，请确保WebDAV服务器地址格式正确（包含http://或https://前缀）`);
+      }
+      const headers = this.getAuthHeaders();
+      if (body !== void 0) {
+        const contentType = body instanceof ArrayBuffer ? "application/octet-stream" : "application/json";
+        headers.append("Content-Type", contentType);
+      }
+      try {
+        const response = await fetch(url, {
+          method,
+          headers,
+          body
+        });
+        if (!response.ok && response.status !== 207 && response.status !== 404) {
+          const errorText = await response.text();
+          console.error(`WebDAV 请求失败: ${response.status} ${response.statusText}`);
+          if (DEBUG) ;
+          throw new Error(`WebDAV 请求失败: ${response.status} ${response.statusText}${errorText ? `
+${errorText}` : ""}`);
+        }
+        return response;
+      } catch (error) {
+        if (error instanceof Error) {
+          console.error("请求错误:", error.message);
+        } else {
+          console.error("未知请求错误:", error);
+        }
+        throw error;
+      }
+    }
+    async get() {
+      try {
+        dlog$1("获取文件内容:", this.fileName);
+        const response = await this.request("GET", this.fileName);
+        if (response.status === 404) {
+          dlog$1("文件不存在");
+          return null;
+        }
+        const content = await response.text();
+        dlog$1("获取成功，内容长度:", content.length);
+        if (DEBUG) ;
+        return content;
+      } catch (error) {
+        console.error("获取文件失败:", error);
+        throw error;
+      }
+    }
+    async update(data) {
+      try {
+        dlog$1("更新文件:", this.fileName);
+        const content = JSON.stringify(data, null, 2);
+        if (DEBUG) ;
+        await this.request("PUT", this.fileName, content);
+        dlog$1("文件上传成功");
+        try {
+          const verifyContent = await this.get();
+          if (verifyContent) {
+            dlog$1("文件验证成功");
+          } else {
+            console.error("文件验证失败：无法读取上传的文件");
+            throw new Error("文件上传后无法验证");
+          }
+        } catch (error) {
+          console.error("文件验证失败:", error);
+          throw new Error("文件上传后验证失败");
+        }
+      } catch (error) {
+        console.error("更新文件失败:", error);
+        throw error;
+      }
+    }
+    async test() {
+      try {
+        dlog$1("测试 WebDAV 连接，基础 URL:", this.baseUrl);
+        if (!this.baseUrl) {
+          dlog$1("WebDAV URL未设置");
+          return false;
+        }
+        try {
+          new URL(this.baseUrl);
+        } catch (error) {
+          dlog$1("无效的WebDAV URL格式:", error);
+          return false;
+        }
+        try {
+          const headers = this.getAuthHeaders();
+          headers.append("Depth", "0");
+          const response = await fetch(this.baseUrl, {
+            method: "PROPFIND",
+            headers
+          });
+          if (DEBUG) ;
+          if (response.status === 207 || response.ok) {
+            dlog$1("连接测试成功");
+            return true;
+          }
+          dlog$1("测试请求失败:", response.status, response.statusText);
+          return false;
+        } catch (error) {
+          dlog$1("测试请求异常:", error);
+          return false;
+        }
+      } catch (error) {
+        if (error instanceof Error) {
+          dlog$1("WebDAV 连接测试失败:", error.message);
+        }
+        return false;
+      }
+    }
+  }
+  background;
+  class GoogleDriveAuth {
+    /**
+     * 启动 Google Drive OAuth2 鉴权流程
+     */
+    static async authenticate() {
+      var _a2;
+      try {
+        console.log("开始 Google Drive OAuth 流程...");
+        if (!chrome.identity) {
+          console.error("chrome.identity API 不可用");
+          throw new Error("identity API 不可用，请检查扩展权限");
+        }
+        const manifest = chrome.runtime.getManifest();
+        const hasIdentityPerm = (_a2 = manifest.permissions) == null ? void 0 : _a2.includes("identity");
+        console.log("manifest identity 权限:", hasIdentityPerm);
+        console.log("OAuth2 配置:", manifest.oauth2);
+        if (!hasIdentityPerm) {
+          throw new Error("缺少 identity 权限");
+        }
+        if (!manifest.oauth2 || !manifest.oauth2.client_id) {
+          throw new Error("manifest.json 中缺少 oauth2 配置");
+        }
+        console.log("尝试获取 auth token...");
+        const token = await new Promise((resolve, reject) => {
+          chrome.identity.getAuthToken({ interactive: true }, (token2) => {
+            console.log("getAuthToken 回调触发");
+            if (chrome.runtime.lastError) {
+              console.error("OAuth 错误:", chrome.runtime.lastError);
+              reject(new Error(chrome.runtime.lastError.message));
+            } else if (token2) {
+              console.log("成功获取 token:", token2.substring(0, 20) + "...");
+              resolve(token2);
+            } else {
+              console.error("token 为空");
+              reject(new Error("未获取到访问令牌"));
+            }
+          });
+        });
+        console.log("开始获取用户信息...");
+        const userInfo = await this.getUserInfo(token);
+        console.log("用户信息:", userInfo);
+        return {
+          success: true,
+          token,
+          userEmail: userInfo.email
+        };
+      } catch (error) {
+        console.error("OAuth 流程失败:", error);
+        return {
+          success: false,
+          error: error instanceof Error ? error.message : String(error)
+        };
+      }
+    }
+    /**
+     * 获取用户信息
+     */
+    static async getUserInfo(token) {
+      const response = await fetch("https://www.googleapis.com/oauth2/v2/userinfo", {
+        headers: {
+          "Authorization": `Bearer ${token}`
+        }
+      });
+      if (!response.ok) {
+        throw new Error(`获取用户信息失败: ${response.status} ${response.statusText}`);
+      }
+      const userInfo = await response.json();
+      return {
+        email: userInfo.email,
+        name: userInfo.name,
+        picture: userInfo.picture
+      };
+    }
+    /**
+     * 撤销访问令牌
+     */
+    static async revokeToken(token) {
+      try {
+        const response = await fetch(`https://oauth2.googleapis.com/revoke?token=${token}`, {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded"
+          }
+        });
+        await new Promise((resolve, reject) => {
+          chrome.identity.removeCachedAuthToken({ token }, () => {
+            if (chrome.runtime.lastError) {
+              reject(new Error(chrome.runtime.lastError.message));
+            } else {
+              resolve();
+            }
+          });
+        });
+        return response.ok;
+      } catch (error) {
+        console.error("撤销令牌失败:", error);
+        return false;
+      }
+    }
+    /**
+     * 验证令牌是否有效
+     */
+    static async validateToken(token) {
+      try {
+        const response = await fetch(`https://www.googleapis.com/oauth2/v1/tokeninfo?access_token=${token}`);
+        return response.ok;
+      } catch (error) {
+        return false;
+      }
+    }
+    /**
+     * 刷新令牌（如果需要）
+     */
+    static async refreshTokenIfNeeded(currentToken) {
+      const isValid = await this.validateToken(currentToken);
+      if (isValid) {
+        return currentToken;
+      }
+      const result2 = await this.authenticate();
+      if (result2.success && result2.token) {
+        return result2.token;
+      }
+      throw new Error("无法刷新访问令牌");
+    }
+  }
+  __publicField(GoogleDriveAuth, "SCOPES", "https://www.googleapis.com/auth/drive.file");
+  background;
+  const dlog = (...args) => {
+  };
+  class GoogleDriveService {
+    constructor(token) {
+      __publicField(this, "token");
+      __publicField(this, "fileName", "bookmarks.json");
+      this.token = token;
+    }
+    // 构造带授权的请求头
+    getAuthHeaders(extra) {
+      const headers = new Headers({
+        "Authorization": `Bearer ${this.token}`
+      });
+      if (extra) {
+        Object.entries(extra).forEach(([k, v]) => headers.set(k, v));
+      }
+      return headers;
+    }
+    async request(input, init) {
+      const res = await fetch(input, init);
+      if (res.status === 401) {
+        try {
+          const newToken = await GoogleDriveAuth.refreshTokenIfNeeded(this.token);
+          if (newToken && newToken !== this.token) {
+            this.token = newToken;
+            try {
+              const setting = await Setting.build();
+              setting.googleDriveToken = newToken;
+              await setting.save();
+            } catch (e) {
+              console.warn("保存刷新后的 token 失败（忽略）：", e);
+            }
+            const retryRes = await fetch(input, {
+              ...init,
+              headers: this.getAuthHeaders((init == null ? void 0 : init.headers) || void 0)
+            });
+            return retryRes;
+          }
+        } catch (e) {
+        }
+      }
+      return res;
+    }
+    // 查询是否已存在文件，返回 fileId（若不存在返回 null）
+    async findOrCreateFileId(createIfMissing = false) {
+      const searchParams = new URLSearchParams({
+        q: `name = '${this.fileName.replace(/'/g, "\\'")}' and trashed = false`,
+        fields: "files(id, name)",
+        spaces: "drive",
+        pageSize: "10"
+      });
+      const listUrl = `https://www.googleapis.com/drive/v3/files?${searchParams.toString()}`;
+      const res = await this.request(listUrl, {
+        method: "GET",
+        headers: this.getAuthHeaders({ "Accept": "application/json" })
+      });
+      if (!res.ok) {
+        dlog("files.list 返回非 2xx：", res.status, res.statusText);
+      }
+      try {
+        const data = await res.json();
+        const files = data == null ? void 0 : data.files;
+        const fileId = files && files.length > 0 ? files[0].id : null;
+        if (fileId || !createIfMissing) return fileId;
+      } catch {
+      }
+      if (!createIfMissing) return null;
+      const boundary = "-------314159265358979323846";
+      const metadata = { name: this.fileName, mimeType: "application/json" };
+      const body = `--${boundary}\r
+Content-Type: application/json; charset=UTF-8\r
+\r
+${JSON.stringify(metadata)}\r
+--${boundary}\r
+Content-Type: application/json; charset=UTF-8\r
+\r
+${JSON.stringify({})}\r
+--${boundary}--`;
+      const createRes = await this.request("https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart", {
+        method: "POST",
+        headers: this.getAuthHeaders({ "Content-Type": `multipart/related; boundary=${boundary}` }),
+        body
+      });
+      if (!createRes.ok) {
+        const text = await createRes.text().catch(() => "");
+        throw new Error(`创建文件失败: ${createRes.status} ${createRes.statusText} ${text}`);
+      }
+      const created = await createRes.json();
+      return (created == null ? void 0 : created.id) || null;
+    }
+    async get() {
+      try {
+        dlog("尝试获取文件内容");
+        const fileId = await this.findOrCreateFileId(false);
+        if (!fileId) {
+          dlog("文件不存在");
+          return null;
+        }
+        const url = `https://www.googleapis.com/drive/v3/files/${encodeURIComponent(fileId)}?alt=media`;
+        const res = await this.request(url, {
+          method: "GET",
+          headers: this.getAuthHeaders()
+        });
+        if (res.status === 404) return null;
+        if (!res.ok) throw new Error(`获取文件失败: ${res.status} ${res.statusText}`);
+        const text = await res.text();
+        dlog("获取成功，长度:", text.length);
+        return text;
+      } catch (e) {
+        console.error("获取 Google Drive 文件失败:", e);
+        throw e;
+      }
+    }
+    async update(data) {
+      try {
+        dlog("准备更新文件");
+        let fileId = await this.findOrCreateFileId(true);
+        if (!fileId) throw new Error("无法创建 Google Drive 文件");
+        const boundary = "-------314159265358979323846";
+        const metadata = { name: this.fileName, mimeType: "application/json" };
+        const content = JSON.stringify(data, null, 2);
+        const body = `--${boundary}\r
+Content-Type: application/json; charset=UTF-8\r
+\r
+${JSON.stringify(metadata)}\r
+--${boundary}\r
+Content-Type: application/json; charset=UTF-8\r
+\r
+${content}\r
+--${boundary}--`;
+        const url = `https://www.googleapis.com/upload/drive/v3/files/${encodeURIComponent(fileId)}?uploadType=multipart`;
+        const res = await this.request(url, {
+          method: "PATCH",
+          headers: this.getAuthHeaders({ "Content-Type": `multipart/related; boundary=${boundary}` }),
+          body
+        });
+        if (!res.ok) {
+          const text = await res.text().catch(() => "");
+          throw new Error(`上传失败: ${res.status} ${res.statusText} ${text}`);
+        }
+        try {
+          await this.get();
+        } catch (verifyErr) {
+          console.warn("上传后验证失败（忽略）：", verifyErr);
+        }
+      } catch (e) {
+        console.error("更新 Google Drive 文件失败:", e);
+        throw e;
+      }
+    }
+    async test() {
+      try {
+        const listUrl = "https://www.googleapis.com/drive/v3/files?pageSize=1&fields=files(id)";
+        const res = await this.request(listUrl, { method: "GET", headers: this.getAuthHeaders() });
+        if (res.status === 401) return false;
+        return res.ok;
+      } catch (e) {
+        return false;
+      }
+    }
+  }
+  background;
+  class SyncServiceFactory {
+    static async create(setting) {
+      switch (setting.storageProvider) {
+        case "webdav":
+          return new WebDAVService(
+            setting.webDAVUrl,
+            setting.webDAVUsername,
+            setting.webDAVPassword
+          );
+        case "googledrive":
+          return new GoogleDriveService(setting.googleDriveToken);
+        case "onecloud":
+          throw new Error("OneCloud 服务暂未实现");
+        default:
+          throw new Error(`不支持的存储提供商: ${setting.storageProvider}`);
+      }
+    }
+  }
+  background;
+  const definition = defineBackground(() => {
+    const SYNC_ALARM_NAME = "bookmark-sync-alarm";
+    let curOperType = OperType.NONE;
+    console.log("Background script 启动");
+    browser.action.setIcon({ path: iconLogo });
+    try {
+      browser.action.setBadgeText({ text: "" });
+      browser.action.setBadgeBackgroundColor({ color: "#ff3b30" });
+    } catch (e) {
+      console.warn("初始化徽标失败:", e);
+    }
+    refreshLocalCount().catch((error) => {
+      console.error("初始化本地计数失败:", error);
+    });
+    initAutoSync().catch((error) => {
+      console.error("初始化自动同步失败:", error);
+      setTimeout(() => {
+        initAutoSync().catch((retryError) => {
+          console.error("重新初始化自动同步失败:", retryError);
+        });
+      }, 5e3);
+    });
+    browser.storage.onChanged.addListener((changes, area) => {
+      if (area === "local") {
+        const needReinit = !!(changes.autoSync || changes.syncInterval || changes.storageProvider || changes.googleDriveToken || changes.googleDriveUserEmail || changes.webDAVUrl || changes.webDAVUsername || changes.webDAVPassword);
+        if (needReinit) {
+          try {
+            const changedKeys = Object.keys(changes || {});
+            console.log("检测到设置变化，重新初始化自动同步。变更项:", changedKeys);
+          } catch {
+          }
+          initAutoSync().catch((error) => {
+            console.error("重新初始化自动同步失败:", error);
+          });
+        }
+        if (changes.localCount || changes.remoteCount) {
+          reconcileBadge();
+        }
+      }
+    });
+    chrome.alarms.onAlarm.addListener((alarm) => {
+      if (alarm.name === SYNC_ALARM_NAME) {
+        console.log(`执行定时同步检查，当前时间: ${(/* @__PURE__ */ new Date()).toLocaleTimeString()}`);
+        browser.storage.local.set({ lastSyncTimerFired: Date.now() }).catch((e) => console.error("记录定时器触发时间失败:", e));
+        checkRemoteChanges().catch((error) => {
+          console.error("定时同步检查失败:", error);
+        });
+      }
+    });
+    async function initAutoSync() {
+      try {
+        console.log(`[${(/* @__PURE__ */ new Date()).toLocaleString()}] 初始化自动同步设置`);
+        const setting = await Setting.build();
+        console.log(`[调试] 当前设置 - autoSync: ${setting.autoSync}, syncInterval: ${setting.syncInterval}`);
+        const hasProviderConfig = setting.hasCompleteProviderConfig();
+        if (!hasProviderConfig) {
+          console.log(`当前提供商(${setting.storageProvider})配置不完整，自动同步不会启动`);
+        }
+        if (setting.autoSync && setting.syncInterval && setting.syncInterval > 0 && hasProviderConfig) {
+          console.log(`[${(/* @__PURE__ */ new Date()).toLocaleString()}] 自动同步已启用，间隔: ${setting.syncInterval}分钟`);
+          startAutoSync(setting.syncInterval);
+        } else {
+          console.log(`[${(/* @__PURE__ */ new Date()).toLocaleString()}] 自动同步未启用或间隔无效 - autoSync: ${setting.autoSync}, syncInterval: ${setting.syncInterval}`);
+          stopAutoSync();
+        }
+        browser.storage.local.set({
+          autoSyncInitialized: true,
+          autoSyncInitTime: Date.now(),
+          autoSyncEnabled: setting.autoSync,
+          autoSyncInterval: setting.syncInterval
+        }).catch((e) => {
+          console.error("记录自动同步初始化状态失败:", e);
+        });
+        try {
+          const stored = await browser.storage.local.get(["lastSyncTime", "lastSyncData"]);
+          if (stored.lastSyncTime) {
+            console.log(`恢复上次同步时间: ${new Date(stored.lastSyncTime).toLocaleString()}`);
+          }
+          if (stored.lastSyncData) {
+            console.log("恢复上次同步数据");
+          }
+        } catch (recoverError) {
+          console.error("恢复同步状态失败:", recoverError);
+        }
+      } catch (error) {
+        console.error("初始化自动同步失败:", error);
+      }
+    }
+    function startAutoSync(intervalMinutes) {
+      try {
+        stopAutoSync();
+        const safeMinutes = Math.max(1, Math.floor(intervalMinutes));
+        console.log(`准备启动自动同步，间隔: ${safeMinutes}分钟`);
+        browser.storage.local.set({ actualSyncIntervalMinutes: safeMinutes, syncTimerStatus: "starting" }).catch((e) => console.error("保存实际同步间隔失败:", e));
+        const minutes = safeMinutes;
+        console.log(`计算后的间隔分钟数: ${minutes}分钟`);
+        chrome.alarms.create(SYNC_ALARM_NAME, {
+          delayInMinutes: minutes,
+          periodInMinutes: minutes
+        });
+        browser.storage.local.set({
+          syncTimerStatus: "active",
+          syncTimerCreatedAt: Date.now(),
+          syncTimerIntervalMinutes: intervalMinutes
+        }).catch((e) => console.error("记录定时器状态失败:", e));
+        console.log(`自动同步闹钟已创建，间隔: ${intervalMinutes}分钟`);
+        checkRemoteChanges().catch((error) => {
+          console.error("立即同步检查失败:", error);
+        });
+      } catch (error) {
+        console.error("启动自动同步失败:", error);
+        browser.storage.local.set({
+          syncTimerStatus: "start_error",
+          startSyncError: String(error)
+        }).catch((e) => console.error("记录启动自动同步失败状态失败:", e));
+      }
+    }
+    function stopAutoSync() {
+      try {
+        console.log("尝试停止自动同步");
+        chrome.alarms.clear(SYNC_ALARM_NAME);
+        browser.storage.local.set({
+          syncTimerStatus: "stopped",
+          syncTimerStoppedAt: Date.now()
+        }).catch((e) => console.error("记录停止定时器状态失败:", e));
+        console.log("自动同步已停止");
+      } catch (error) {
+        console.error("停止自动同步失败:", error);
+        browser.storage.local.set({
+          syncTimerStatus: "stop_error",
+          stopSyncError: String(error)
+        }).catch((e) => console.error("记录停止自动同步失败状态失败:", e));
+      }
+    }
+    async function checkRemoteChanges() {
+      if (curOperType !== OperType.NONE) {
+        console.log("当前正在进行其他操作，跳过远程变化检查");
+        return;
+      }
+      try {
+        console.log(`[${(/* @__PURE__ */ new Date()).toLocaleString()}] 开始检查远程书签变化...`);
+        const setting = await Setting.build();
+        const hasProviderConfig = setting.hasCompleteProviderConfig();
+        if (!hasProviderConfig) {
+          console.log(`当前提供商(${setting.storageProvider})配置不完整，跳过远程变化检查`);
+          return;
+        }
+        const service = await SyncServiceFactory.create(setting);
+        const content = await service.get();
+        if (!content) {
+          console.log("远程没有数据");
+          return;
+        }
+        const syncdata = JSON.parse(content);
+        if (!syncdata.bookmarks) {
+          console.log("远程数据格式无效");
+          return;
+        }
+        const remoteCount = getBookmarkCount(syncdata.bookmarks);
+        const storedData = await browser.storage.local.get("remoteCount");
+        const storedRemoteCount = storedData.remoteCount || 0;
+        console.log(`[${(/* @__PURE__ */ new Date()).toLocaleString()}] 远程书签计数: ${remoteCount}, 存储的计数: ${storedRemoteCount}`);
+        if (remoteCount !== storedRemoteCount) {
+          console.log(`检测到远程书签变化: ${storedRemoteCount} -> ${remoteCount}`);
+          await browser.storage.local.set({ remoteCount });
+          try {
+            browser.runtime.sendMessage({ name: "countsUpdated" }).catch(() => {
+            });
+          } catch (msgError) {
+          }
+          showAlertBadge();
+          console.log("远程书签已更新，开始自动下载更新本地书签...");
+          try {
+            await downloadBookmarks();
+            console.log("自动下载更新完成");
+          } catch (downloadError) {
+            console.error("自动下载更新失败:", downloadError);
+            console.log("自动下载失败，请手动同步");
+          }
+        } else {
+          console.log("远程书签无变化");
+          reconcileBadge();
+        }
+      } catch (error) {
+        console.error("检查远程变化失败:", error);
+      }
+    }
+    browser.runtime.onMessage.addListener((msg, sender, sendResponse) => {
+      console.log("收到消息:", msg);
+      if (msg.name === "upload") {
+        uploadBookmarks().then(() => {
+          sendResponse({ success: true });
+        }).catch((error) => {
+          console.error("上传失败:", error);
+          sendResponse({ success: false, error: error.message });
+        });
+        return true;
+      }
+      if (msg.name === "download") {
+        downloadBookmarks().then(() => {
+          sendResponse({ success: true });
+        }).catch((error) => {
+          console.error("下载失败:", error);
+          sendResponse({ success: false, error: error.message });
+        });
+        return true;
+      }
+      if (msg.name === "getSetting") {
+        Setting.build().then((setting) => {
+          sendResponse({
+            success: true,
+            setting: {
+              storageProvider: setting.storageProvider || "webdav",
+              useWebDAV: setting.useWebDAV,
+              webDAVUrl: setting.webDAVUrl,
+              webDAVUsername: setting.webDAVUsername,
+              webDAVPassword: setting.webDAVPassword,
+              autoSync: setting.autoSync,
+              syncInterval: setting.syncInterval
+            }
+          });
+        }).catch((error) => {
+          console.error("获取设置失败:", error);
+          sendResponse({ success: false, error: error.message });
+        });
+        return true;
+      }
+      if (msg.name === "updateSetting") {
+        if (msg.setting) {
+          Setting.build().then(async (setting) => {
+            if (msg.setting.storageProvider !== void 0) setting.storageProvider = msg.setting.storageProvider;
+            if (msg.setting.useWebDAV !== void 0) setting.useWebDAV = msg.setting.useWebDAV;
+            if (msg.setting.webDAVUrl !== void 0) setting.webDAVUrl = msg.setting.webDAVUrl;
+            if (msg.setting.webDAVUsername !== void 0) setting.webDAVUsername = msg.setting.webDAVUsername;
+            if (msg.setting.webDAVPassword !== void 0) setting.webDAVPassword = msg.setting.webDAVPassword;
+            if (msg.setting.googleDriveToken !== void 0) setting.googleDriveToken = msg.setting.googleDriveToken;
+            if (msg.setting.googleDriveUserEmail !== void 0) setting.googleDriveUserEmail = msg.setting.googleDriveUserEmail;
+            if (msg.setting.autoSync !== void 0) setting.autoSync = msg.setting.autoSync;
+            if (msg.setting.syncInterval !== void 0) setting.syncInterval = msg.setting.syncInterval;
+            await setting.save();
+            await initAutoSync();
+            sendResponse({ success: true });
+          }).catch((error) => {
+            console.error("更新设置失败:", error);
+            sendResponse({ success: false, error: error.message });
+          });
+        } else {
+          sendResponse({ success: false, error: "缺少设置数据" });
+        }
+        return true;
+      }
+      if (msg.name === "testWebDAVConnection") {
+        if (msg.config) {
+          Setting.build().then(async (testSetting) => {
+            try {
+              testSetting.storageProvider = "webdav";
+              testSetting.useWebDAV = true;
+              testSetting.webDAVUrl = msg.config.webDAVUrl;
+              testSetting.webDAVUsername = msg.config.webDAVUsername;
+              testSetting.webDAVPassword = msg.config.webDAVPassword;
+              const service = await SyncServiceFactory.create(testSetting);
+              if (typeof service.test === "function") {
+                const ok = await service.test();
+                sendResponse(ok ? { success: true, message: "连接成功" } : { success: false, error: "认证失败或服务器不可用" });
+              } else {
+                try {
+                  const content = await service.get();
+                  sendResponse({ success: true, message: content ? "连接成功" : "连接成功（远程暂无数据）" });
+                } catch (e) {
+                  sendResponse({ success: false, error: (e == null ? void 0 : e.message) || String(e) });
+                }
+              }
+            } catch (error) {
+              sendResponse({ success: false, error: (error == null ? void 0 : error.message) || String(error) });
+            }
+          }).catch((error) => {
+            sendResponse({ success: false, error: "创建测试设置失败: " + ((error == null ? void 0 : error.message) || String(error)) });
+          });
+        } else {
+          sendResponse({ success: false, error: "缺少配置数据" });
+        }
+        return true;
+      }
+      return false;
+    });
+    browser.bookmarks.onCreated.addListener((id, info) => {
+      console.log("书签已创建:", id);
+      showAlertBadge();
+      autoUploadChanges();
+    });
+    browser.bookmarks.onChanged.addListener((id, info) => {
+      console.log("书签已更改:", id);
+      showAlertBadge();
+      autoUploadChanges();
+    });
+    browser.bookmarks.onMoved.addListener((id, info) => {
+      console.log("书签已移动:", id);
+      showAlertBadge();
+      autoUploadChanges();
+    });
+    browser.bookmarks.onRemoved.addListener((id, info) => {
+      console.log("书签已删除:", id);
+      showAlertBadge();
+      autoUploadChanges();
+    });
+    async function uploadBookmarks() {
+      if (curOperType !== OperType.NONE) {
+        console.log("当前正在进行其他操作，跳过上传");
+        return;
+      }
+      curOperType = OperType.UPLOAD;
+      try {
+        console.log("开始上传书签...");
+        const setting = await Setting.build();
+        const service = await SyncServiceFactory.create(setting);
+        const bookmarks = await getBookmarks();
+        const syncData = new SyncDataInfo();
+        syncData.bookmarks = bookmarks;
+        syncData.lastModified = Date.now();
+        syncData.version = "1.0.0";
+        await service.update(syncData);
+        const localCount = getBookmarkCount(bookmarks);
+        await browser.storage.local.set({
+          localCount,
+          remoteCount: localCount
+        });
+        updateLastSyncTime();
+        console.log("书签上传完成");
+        clearAlertBadge();
+        reconcileBadge();
+        try {
+          browser.runtime.sendMessage({ name: "countsUpdated" }).catch(() => {
+          });
+        } catch (msgError) {
+        }
+      } catch (error) {
+        console.error("上传书签失败:", error);
+        throw error;
+      } finally {
+        curOperType = OperType.NONE;
+      }
+    }
+    async function downloadBookmarks() {
+      if (curOperType !== OperType.NONE) {
+        console.log("当前正在进行其他操作，跳过下载");
+        return;
+      }
+      curOperType = OperType.DOWNLOAD;
+      try {
+        console.log("开始下载书签...");
+        const setting = await Setting.build();
+        const service = await SyncServiceFactory.create(setting);
+        const content = await service.get();
+        if (!content) {
+          throw new Error("远程没有数据");
+        }
+        const syncdata = JSON.parse(content);
+        if (!syncdata.bookmarks) {
+          throw new Error("远程数据格式无效");
+        }
+        await createBookmarkTree(syncdata.bookmarks);
+        const remoteCount = getBookmarkCount(syncdata.bookmarks);
+        await refreshLocalCount();
+        await browser.storage.local.set({ remoteCount });
+        updateLastSyncTime();
+        console.log("书签下载完成");
+        clearAlertBadge();
+        reconcileBadge();
+        try {
+          browser.runtime.sendMessage({ name: "countsUpdated" }).catch(() => {
+          });
+        } catch (msgError) {
+        }
+      } catch (error) {
+        console.error("下载书签失败:", error);
+        throw error;
+      } finally {
+        curOperType = OperType.NONE;
+      }
+    }
+    async function getBookmarks() {
+      const bookmarkTreeNodes = await browser.bookmarks.getTree();
+      const rootNode = bookmarkTreeNodes[0];
+      const result2 = [];
+      if (rootNode.children) {
+        for (const child of rootNode.children) {
+          if (child.title === "书签栏" || child.title === "Bookmarks bar" || child.title === "Bookmarks Bar" || child.id === "1") {
+            const toolbarFolder = new BookmarkInfo("ToolbarFolder");
+            toolbarFolder.id = "toolbar_____";
+            toolbarFolder.children = formatBookmarks(child.children || []);
+            if (toolbarFolder.children && toolbarFolder.children.length > 0) {
+              result2.push(toolbarFolder);
+            }
+          } else if (child.title === "其他书签" || child.title === "Other bookmarks" || child.title === "Other Bookmarks" || child.id === "2") {
+            const unfiledFolder = new BookmarkInfo("UnfiledFolder");
+            unfiledFolder.id = "unfiled_____";
+            unfiledFolder.children = formatBookmarks(child.children || []);
+            if (unfiledFolder.children && unfiledFolder.children.length > 0) {
+              result2.push(unfiledFolder);
+            }
+          } else if (child.title === "移动设备书签" || child.title === "Mobile bookmarks" || child.title === "Mobile Bookmarks" || child.id === "3") {
+            const mobileFolder = new BookmarkInfo("MobileFolder");
+            mobileFolder.id = "mobile______";
+            mobileFolder.children = formatBookmarks(child.children || []);
+            if (mobileFolder.children && mobileFolder.children.length > 0) {
+              result2.push(mobileFolder);
+            }
+          }
+        }
+      }
+      return result2;
+    }
+    async function createBookmarkTree(bookmarkList) {
+      if (!bookmarkList || bookmarkList.length === 0) {
+        return;
+      }
+      const bookmarkTreeNodes = await browser.bookmarks.getTree();
+      const rootNode = bookmarkTreeNodes[0];
+      if (rootNode.children) {
+        for (const child of rootNode.children) {
+          if (child.id && child.children) {
+            for (const grandChild of child.children) {
+              if (grandChild.id) {
+                try {
+                  await browser.bookmarks.removeTree(grandChild.id);
+                } catch (error) {
+                  console.error("删除书签失败:", error);
+                }
+              }
+            }
+          }
+        }
+      }
+      const folderMap = /* @__PURE__ */ new Map();
+      if (rootNode.children) {
+        for (const child of rootNode.children) {
+          if (child.title === "书签栏" || child.title === "Bookmarks bar" || child.title === "Bookmarks Bar" || child.id === "1") {
+            folderMap.set("ToolbarFolder", child.id);
+            folderMap.set("toolbar_____", child.id);
+          } else if (child.title === "其他书签" || child.title === "Other bookmarks" || child.title === "Other Bookmarks" || child.id === "2") {
+            folderMap.set("UnfiledFolder", child.id);
+            folderMap.set("unfiled_____", child.id);
+          } else if (child.title === "移动设备书签" || child.title === "Mobile bookmarks" || child.title === "Mobile Bookmarks" || child.id === "3") {
+            folderMap.set("MobileFolder", child.id);
+            folderMap.set("mobile______", child.id);
+          }
+        }
+      }
+      for (const bookmark of bookmarkList) {
+        let targetParentId = void 0;
+        if (bookmark.title === "ToolbarFolder" || bookmark.id === "toolbar_____") {
+          targetParentId = folderMap.get("ToolbarFolder");
+          if (bookmark.children) {
+            for (const child of bookmark.children) {
+              await createBookmarkRecursive(child, targetParentId);
+            }
+          }
+        } else if (bookmark.title === "UnfiledFolder" || bookmark.id === "unfiled_____") {
+          targetParentId = folderMap.get("UnfiledFolder");
+          if (bookmark.children) {
+            for (const child of bookmark.children) {
+              await createBookmarkRecursive(child, targetParentId);
+            }
+          }
+        } else if (bookmark.title === "MobileFolder" || bookmark.id === "mobile______") {
+          targetParentId = folderMap.get("MobileFolder");
+          if (bookmark.children) {
+            for (const child of bookmark.children) {
+              await createBookmarkRecursive(child, targetParentId);
+            }
+          }
+        } else {
+          targetParentId = folderMap.get("ToolbarFolder") || (rootNode.children && rootNode.children[0] ? rootNode.children[0].id : void 0);
+          await createBookmarkRecursive(bookmark, targetParentId);
+        }
+      }
+    }
+    async function createBookmarkRecursive(bookmark, parentId) {
+      try {
+        if (bookmark.url) {
+          await browser.bookmarks.create({
+            parentId,
+            title: bookmark.title,
+            url: bookmark.url
+          });
+        } else {
+          const folder = await browser.bookmarks.create({
+            parentId,
+            title: bookmark.title
+          });
+          if (bookmark.children) {
+            for (const child of bookmark.children) {
+              await createBookmarkRecursive(child, folder.id);
+            }
+          }
+        }
+      } catch (error) {
+        console.error("创建书签失败:", error);
+      }
+    }
+    function getBookmarkCount(bookmarkList) {
+      if (!bookmarkList) return 0;
+      let count = 0;
+      for (const bookmark of bookmarkList) {
+        if (bookmark.url) {
+          count++;
+        }
+        if (bookmark.children) {
+          count += getBookmarkCount(bookmark.children);
+        }
+      }
+      return count;
+    }
+    async function refreshLocalCount() {
+      const bookmarks = await getBookmarks();
+      const localCount = getBookmarkCount(bookmarks);
+      await browser.storage.local.set({ localCount });
+    }
+    function updateLastSyncTime() {
+      const now = Date.now();
+      browser.storage.local.set({ lastSyncTime: now }).catch((e) => console.error("更新同步时间失败:", e));
+    }
+    async function autoUploadChanges() {
+      try {
+        const setting = await Setting.build();
+        const hasProviderConfig = setting.hasCompleteProviderConfig();
+        if (!hasProviderConfig) {
+          console.log(`当前提供商(${setting.storageProvider})配置不完整，跳过自动上传`);
+          return;
+        }
+        if (setting.autoSync) {
+          console.log("检测到书签变化，准备自动上传");
+          setTimeout(() => {
+            uploadBookmarks().catch((error) => {
+              console.error("自动上传失败:", error);
+            });
+          }, 2e3);
+        }
+      } catch (error) {
+        console.error("自动上传检查失败:", error);
+      }
+    }
+    function formatBookmarks(bookmarks) {
+      if (!bookmarks || bookmarks.length === 0) {
+        return void 0;
+      }
+      const result2 = [];
+      for (const bookmark of bookmarks) {
+        const formatted = format(bookmark);
+        if (formatted) {
+          result2.push(formatted);
+        }
+      }
+      return result2.length > 0 ? result2 : void 0;
+    }
+    function format(b) {
+      const result2 = {
+        id: b.id,
+        title: b.title || "",
+        url: b.url,
+        dateAdded: b.dateAdded,
+        dateGroupModified: b.dateGroupModified,
+        index: b.index,
+        parentId: b.parentId
+      };
+      if (b.children && b.children.length > 0) {
+        result2.children = formatBookmarks(b.children);
+      }
+      return result2;
+    }
+  });
+  function showAlertBadge() {
+    try {
+      browser.action.setBadgeBackgroundColor({ color: "#ff3b30" });
+      browser.action.setBadgeText({ text: "!" });
+    } catch (e) {
+      console.error("设置徽标失败:", e);
+    }
+  }
+  function clearAlertBadge() {
+    try {
+      browser.action.setBadgeText({ text: "" });
+    } catch (e) {
+      console.error("清除徽标失败:", e);
+    }
+  }
+  async function reconcileBadge() {
+    try {
+      const data = await browser.storage.local.get(["localCount", "remoteCount"]);
+      const lc = data.localCount;
+      const rc = data.remoteCount;
+      if (typeof lc === "number" && typeof rc === "number") {
+        if (lc === rc) {
+          clearAlertBadge();
+        } else {
+          showAlertBadge();
+        }
+      }
+    } catch (e) {
+      console.error("更新徽标状态失败:", e);
+    }
+  }
+  background;
+  function initPlugins() {
+  }
+  function print(method, ...args) {
+    if (typeof args[0] === "string") {
+      const message = args.shift();
+      method(`[wxt] ${message}`, ...args);
+    } else {
+      method("[wxt]", ...args);
+    }
+  }
+  const logger = {
+    debug: (...args) => print(console.debug, ...args),
+    log: (...args) => print(console.log, ...args),
+    warn: (...args) => print(console.warn, ...args),
+    error: (...args) => print(console.error, ...args)
+  };
+  let ws;
+  function getDevServerWebSocket() {
+    if (ws == null) {
+      const serverUrl = `${"ws:"}//${"localhost"}:${3001}`;
+      logger.debug("Connecting to dev server @", serverUrl);
+      ws = new WebSocket(serverUrl, "vite-hmr");
+      ws.addWxtEventListener = ws.addEventListener.bind(ws);
+      ws.sendCustom = (event, payload) => ws == null ? void 0 : ws.send(JSON.stringify({ type: "custom", event, payload }));
+      ws.addEventListener("open", () => {
+        logger.debug("Connected to dev server");
+      });
+      ws.addEventListener("close", () => {
+        logger.debug("Disconnected from dev server");
+      });
+      ws.addEventListener("error", (event) => {
+        logger.error("Failed to connect to dev server", event);
+      });
+      ws.addEventListener("message", (e) => {
+        try {
+          const message = JSON.parse(e.data);
+          if (message.type === "custom") {
+            ws == null ? void 0 : ws.dispatchEvent(
+              new CustomEvent(message.event, { detail: message.data })
+            );
+          }
+        } catch (err) {
+          logger.error("Failed to handle message", err);
+        }
+      });
+    }
+    return ws;
+  }
+  function keepServiceWorkerAlive() {
+    setInterval(async () => {
+      await browser.runtime.getPlatformInfo();
+    }, 5e3);
+  }
+  function reloadContentScript(payload) {
+    const manifest = browser.runtime.getManifest();
+    if (manifest.manifest_version == 2) {
+      void reloadContentScriptMv2();
+    } else {
+      void reloadContentScriptMv3(payload);
+    }
+  }
+  async function reloadContentScriptMv3({
+    registration,
+    contentScript
+  }) {
+    if (registration === "runtime") {
+      await reloadRuntimeContentScriptMv3(contentScript);
+    } else {
+      await reloadManifestContentScriptMv3(contentScript);
+    }
+  }
+  async function reloadManifestContentScriptMv3(contentScript) {
+    const id = `wxt:${contentScript.js[0]}`;
+    logger.log("Reloading content script:", contentScript);
+    const registered = await browser.scripting.getRegisteredContentScripts();
+    logger.debug("Existing scripts:", registered);
+    const existing = registered.find((cs) => cs.id === id);
+    if (existing) {
+      logger.debug("Updating content script", existing);
+      await browser.scripting.updateContentScripts([{ ...contentScript, id }]);
+    } else {
+      logger.debug("Registering new content script...");
+      await browser.scripting.registerContentScripts([{ ...contentScript, id }]);
+    }
+    await reloadTabsForContentScript(contentScript);
+  }
+  async function reloadRuntimeContentScriptMv3(contentScript) {
+    logger.log("Reloading content script:", contentScript);
+    const registered = await browser.scripting.getRegisteredContentScripts();
+    logger.debug("Existing scripts:", registered);
+    const matches = registered.filter((cs) => {
+      var _a2, _b2;
+      const hasJs = (_a2 = contentScript.js) == null ? void 0 : _a2.find((js) => {
+        var _a3;
+        return (_a3 = cs.js) == null ? void 0 : _a3.includes(js);
+      });
+      const hasCss = (_b2 = contentScript.css) == null ? void 0 : _b2.find((css) => {
+        var _a3;
+        return (_a3 = cs.css) == null ? void 0 : _a3.includes(css);
+      });
+      return hasJs || hasCss;
+    });
+    if (matches.length === 0) {
+      logger.log(
+        "Content script is not registered yet, nothing to reload",
+        contentScript
+      );
+      return;
+    }
+    await browser.scripting.updateContentScripts(matches);
+    await reloadTabsForContentScript(contentScript);
+  }
+  async function reloadTabsForContentScript(contentScript) {
+    const allTabs = await browser.tabs.query({});
+    const matchPatterns = contentScript.matches.map(
+      (match) => new MatchPattern(match)
+    );
+    const matchingTabs = allTabs.filter((tab) => {
+      const url = tab.url;
+      if (!url)
+        return false;
+      return !!matchPatterns.find((pattern) => pattern.includes(url));
+    });
+    await Promise.all(
+      matchingTabs.map(async (tab) => {
+        try {
+          await browser.tabs.reload(tab.id);
+        } catch (err) {
+          logger.warn("Failed to reload tab:", err);
+        }
+      })
+    );
+  }
+  async function reloadContentScriptMv2(_payload) {
+    throw Error("TODO: reloadContentScriptMv2");
+  }
+  {
+    try {
+      const ws2 = getDevServerWebSocket();
+      ws2.addWxtEventListener("wxt:reload-extension", () => {
+        browser.runtime.reload();
+      });
+      ws2.addWxtEventListener("wxt:reload-content-script", (event) => {
+        reloadContentScript(event.detail);
+      });
+      if (true) {
+        ws2.addEventListener(
+          "open",
+          () => ws2.sendCustom("wxt:background-initialized")
+        );
+        keepServiceWorkerAlive();
+      }
+    } catch (err) {
+      logger.error("Failed to setup web socket connection with dev server", err);
+    }
+    browser.commands.onCommand.addListener((command) => {
+      if (command === "wxt:reload-extension") {
+        browser.runtime.reload();
+      }
+    });
+  }
+  let result;
+  try {
+    initPlugins();
+    result = definition.main();
+    if (result instanceof Promise) {
+      console.warn(
+        "The background's main() function return a promise, but it must be synchronous"
+      );
+    }
+  } catch (err) {
+    logger.error("The background crashed on startup!");
+    throw err;
+  }
+  const result$1 = result;
+  return result$1;
+}();
 background;

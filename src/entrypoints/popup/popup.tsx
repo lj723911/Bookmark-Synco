@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './popup.css';
+import { GoogleDriveAuth } from '../../utils/google-drive-auth';
 import { Setting } from '../../utils/setting';
 
 // 使用全局的chrome API
@@ -164,10 +165,67 @@ const Popup = () => {
       success: boolean;
       message: string;
     } | null>(null);
+    // Google Drive 鉴权状态
+    const [authLoading, setAuthLoading] = useState(false);
+    const [authError, setAuthError] = useState<string | null>(null);
+    const authorizedEmail = setting?.googleDriveUserEmail || '';
 
     const updateTempSettings = (updates: Partial<typeof tempSettings>) => {
       setTempSettings(prev => ({ ...prev, ...updates }));
       setTestResult(null);
+    };
+
+    // 触发 Google OAuth2 登录
+    const handleGoogleAuth = async () => {
+      try {
+        console.log('[Popup] 点击授权按钮');
+        setAuthLoading(true);
+        setAuthError(null);
+        const res = await GoogleDriveAuth.authenticate();
+        console.log('[Popup] 鉴权结果:', res);
+        if (res.success && res.token && res.userEmail && setting) {
+          const newSetting = setting.clone();
+          (newSetting as any).storageProvider = 'googledrive';
+          newSetting.useWebDAV = false;
+          (newSetting as any).googleDriveToken = res.token;
+          (newSetting as any).googleDriveUserEmail = res.userEmail;
+          await handleSettingChange(newSetting);
+          const updated = await Setting.build();
+          setSetting(updated);
+        } else {
+          const errMsg = res.error || '授权失败（未知原因）';
+          console.error('[Popup] 授权失败:', errMsg);
+          throw new Error(errMsg);
+        }
+      } catch (e) {
+        console.error('[Popup] 授权异常:', e);
+        setAuthError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setAuthLoading(false);
+      }
+    };
+
+    // 撤销授权
+    const handleGoogleRevoke = async () => {
+      if (!setting) return;
+      try {
+        setAuthLoading(true);
+        setAuthError(null);
+        const token = (setting as any).googleDriveToken as string;
+        if (token) {
+          await GoogleDriveAuth.revokeToken(token);
+        }
+        const newSetting = setting.clone();
+        (newSetting as any).googleDriveToken = '';
+        (newSetting as any).googleDriveUserEmail = '';
+        await handleSettingChange(newSetting);
+        const updated = await Setting.build();
+        setSetting(updated);
+      } catch (e) {
+        setAuthError(e instanceof Error ? e.message : String(e));
+      } finally {
+        setAuthLoading(false);
+      }
     };
 
     const handleTestConnection = async () => {
@@ -209,7 +267,9 @@ const Popup = () => {
           
           setTestResult({ success, message });
         } else if (tempSettings.storageProvider === 'googledrive') {
-          setTestResult({ success: false, message: 'Google Drive 测试暂未实现' });
+          // 对于 Google Drive，展示当前授权状态
+          const ok = !!authorizedEmail;
+          setTestResult({ success: ok, message: ok ? `已授权账号：${authorizedEmail}` : '尚未完成授权，请先点击下方按钮进行授权' });
         } else if (tempSettings.storageProvider === 'onecloud') {
           setTestResult({ success: false, message: 'OneCloud 测试暂未实现' });
         }
@@ -329,7 +389,33 @@ const Popup = () => {
 
             {tempSettings.storageProvider === 'googledrive' && (
               <div className="provider-section">
-                <div className="alert">Google Drive 配置暂未提供，请等待后续版本。</div>
+                {authorizedEmail ? (
+                  <>
+                    <div className="form-group">
+                      <label>已授权账号:</label>
+                      <div>{authorizedEmail}</div>
+                    </div>
+                    <div className="form-group">
+                      <button className={`btn btn-secondary ${authLoading ? 'btn-loading' : ''}`} onClick={handleGoogleRevoke} disabled={authLoading}>
+                        {authLoading ? '处理中...' : '取消授权'}
+                      </button>
+                    </div>
+                  </>
+                ) : (
+                  <div className="form-group">
+                    <button className={`btn btn-secondary ${authLoading ? 'btn-loading' : ''}`} onClick={handleGoogleAuth} disabled={authLoading}>
+                      {authLoading ? '跳转中...' : '授权 Google Drive'}
+                    </button>
+                    {authError && (
+                      <div className="alert alert-error" style={{ marginTop: '8px' }}>{authError}</div>
+                    )}
+                  </div>
+                )}
+                {testResult && (
+                  <div className={`alert ${testResult.success ? 'alert-success' : 'alert-error'}`}>
+                    {testResult.message}
+                  </div>
+                )}
               </div>
             )}
 

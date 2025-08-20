@@ -37,9 +37,23 @@ export default defineBackground(() => {
   // 监听存储变化，重新初始化自动同步
   browser.storage.onChanged.addListener((changes: any, area: any) => {
     if (area === 'local') {
-      // 检查是否有自动同步相关的设置变化
-      if (changes.autoSync || changes.syncInterval) {
-        console.log('检测到自动同步设置变化，重新初始化');
+      // 检查是否有自动同步相关或提供商配置的变化
+      const needReinit = !!(
+        changes.autoSync ||
+        changes.syncInterval ||
+        changes.storageProvider ||
+        changes.googleDriveToken ||
+        changes.googleDriveUserEmail ||
+        changes.webDAVUrl ||
+        changes.webDAVUsername ||
+        changes.webDAVPassword
+      );
+
+      if (needReinit) {
+        try {
+          const changedKeys = Object.keys(changes || {});
+          console.log('检测到设置变化，重新初始化自动同步。变更项:', changedKeys);
+        } catch {}
         initAutoSync().catch((error: any) => {
           console.error('重新初始化自动同步失败:', error);
         });
@@ -331,6 +345,8 @@ export default defineBackground(() => {
           if (msg.setting.webDAVUrl !== undefined) setting.webDAVUrl = msg.setting.webDAVUrl;
           if (msg.setting.webDAVUsername !== undefined) setting.webDAVUsername = msg.setting.webDAVUsername;
           if (msg.setting.webDAVPassword !== undefined) setting.webDAVPassword = msg.setting.webDAVPassword;
+          if (msg.setting.googleDriveToken !== undefined) setting.googleDriveToken = msg.setting.googleDriveToken;
+          if (msg.setting.googleDriveUserEmail !== undefined) setting.googleDriveUserEmail = msg.setting.googleDriveUserEmail;
           if (msg.setting.autoSync !== undefined) setting.autoSync = msg.setting.autoSync;
           if (msg.setting.syncInterval !== undefined) setting.syncInterval = msg.setting.syncInterval;
           

@@ -1,6 +1,7 @@
 import { SyncDataInfo } from './models';
 import { Setting, StorageProvider } from './setting';
 import { WebDAVService } from './webdav-service';
+import { GoogleDriveService } from './google-drive-service';
 
 export interface ISyncService {
     get(): Promise<string | null>;
@@ -18,8 +19,7 @@ export class SyncServiceFactory {
                     setting.webDAVPassword
                 );
             case 'googledrive':
-                // TODO: 实现 Google Drive 服务
-                throw new Error('Google Drive 服务暂未实现');
+                return new GoogleDriveService(setting.googleDriveToken);
             case 'onecloud':
                 // TODO: 实现 OneCloud 服务
                 throw new Error('OneCloud 服务暂未实现');

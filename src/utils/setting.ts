@@ -8,6 +8,8 @@ export interface SettingData {
     webDAVUrl: string;
     webDAVUsername: string;
     webDAVPassword: string;
+    googleDriveToken: string;
+    googleDriveUserEmail: string;
     autoSync: boolean; // 是否启用自动同步
     syncInterval: number; // 同步间隔（分钟）
     [key: string]: string | boolean | number;
@@ -19,6 +21,8 @@ export const DefaultSetting: SettingData = {
     webDAVUrl: '',
     webDAVUsername: '',
     webDAVPassword: '',
+    googleDriveToken: '',
+    googleDriveUserEmail: '',
     autoSync: false,
     syncInterval: 1,
 };
@@ -35,6 +39,8 @@ export class Setting {
             webDAVUrl: '',
             webDAVUsername: '',
             webDAVPassword: '',
+            googleDriveToken: '',
+            googleDriveUserEmail: '',
             autoSync: false,
             syncInterval: 1,
         }, data);
@@ -50,6 +56,8 @@ export class Setting {
                     webDAVUrl: '',
                     webDAVUsername: '',
                     webDAVPassword: '',
+                    googleDriveToken: '',
+                    googleDriveUserEmail: '',
                     localPath: '',
                     autoSync: false,
                     syncInterval: 10
@@ -94,6 +102,12 @@ export class Setting {
     get webDAVPassword(): string { return this.data.webDAVPassword; }
     set webDAVPassword(value: string) { this.data.webDAVPassword = value; }
 
+    get googleDriveToken(): string { return this.data.googleDriveToken; }
+    set googleDriveToken(value: string) { this.data.googleDriveToken = value; }
+
+    get googleDriveUserEmail(): string { return this.data.googleDriveUserEmail; }
+    set googleDriveUserEmail(value: string) { this.data.googleDriveUserEmail = value; }
+
     get autoSync(): boolean { return this.data.autoSync; }
     set autoSync(value: boolean) { this.data.autoSync = value; }
 
@@ -106,8 +120,7 @@ export class Setting {
             case 'webdav':
                 return !!(this.webDAVUrl && this.webDAVUsername && this.webDAVPassword);
             case 'googledrive':
-                // TODO: 添加Google Drive配置验证
-                return false;
+                return !!(this.googleDriveToken && this.googleDriveUserEmail);
             case 'onecloud':
                 // TODO: 添加OneCloud配置验证
                 return false;
