@@ -14,7 +14,7 @@ export default defineConfig({
     name: "Bookmark Sync",
     description: "__MSG_extensionDescription__",
     default_locale: 'en',
-    key: "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAmmN4Vb+QbYBjsBybSzNOf8Y0iS9iXpTk9qdp2t3yR5wJ+KFPTOMdnlH6AaPfLwXAYS/Snb/YD+qDMjVm7Imnk5qqaFqEMKpDMjeakipqAOuzyzUD2R9iwCXhO3PQnym+pYgGal7YRlGP27Ut0012D/shvG+srElKUOXFbomWrrO9h7e6rMRODI8cW6ZVb9JqT51CP9ewITtXRvjRe6OvblGYppKo581fr9SGhS4T3CIlnqyOSD0K2Tczf5+xjmpcuLqTfYwQsnaFU0Vmo7wEnWfmdMg/5kyxsKT6kQsEWXNFaxzxDBGLT2eOb6S+kQj8tXINypi+HDxQfcaimkdZvQIDAQAB",
+    key: "",
     permissions: [
       "storage",
       "bookmarks",
@@ -31,7 +31,7 @@ export default defineConfig({
       "*://*/*"
     ],
     oauth2: {
-      client_id: "159933071879-c7358sl21a8mgbra497rvaplnlnmf6k6.apps.googleusercontent.com",
+      client_id: "",
       scopes: [
         "https://www.googleapis.com/auth/drive.file",
         "https://www.googleapis.com/auth/userinfo.email"
